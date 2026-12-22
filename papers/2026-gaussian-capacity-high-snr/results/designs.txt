@@ -1,0 +1,19 @@
+SYNTHETIC arithmetic and deterministic integration, no channel samples
+Rational bounds and 256 changes of parameter verified.
+24 count and peak calculations at two precisions, including Table 1.
+     sigma    m        md  peak ratio    KL lower      KL eval       KL upper
+   2.00000   15    9.0000    24.2519  4.28408e-10  3.05881e-09  5.58794e-08
+   8.00000   58   10.1347    34.6603  5.86987e-10  5.71278e-09  8.12467e-08
+  64.00000  462   10.2070    39.1907  6.24655e-10  6.88599e-09  8.67683e-08
+  64.00000  832   18.3814    71.5390  4.94617e-17  7.21276e-16  9.21999e-15
+   0.91948    9    8.0000    18.0858  3.87898e-12  2.24994e-11  4.77018e-10
+   1.22474   10    8.0000    18.8649  1.31927e-10  8.02143e-10  1.62237e-08
+   2.73861   17    8.0000    22.2764  1.31795e-08  9.60712e-08  1.62076e-06
+   5.52195   32    8.0000    25.3132  3.66098e-08  3.04150e-07  4.50210e-06
+  10.71350   61    8.0000    27.4833  4.71836e-08  4.24678e-07  5.80241e-06
+   8.00000   51    8.9115    30.0417  6.95117e-09  6.37485e-08  9.02207e-07
+  16.00000  147   12.9552    47.6241  2.40312e-12  2.79923e-11  3.76071e-10
+  64.00000  678   14.9791    58.0590  4.46658e-14  5.90382e-13  7.51605e-12
+  32.00000  350   15.4566    58.9351  1.69259e-14  2.22533e-13  2.89321e-12
+Four table designs, five boundary cases, four joint designs verified.
+KL eval is an estimate for the explicit input, not the optimal loss.

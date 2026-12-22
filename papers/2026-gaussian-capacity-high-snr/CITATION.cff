@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Cite the preprint for the theorems and this tagged release for the calculations."
+title: "Alphabet Size and Peak Power Near Gaussian Channel Capacity at High SNR — Reproducibility Artifact"
+type: software
+authors:
+  - family-names: Schwartz
+    given-names: Matthew
+    orcid: "https://orcid.org/0009-0009-4171-7247"
+version: "1.0.0"
+date-released: 2026-12-22
+repository-code: "https://github.com/matthematics1137/research-artifacts/tree/gaussian-capacity-high-snr-v1.0.0/papers/2026-gaussian-capacity-high-snr"
+url: "https://github.com/matthematics1137/research-artifacts/releases/tag/gaussian-capacity-high-snr-v1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - Gaussian channel
+  - finite constellations
+  - peak power
+  - Gauss-Hermite quadrature
+  - relative entropy
+preferred-citation:
+  type: report
+  status: preprint
+  title: "Alphabet Size and Peak Power Near Gaussian Channel Capacity at High SNR"
+  authors:
+    - family-names: Schwartz
+      given-names: Matthew
+      orcid: "https://orcid.org/0009-0009-4171-7247"
+  year: 2026
+  doi: "10.5281/zenodo.25513548"
+  url: "https://doi.org/10.5281/zenodo.25513548"

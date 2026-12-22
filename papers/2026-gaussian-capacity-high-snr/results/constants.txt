@@ -1,0 +1,7 @@
+spacing row remainder strict upper endpoint 2.592474840388e-07 below 0.0001
+quadrature strict upper endpoint 16.99632932873 below 17.1
+overshoot strict upper endpoint 18.89842269909 below 19.0
+unnormalized error strict upper endpoint 0.002459197688803 below 0.0025
+M times variance error strict upper endpoint 0.03790967041474 below 0.038
+normalized strict upper endpoint 19.09535744122 below 20.0
+algebraic parameter choices 127

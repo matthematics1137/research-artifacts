@@ -1,0 +1,754 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,top=1.03in,bottom=1.03in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsfonts,booktabs,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{19,68,83}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Alphabet Size and Peak Power Near Gaussian Channel Capacity at High SNR},
+ pdfsubject={Uniform bounds for finite constellations on the real Gaussian channel},
+ pdfauthor={Matthew Schwartz}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ }{\unskip\nobreak\hfill{\setlength{\fboxsep}{0pt}\fbox{\rule{0pt}{6pt}\rule{6pt}{0pt}}}\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathcal N}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\loss}{\Delta}
+\newcommand{\tail}{\overline\Phi}
+\newcommand{\op}{\operatorname}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\KL}[2]{D\bigl(#1\,\|\,#2\bigr)}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\singleauthorinfo}[1]{\\[0.25em]{\small #1}}
+\author{Matthew Schwartz\singleauthorinfo{Independent researcher \enspace
+\href{https://orcid.org/0009-0009-4171-7247}{ORCID 0009-0009-4171-7247}
+\enspace \href{mailto:matthew.schwartz.research@gmail.com}{\texttt{matthew.schwartz.research@gmail.com}}}}
+\makeatletter
+\newcommand{\paperbyline}{\@author}
+\makeatother
+\begin{document}
+\begin{center}
+{\Large\bfseries Alphabet Size and Peak Power Near\\[3pt] Gaussian Channel Capacity at High SNR\par}
+\vspace{5pt}
+{\large\paperbyline\par}
+\vspace{4pt}
+{\small Preprint \enspace\(\cdot\)\enspace 21 December 2026\par}
+\end{center}
+\begin{abstract}
+How many signal levels and how much peak power does a transmitter need
+to approach Gaussian channel capacity? Consider a real channel with unit
+noise variance, signal-to-noise ratio (SNR) budget \(P\), at most \(m\) levels
+and peak power at most \(B^2P\). The minimum loss \(\loss\) from
+average-power capacity, in nats per use, satisfies
+\(-\log\loss\sim\min\{2\sqrt{2}\,m/\sqrt P,\,B^2/2\}\)
+as \(P\), \(m/\sqrt P\) and \(B\) tend to infinity at arbitrary relative
+rates. The same exponent holds for the minimum relative entropy from
+the output to the target Gaussian under the alphabet and peak constraints
+alone. A bounded test converts a rank constraint into a relative entropy
+bound uniform in power. A comparison of the two output tails gives a
+positive lower bound for every finite peak limit at every positive SNR.
+One Gauss--Hermite construction meets the average power budget exactly
+and controls the largest signal.
+\end{abstract}
+
+\section{The two constraints}
+Let \(Y=X+Z\), where \(Z\sim\N(0,1)\) is independent of \(X\).
+With \(\E X^2\le P\) the capacity is \(C(P)=\frac12\log(1+P)\).
+An implementation has two further limitations. A modulator has a finite
+number of signal levels and an amplifier has a largest permitted voltage.
+Increasing the number of levels can do little if the missing Gaussian
+tails already determine the loss. We quantify the point at which this
+happens.
+
+Write \(\sigma=\sqrt P>0\) and let \(\mathcal X_{m,B}\) consist of the
+laws on at most \(m\) points in \([-B\sigma,B\sigma]\), for an integer \(m\ge1\).
+We can choose both the locations and their probabilities. The per-symbol
+peak power is at most \(B^2P\), so \(B^2\) is the permitted peak-to-average
+power ratio relative to the budget \(P\). Allow \(B=\infty\) to remove
+the peak constraint. For \(B>0\) define
+\begin{align}
+ \loss_{m,B}(P)&=C(P)-
+ \sup_{\mathcal L(X)\in\mathcal X_{m,B},\ \E X^2\le P} I(X;Y),\label{eq:gap}\\
+ a_{m,B}(P)&=\inf_{\mathcal L(X)\in\mathcal X_{m,B}}
+ \KL{\mathcal L(Y)}{\N(0,1+P)} .\label{eq:free}
+\end{align}
+All logarithms are natural. We omit the second subscript when \(B=\infty\).
+The reference rate in \eqref{eq:gap} is always the Gaussian average-power
+capacity. Integrating the Gaussian log density gives
+\begin{equation}\label{eq:id}
+ C(P)-I(X;Y)=\KL{\mathcal L(Y)}{\N(0,1+P)}
+              +\frac{P-\E X^2}{2(1+P)} .
+\end{equation}
+Thus \(a_{m,B}\le\loss_{m,B}\), and the two objectives agree on each
+input spending exactly \(P\). Their optima can differ at finite \(m\).
+
+\begin{theorem}[Joint limit]\label{th:joint}
+As \(P\to\infty\), each loss in \eqref{eq:gap}--\eqref{eq:free} tends to zero
+if and only if \(m/\sqrt P\to\infty\) and \(B\to\infty\). Under these conditions,
+\begin{equation}\label{eq:joint}
+ -\log\loss_{m,B}(P)\sim-\log a_{m,B}(P)
+ \sim \min\left\{\frac{2\sqrt{2}\,m}{\sqrt P},\ \frac{B^2}{2}\right\}.
+\end{equation}
+Symmetric inputs of second moment exactly \(P\) attain this exponent.
+\end{theorem}
+
+For a target loss \(\ee^{-L}\), the first-order thresholds are
+\(\sqrt P\,L/(2\sqrt2)\) levels and peak ratio \(2L\). As \(P,L\to\infty\),
+exceeding both by any fixed fraction suffices. Missing either by a fixed
+fraction precludes the target, by monotonicity and \eqref{eq:joint}.
+The two terms coincide at \(B^2=4\sqrt2\,m/\sqrt P\).
+
+\subsection{Relation to earlier work}
+Wu and Verd\'u \cite{WV} studied the loss due to constellation cardinality
+and used Gaussian quadrature. Ma, Wu and Yang \cite[pp.~6--7 and
+Sec.~5.1]{MWY} asked for the exact exponential rate in the Gaussian
+mixture problem at fixed scale. Blanchi \cite[Thm.~2]{B} gives the sharper
+fixed-\(P\) equivalent
+\begin{equation}\label{eq:blanchi}
+ \loss_m(P)\sim a_m(P)\sim
+ \tfrac12\sqrt{(1-r^2)\pi m}\,r^{2m},
+ \qquad r=\frac{\sqrt{1+2P}-1}{\sqrt{1+2P}+1}.
+\end{equation}
+Blanchi's \(q,S,n\) equal our \(r,P,m\). He also distinguishes the two
+optimization problems using \eqref{eq:id} \cite[Eq.~(3)]{B}.
+
+The order of limits matters. At \(P=16m^2\), \(I(X;Y)\le\log m\)
+gives \(\loss_m(P)>\log4\), whereas the right side of
+\eqref{eq:blanchi} tends to \(\tfrac12\sqrt{\pi/\sqrt2}\,\ee^{-1/\sqrt2}<0.37\).
+This example lies outside both the fixed-power and vanishing-loss regimes.
+There is a separate obstacle to applying the fixed-power proof when
+the loss vanishes. The proof of \cite[Lemma~9]{B} chooses a constant
+strictly between \(8\) and \(4\rho\log(1/r)\), where
+\(\rho=\sqrt{1+2P}\). The upper endpoint is
+\(8+8/(3\rho^2)+O(\rho^{-4})\). No single choice works for all large
+\(P\). We obtain uniform estimates by a different argument.
+
+Without an alphabet limit, Polyanskiy and Wu \cite[Thm.~4 and
+Remarks~5--6]{PW} bound the loss at fixed power via a tail event and
+Pinsker's inequality. We compare the tail probabilities directly in
+relative entropy. Koch, Martinez and Guill\'en i
+F\`abregas \cite[Thm.~1]{KMF} analyze dense constellations on a fixed
+bounded region in a complex additive-noise model. Barletta and Dytso
+\cite{BD} ask how many points suffice to approach the capacity of an
+amplitude-constrained channel. Li \cite{Li} counts the support points
+of an exact optimizer at a fixed ratio of average to peak power.
+Our benchmark is \(C(P)\), so the peak limit itself can account for
+the leading loss.
+
+The construction uses scaled Gauss--Hermite nodes and tilted weights,
+as in \cite{KS,KOG}. The rank argument is related to the kernel
+identity of Gauthier \cite[Cor.~3.1]{G} and to the rank bound and
+polynomial exactness in \cite[Sec.~2.1]{B}. Our proof needs two
+quantitative steps. We turn the rank residual into a bounded test for
+relative entropy, and bound the quadrature error in terms of a single
+effective size \(M\), even when \(r\) approaches one. The resulting
+constellation also supplies the peak bound in Theorem~\ref{th:joint}.
+
+\section{Finite estimates and the peak constraint}
+Define
+\begin{equation}\label{eq:pars}
+ \beta=\frac{P}{1+P},\qquad
+ d=\sqrt{1-\beta^2}=\frac{\sqrt{1+2P}}{1+P},\qquad
+ t=\frac1{\sqrt{1+2P}},\qquad M=md .
+\end{equation}
+Then \(r=\beta/(1+d)=(1-t)/(1+t)\) and
+\(E=-2\log r=2\op{arctanh}d\ge 2d\).
+The same construction controls both constraints.
+
+\begin{samepage}
+\begin{theorem}[Uniform finite bounds]\label{th:uniform}
+For every \(P>0\) and every positive integer \(m\),
+\begin{equation}\label{eq:low}
+  -\log(1-0.46\,r^{2m})\le a_m(P)\le\loss_m(P).
+\end{equation}
+If \(M\ge8\), there is a symmetric input on \(m\) points with
+\begin{equation}\label{eq:high}
+ \E X^2=P,\qquad
+ \max_{x\in\op{supp}X}\frac{x^2}{P}\le 4(M+1),\qquad
+ C(P)-I(X;Y)\le20\sqrt M\,r^{2m}.
+\end{equation}
+\end{theorem}
+\end{samepage}
+
+Sections~\ref{sec:low}--\ref{sec:power} prove the theorem.
+In particular, without a peak limit the negative log loss differs
+from \(mE\) by at most \(O(\log(2+M))\) for \(M\ge8\), with an absolute
+constant. This gives an exponent even if \(M\) diverges more slowly than
+\(\log P\). It leaves the multiplicative prefactor open in the joint limit.
+
+\subsection{A peak bound at every positive power}
+Write \(\tail(u)=\Pr\{Z>u\}\). Fix \(0<B<\infty\), let \(A=B\sigma\)
+and put \(s=\sqrt{1+P}\). For every input with \(|X|\le A\), regardless
+of its support size or second moment, we have
+\begin{equation}\label{eq:peak}
+ \KL{\mathcal L(Y)}{\N(0,s^2)}
+ \ge 2\left(1-\frac{1+2\log s}{s^2}\right)\tail(u),
+ \qquad u=\frac{sB+\sqrt{B^2+4\log s}}{\sigma}.
+\end{equation}
+The coefficient is positive since \(\log(s^2)<s^2-1\). In particular,
+the bound applies to \(a_{m,B}(P)\) and hence to \(\loss_{m,B}(P)\).
+
+To prove it, partition the line at \(\pm su\). The target probability
+of each tail is \(q=\tail(u)\). The output probability of each is at
+most \(\tail(v)\), where \(v=su-A>u\). We chose \(u\) so that
+\(v^2-u^2=4\log s\). Indeed,
+\(v=(B+s\sqrt{B^2+4\log s})/\sigma\).
+Shifting the normal tail integral by \(v-u\) gives
+\[
+ \frac{\tail(v)}{\tail(u)}
+ \le \exp\bigl(-(v^2-u^2)/2\bigr)=s^{-2},
+\]
+since the ratio of the shifted to the original density decreases
+on \([u,\infty)\). By data processing, divergence dominates that of
+the three cell probabilities. A cell of target probability \(q\) and
+output probability \(p\) contributes \(q f(p/q)\), with
+\(f(z)=z\log z-z+1\), since the linear terms sum to zero.
+Drop the nonnegative middle term. Each tail contributes at least
+\(q f(s^{-2})\) because \(f\) decreases on \([0,1]\), proving \eqref{eq:peak}.
+
+For fixed \(P>0\) and \(A\to\infty\), \(u=A/(s-1)+O_P(1/A)\).
+The logarithm of the right side of \eqref{eq:peak} is therefore
+\[
+ -\frac{A^2}{2(s-1)^2}-\log A+O_P(1).
+\]
+Indeed, integration by parts gives
+\(x\varphi(x)/(1+x^2)\le\tail(x)\le\varphi(x)/x\) for \(x>0\),
+where \(\varphi\) is the standard normal density. Here the constants
+in the error terms may depend on \(P\). By \eqref{eq:id}
+the bound also holds for the capacity gap without an alphabet limit.
+It halves the coefficient of \(A^2\) in the negative exponent of the
+lower bound in \cite[Eq.~(39)]{PW}. The exact fixed-power exponent
+does not follow from this comparison.
+
+\subsection{Deriving the joint limit}
+\begin{proof}[Proof of Theorem~\ref{th:joint}]
+Suppose \(\sigma\to\infty\). A bounded subsequence of \(m/\sigma\)
+keeps \eqref{eq:low} positive since \(E\sim2\sqrt2/\sigma\).
+On a subsequence with \(B\le B_0\) for some fixed \(0<B_0<\infty\),
+use \eqref{eq:peak} at \(B_0\) and monotonicity. Its right side tends to
+\(2\tail(B_0)>0\). This proves necessity.
+
+Let \(m/\sigma\) and \(B\) diverge. For finite \(B\),
+\(u/B=s/\sigma+\sqrt{1+4\log(s)/B^2}/\sigma\to1\).
+Thus \eqref{eq:peak} and the tail estimates above give
+\(-\log a_{m,B}\le(1+o(1))B^2/2\).
+For all \(B\), \eqref{eq:low} gives \(-\log a_{m,B}\le mE-\log 0.46\).
+
+For the other direction put \(W=\min\{md,B^2/4\}\) and take
+\[
+ k=\min\{m,\lfloor(B^2/4-1)/d\rfloor\},
+ \qquad W-2\le kd\le W ,
+\]
+using \(k=m\) for \(B=\infty\). Eventually \(kd\ge8\), and
+\(4(kd+1)\le B^2\). Apply \eqref{eq:high} with \(k\) points to obtain
+\[
+ -\log\loss_{m,B}\ge kE-\log(20\sqrt{kd})
+ \ge 2(W-2)-\log(20\sqrt W).
+\]
+Since \(W\to\infty\), \(d\sim\sqrt2/\sigma\) and
+\(a_{m,B}\le\loss_{m,B}\), the two bounds give \eqref{eq:joint}.
+\end{proof}
+
+\subsection{A finite design calculation}
+For \(P\ge4\) and \(L=\log(1/\eps)\ge16\), let \(N\) be the least alphabet
+size for which \(\loss_m(P)\le\eps\), without a peak constraint. Then
+\begin{equation}\label{eq:count}
+ \left\lceil\frac{L+\log 0.46}{E}\right\rceil\le N\le
+ m_+=\left\lceil\frac{L+\frac12\log L+\log20}{E}\right\rceil .
+\end{equation}
+Indeed, the lower bound follows from \eqref{eq:low}.
+Since \(d\le0.6\), the power series for \(\op{arctanh}d\) gives
+\(2\le E/d\le(10/3)\log2<7/3\). Thus \(m_+d\ge
+(3/7)(16+\frac12\log16+\log20)>8\), and
+\(m_+d\le (L+\frac12\log L+\log20)/2+0.6\le L\).
+Now \eqref{eq:high} suffices. The same count bounds hold with \(a_m\)
+in place of \(\loss_m\). Table~\ref{tab:count} gives examples.
+
+\begin{table}[ht]
+\centering
+\caption{Level counts for loss at most \(\ee^{-L}\) nats. The peak column gives
+\(\lceil4(m_+d+1)\rceil\).}\label{tab:count}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(\sqrt P\)& \(L\)& Necessary \(m\)& Sufficient \(m_+\)& Sufficient \(B^2\)\\
+\midrule
+2  &16& 11 & 15  & 40\\
+8  &16& 44 & 58  & 45\\
+64 &16&345 &462  & 45\\
+64 &32&707 &832  & 78\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, take \(\sqrt P=64\) and \(L=16\).
+The target requires at least \(345\) levels even without a peak limit.
+It also requires \(B^2>27\) even with unlimited levels.
+To check the latter claim take \(B^2=27\). Since
+\(64<s<64.01\) and \(\log s<4.2\), we have \(u<5.302\)
+and \(f(s^{-2})>0.997\). The ratio of the bound in \eqref{eq:peak}
+to \(\ee^{-16}\) exceeds
+\[
+ \frac{2(0.997)(5.302)\,\ee^{1.94}}{2.51(1+5.302^2)}>1
+\]
+by the lower tail estimate, \(16-5.302^2/2>1.94\) and
+\(\sqrt{2\pi}<2.51\). The exponential series through degree eight
+gives \(\ee^{4.2}>64.01\) and \(\ee^{1.94}>6.95\).
+
+Conversely, Section~\ref{sec:power} guarantees a loss below
+\(8.68\times10^{-8}\) nats per use with \(462\) levels and \(B^2=45\).
+Which intermediate budget pairs suffice remains open.
+
+\section{From a rank obstruction to relative entropy}\label{sec:low}
+Let \(p\) denote the density of \(Y/\sqrt{1+P}\), and put
+\(g_s(y)=(2\pi s^2)^{-1/4}\exp(-y^2/(4s^2))\) and \(g=g_1\).
+The weighted squared error is \(\norm{p/g-g}_2^2\). A lower bound on
+that quantity alone would give no lower bound on relative entropy.
+We construct a bounded function whose expectation vanishes under every
+component and whose first two Gaussian moments detect the rank deficit.
+
+\subsection{A Gaussian rotation}
+For \(y=(u+v)/\sqrt2\) and \(z=(u-v)/\sqrt2\), set
+\[
+ (Jf)(u,v)=f(y)g_t(z).
+\]
+The change of variables shows that \(J\) is an isometry from \(L^2(\R)\)
+into the Hilbert space of Hilbert--Schmidt kernels on \(L^2(\R)\), all
+with Lebesgue measure. A component \(p_b\) of \(p\) has mean \(b\) and
+variance \(1-\beta\). Completing the square gives
+\[
+ \frac{p_b(y)}{g(y)}\ \propto\
+ g_t\left(y-\frac{2b}{1+\beta}\right),\qquad
+ J(p_b/g)\ \propto\ c_b\otimes c_b,\quad
+ c_b(u)=g_t\left(u-\frac{\sqrt2\,b}{1+\beta}\right).
+\]
+Each constant of proportionality is positive.
+
+For clarity, use the length-one Hermite functions
+\(\psi_j(x)=H_j(x)\ee^{-x^2/2}/\sqrt{2^j j!\sqrt\pi}\), with
+\(H_j\) the physicists' polynomials, and put
+\(\psi_j^\ell(x)=\ell^{-1/2}\psi_j(x/\ell)\).
+For \(0<s<1\), Mehler's formula \cite[Eq.~18.18.28]{DLMF} reads
+\begin{equation}\label{eq:mehler}
+ K_s(u,v)=\sum_{j\ge0}s^j\psi_j(u)\psi_j(v)=
+ \frac{\exp\!\left(-\frac{1+s}{4(1-s)}(u-v)^2
+                   -\frac{1-s}{4(1+s)}(u+v)^2\right)}
+      {\sqrt{\pi(1-s^2)}} .
+\end{equation}
+Taking \(\ell=\sqrt{2t}\) gives the positive trace-class operator
+\begin{equation}\label{eq:T}
+ T=Jg,\qquad T(u,v)=\frac{\ee^{-(u+v)^2/8-(u-v)^2/(8t^2)}}{\sqrt{2\pi t}}
+  =\sum_{j\ge0}\lambda_j\psi_j^\ell(u)\psi_j^\ell(v),
+ \quad \lambda_j=\sqrt{1-r^2}\,r^j .
+\end{equation}
+The squared Hilbert--Schmidt distance from \(T\) to any operator of
+rank at most \(m\) is at least \(\sum_{j\ge m}\lambda_j^2=r^{2m}\).
+Indeed, if \(R\) projects onto its range, then
+\(\norm{RT}_{\HS}^2=\sum_j\lambda_j^2\norm{R\psi_j^\ell}_2^2\).
+The weights are at most one and sum to at most \(m\).
+
+\subsection{A bounded statistic}
+Let \(Q\) project orthogonally onto the span of the vectors
+\(T^{1/2}c_b\) for the component means of \(p\), and define
+\begin{equation}\label{eq:test}
+ U=T^{1/2}(\id-Q)T^{1/2},\qquad
+ F(y)=\frac{(J^*U)(y)}{g(y)}
+ =\frac1{g(y)}\int_\R U\left(\frac{y+z}{\sqrt2},
+                              \frac{y-z}{\sqrt2}\right)g_t(z)\,\dd z.
+\end{equation}
+Then \(0\le U\le T\) in operator order, \(Uc_b=0\) for all components
+and \(\op{rank}(T-U)\le m\). Thus, writing \(\mu=\E_\varphi F\),
+\begin{equation}\label{eq:mom}
+ \E_p F=0,\qquad
+ \mu=\tr(UT)\ge\tr(U^2)\ge r^{2m},\qquad
+ \E_\varphi F^2=\norm{J^*U}_2^2\le\tr(U^2).
+\end{equation}
+The first identity follows by pairing \(U\) with each
+\(J(p_b/g)\). Positivity gives \(\tr(U(T-U))\ge0\), the rank
+bound applies to \(T-U\), and \(J^*\) is a contraction.
+
+We also need a pointwise bound, since \(1/g\) is unbounded.
+Identify \(L^2(\R)\) with \(\ell^2\) in the basis of \eqref{eq:T} and let
+\(h(u)=(\sqrt{\lambda_j}\psi_j^\ell(u))_{j\ge0}\).
+By the diagonal Mehler formula \(\norm{h(u)}^2=T(u,u)\).
+The vector \(h(u)\) is continuous in norm. Indeed, coordinatewise
+continuity and local boundedness give weak continuity, and its norm
+is continuous by the diagonal formula.
+The kernels \(U\) and \(T-U\) are the inner products of the
+\((\id-Q)\) and \(Q\) projections, respectively, of \(h(u)\) and \(h(v)\).
+These representatives agree with the operators in \eqref{eq:test} by
+expansion in the basis, since \(\int\norm{h(u)}^2\,\dd u=\tr T<\infty\).
+Twice applying Cauchy--Schwarz gives
+\[
+ \abs{U(u,v)}+\abs{(T-U)(u,v)}
+ \le\sqrt{T(u,u)T(v,v)}=g(y)g(z)/\sqrt t.
+\]
+Integrate against \(g_t(z)/g(y)\) and use \(J^*T=g\) to obtain
+\[
+ |F|+|1-F|\le \frac1{\sqrt t}\int g(z)g_t(z)\,\dd z
+ =\sqrt{\frac{2}{1+t^2}}=\sqrt{1+\beta}.
+\]
+In particular \(F\ge -A\), where \(A=(\sqrt{1+\beta}-1)/2<0.208\).
+
+\subsection{An exponential test}
+Put \(\lambda=\log(1+A)/A\). For \(x\ge-A\), the integral remainder
+in Taylor's formula gives
+\[
+ \ee^{-\lambda x}\le 1-\lambda x+
+             x^2\frac{\ee^{\lambda A}-1-\lambda A}{A^2},
+\]
+because \(\lambda^2\int_0^1(1-s)\ee^{-s\lambda x}\,\dd s\) decreases
+in \(x\). By \eqref{eq:mom}, \(\E_\varphi\ee^{-\lambda F}\le1-c\mu\), where
+\[
+ c=\frac{(1+A)\log(1+A)-A}{A^2}
+   =\int_0^1\frac{1-s}{1+As}\,\dd s
+   \ge\frac12-\frac A6>0.46 .
+\]
+Nonnegativity of divergence to the density proportional to
+\(\varphi\ee^{-\lambda F}\), together with \(\E_p F=0\), now gives
+\[
+ D(p\|\varphi)\ge -\log\E_\varphi\ee^{-\lambda F}
+ \ge -\log(1-0.46\,r^{2m}).
+\]
+Scaling the output preserves divergence, which proves \eqref{eq:low}
+without any restriction on the component locations.
+
+\section{A positive quadrature rule with uniform error}\label{sec:quad}
+In this section \(\sigma\) is a trial amplitude and the parameters
+in \eqref{eq:pars} are evaluated at \(P=\sigma^2\). Let \(z_j,w_j\),
+\(1\le j\le m\), be the Gauss--Hermite nodes and weights for
+\(\varphi(z)\,\dd z\), so \(\sum_jw_j=1\).
+Write \(\omega_j=w_j/\varphi(z_j)\). Give a variable \(V\)
+the provisional, unnormalized masses
+\begin{equation}\label{eq:rule}
+ v_j=\sqrt d\,z_j,\qquad
+ u_j=\sqrt d\,w_j\exp((1-d)z_j^2/2).
+\end{equation}
+Denote by \(p'\) the density of the resulting finite measure for
+\((\sigma V+Z)/\sqrt{1+\sigma^2}\).
+In fact \eqref{eq:rule} is the ordinary Gauss--Hermite choice of
+\cite[Secs.~2.1 and 5.1]{B} before normalization. In that notation
+\(\rho/T=d\), so \(u_j\) equals the quadrature weight divided by
+the factor \(v(z_j)\) in \cite[Eq.~(19)]{B}.
+
+\begin{lemma}\label{lem:quad}
+If \(m\ge8\) and \(md\ge1\), the error \(\mathcal E\) satisfies
+\begin{equation}\label{eq:err}
+ \mathcal E^2=\int_\R (p'-\varphi)^2/\varphi
+ \le 17.1\sqrt{md}\,r^{2m}.
+\end{equation}
+\end{lemma}
+
+To see the role of uniformity, apply the elementary estimate on
+p.~5 of \cite{B} and the identity following its Eq.~(20). For \(r<s<1\)
+the resulting bound on \(\mathcal E^2\) is
+\[
+ (1-r^2)(r/s)^{2m}
+ \left(\frac{2}{1-s^2}+\frac{2}{(1-s)^2}\right),
+\]
+since \(\rho(1-r)^2=1-r^2\). At \(s=1-1/m\) and \(md\ge8\)
+this expression has order \(mM r^{2m}\), which need not vanish if,
+for instance, \(M=\log\log m\). The sharper fixed-power argument
+in \cite{B} gives \eqref{eq:blanchi}. Lemma~\ref{lem:quad} keeps the
+factor outside \(r^{2m}\) at most \(17.1\sqrt M\) for the explicit rule.
+
+\subsection{Cancellation by polynomial exactness}
+Conditional on \(V=x\), the scaled output has density \(f_x\)
+of mean \(\sqrt\beta\,x\) and variance \(1-\beta\).
+Completing the square yields
+\[
+ \int_\R\frac{f_x(y)f_a(y)}{\varphi(y)}\,\dd y
+ =\frac1d\exp\left(\frac{\beta xa-\beta^2(x^2+a^2)/2}{d^2}\right).
+\]
+Let \(\nu=\sum_j\omega_j\delta_{z_j}-\dd z\), with \(\dd z\) denoting
+Lebesgue measure. The difference between the trial input measure
+and the standard normal in the coordinates \(x=\sqrt d\,z\)
+is \(\sqrt d\,\varphi(\sqrt d\,z)\nu(\dd z)\).
+Setting \(a=\sqrt d\,v\) and multiplying the preceding kernel by both
+density factors gives
+\[
+ \frac{1}{2\pi}\exp\left(-\frac{z^2-2\beta zv+v^2}{2d}\right)
+ =\frac{\sqrt{1-r^2}}{2\sqrt\pi}K_r(z,v).
+\]
+The four terms in the squared error are finite by this Gaussian formula.
+It follows that
+\begin{equation}\label{eq:series}
+ \mathcal E^2=\frac{\sqrt{1-r^2}}{2\sqrt\pi}
+      \sum_{i\ge0}r^i c_i^2,\qquad c_i=\int_\R\psi_i(z)\,\nu(\dd z).
+\end{equation}
+For each \(s\in(0,1)\), the absolute Mehler series is bounded by
+\(\sqrt{K_s(z,z)K_s(v,v)}\), a Gaussian integrable against
+\(|\nu|\otimes|\nu|\). This justifies termwise integration.
+Since \(\psi_i/\varphi\) is a polynomial of degree \(i\), Gaussian
+quadrature gives \(c_i=0\) for \(i<2m\).
+
+\subsection{A bound on the reweighted masses}
+We prove that
+\begin{equation}\label{eq:weights}
+ \sum_{j=1}^m\omega_j^2<8\pi .
+\end{equation}
+Let \(p_m=\op{He}_m/\sqrt{m!}\) be the orthonormal probabilists'
+Hermite polynomial, \(u=p_m\sqrt\varphi\), and
+\(V_0(z)=m+\tfrac12-z^2/4\).
+We have \(u''+V_0u=0\) and \(\omega_j=1/u'(z_j)^2\).
+For the latter, quadrature exactness makes the square matrix
+\((\sqrt{w_j}p_i(z_j))_{0\le i<m,\,1\le j\le m}\) orthogonal.
+Telescoping the recurrence
+\(zp_i=\sqrt{i+1}p_{i+1}+\sqrt i\,p_{i-1}\) at a root yields
+\[
+ 1/w_j=\sum_{i<m}p_i(z_j)^2
+      =\sqrt m\,p_m'(z_j)p_{m-1}(z_j)=p_m'(z_j)^2 .
+\]
+
+Put \(a=2\sqrt{m+1/2}\). The Jacobi matrix for the recurrence
+has row sums at most \(2\sqrt m\), so \(|z_j|\le 2\sqrt m<a\).
+On \([a,\infty)\) the function \(u\) is positive and convex and
+tends to zero. Consequently \(u'(a)<0\), and
+\(p_m'(a)/p_m(a)=\sum_j(a-z_j)^{-1}<a/2\).
+By symmetry,
+\begin{equation}\label{eq:roots}
+ \sum_j\frac1{V_0(z_j)}
+ =\frac2a\sum_j\left(\frac1{a-z_j}+\frac1{a+z_j}\right)<2 .
+\end{equation}
+
+On \(0\le z<a\) use the change of variables
+\(\theta(z)=\int_0^z\sqrt{V_0(x)}\,\dd x\),
+\(U_0(\theta)=V_0(z)^{1/4}u(z)\).
+With dots for \(\theta\)-derivatives, direct differentiation gives
+\[
+ \ddot U_0+(1+R)U_0=0,\qquad
+ R=\frac{5(V_0')^2}{16V_0^3}-\frac{V_0''}{4V_0^2}.
+\]
+Here \(R\) is nondecreasing, so
+\(\mathcal H=\dot U_0^2+(1+R)U_0^2\)
+has derivative \(\dot R U_0^2\ge0\).
+At a root, \(\mathcal H=u'(z_j)^2/\sqrt{V_0(z_j)}\).
+At zero, put \(b_k=4^{-k}\binom{2k}{k}\).
+The values \(p_{2k}(0)^2=b_k\) and \(p'_{2k+1}(0)^2=(2k+1)b_k\)
+give
+\[
+ \mathcal H(0)\ge
+ \begin{cases}
+  \sqrt{2k+1/2}\,b_k/\sqrt{2\pi},&m=2k,\\
+  (2k+1)b_k/\sqrt{2\pi(2k+3/2)},&m=2k+1.
+ \end{cases}
+\]
+Both are at least \(1/(2\sqrt\pi)\), since \(b_k\ge1/(2\sqrt k)\)
+for \(k\ge1\) by induction from \(b_{k+1}/b_k=(2k+1)/(2k+2)\).
+The case \(m=1\) follows directly.
+Reflecting to negative roots yields \(\omega_j^2\le4\pi/V_0(z_j)\).
+Equation~\eqref{eq:roots} proves \eqref{eq:weights}.
+
+\subsection{Controlling the uncancelled coefficients}
+Set \(s=\exp(-1/(4m))\).
+The coefficient of \((u-v)^2\) in the negative exponent of
+\eqref{eq:mehler} is \(\frac14\coth(1/(8m))\ge2m\).
+Consecutive roots are at distance at least \(\pi/\sqrt{m+1/2}\).
+Indeed on the interval between them, integration by parts gives
+\(\int u'^2=\int V_0u^2\le(m+1/2)\int u^2\), so the Dirichlet
+Poincar\'e inequality gives the stated spacing.
+After removing the factor \(1/\sqrt{\pi(1-s^2)}\), the row sums
+of \(K_s\) on these nodes are bounded by
+\[
+ 1+2\sum_{j\ge1}\exp\left(-\frac{2m\pi^2j^2}{m+1/2}\right)<1.0001
+ \quad(m\ge8),
+\]
+using \(2m\pi^2j^2/(m+1/2)>16j\).
+The discrete quadratic form is at most the maximum row sum times
+\(\sum_j\omega_j^2\), by \(2\omega_i\omega_j\le\omega_i^2+\omega_j^2\).
+The cross term in \(\iint K_s\,\dd\nu\,\dd\nu\) is nonpositive,
+and the double Lebesgue integral of \(K_s\) is \(2\sqrt\pi/\sqrt{1-s^2}\).
+Therefore
+\[
+ \sum_{i\ge0}s^i c_i^2
+ \le(8\cdot1.0001+2)\frac{\sqrt\pi}{\sqrt{1-s^2}}.
+\]
+Since \(md\ge1\), \(r\le\exp(-d)\le\exp(-1/m)<s\).
+Each surviving coefficient in \eqref{eq:series} gains a factor
+at most \((r/s)^{2m}\). Use \(s^{-2m}=\ee^{1/2}\),
+\(1-r^2=2d/(1+d)\le2d\) and \((1-s^2)^{-1}\le2m+1\) to obtain
+\[
+ \mathcal E^2\le10.001\,\ee^{1/2}
+       \sqrt{1+1/(2m)}\,\sqrt{md}\,r^{2m}<17.1\sqrt{md}\,r^{2m}.
+\]
+This proves Lemma~\ref{lem:quad}.
+
+\section{Using exactly the available power}\label{sec:power}
+Return to the requested amplitude \(\sigma=\sqrt P\) and suppose \(M\ge8\).
+A direct rescaling of a quadrature rule with too little power could
+increase its divergence. We build the rule at a slightly higher amplitude
+so that the final adjustment is an attenuation.
+
+Take \(b=\sigma\exp(1/(40M))\) and write \(d_b,\beta_b,r_b\) for
+the parameters at \(b^2\). Differentiating \eqref{eq:pars} gives
+\[
+ \frac{\dd\log d}{\dd\log\sigma}
+ =-\frac{2P^2}{(1+2P)(1+P)}\in[-1,0],
+ \qquad \frac{\dd\log r}{\dd\log\sigma}=2t\le2d .
+\]
+Hence \(M-1/40\le md_b\le M\) and \(r_b^{2m}\le\ee^{1/10}r^{2m}\).
+Use \eqref{eq:rule} at \(b\) with \(d_b\) in place of \(d\).
+Since \(d<1\) and \(M\ge8\), we have \(m\ge9\) and
+\(md_b\ge M-1/40>1\). Lemma~\ref{lem:quad} therefore gives
+\begin{equation}\label{eq:trial}
+ \mathcal E^2\le19\sqrt M\,r^{2m},\qquad
+ \mathcal E\le\sqrt{19}\,M^{1/4}\ee^{-M}<0.0025 .
+\end{equation}
+
+Let \(H=\sum_j u_j\) and let \(V\) now have probabilities \(u_j/H\)
+on \(v_j=\sqrt{d_b}\,z_j\). It is symmetric. Put \(v=\E V^2\).
+Testing \(p'-\varphi\) against \(1\) and \(y^2-1\), whose
+\(L^2(\varphi)\) norms are \(1\) and \(\sqrt2\), gives
+\[
+ |H-1|\le\mathcal E,\qquad
+ H\beta_b|v-1|\le\sqrt2\,\mathcal E .
+\]
+In particular \(M|v-1|<0.038\). Indeed
+\(r^m/\beta=r^{m-1}/(1+d)\le\ee^{-M}\ee^d/(1+d)
+\le(\ee/2)\ee^{-M}\), \(\beta_b\ge\beta\), and
+\[
+ M|v-1|\le
+ \frac{\sqrt{38}\,\ee}{2(0.9975)} M^{5/4}\ee^{-M}
+ \le\frac{\sqrt{38}\,\ee}{2(0.9975)}8^{5/4}\ee^{-8}<0.038 .
+\]
+Since \(1-\ee^{-1/(20M)}\ge (1/20-1/6400)/M>0.038/M\),
+we have \(v\ge\ee^{-1/(20M)}\) and \(b^2v\ge P\).
+
+Normalize the trial output. By \(\log x\le x-1\),
+\[
+ D(p'/H\|\varphi)\le \int\frac{(p'/H-\varphi)^2}{\varphi}
+ =\frac{\mathcal E^2-(H-1)^2}{H^2}
+ \le \frac{19}{0.9975^2}\sqrt M\,r^{2m}.
+\]
+In the original units this compares \(bV+Z\) to \(\N(0,1+b^2)\).
+Changing the Gaussian to \(\N(0,1+b^2v)\) only decreases divergence,
+since this variance matches the second moment. With
+\(\alpha=\sigma/(b\sqrt v)\le1\), apply the same channel
+\(y\mapsto\alpha y+\sqrt{1-\alpha^2}Z'\) to both laws, using fresh
+standard normal noise. Its outputs have laws \(\mathcal L(X+Z)\)
+and \(\N(0,1+P)\), where
+\begin{equation}\label{eq:final}
+ X=\frac{\sigma V}{\sqrt v}.
+\end{equation}
+Data processing, \(19/0.9975^2<20\), and \eqref{eq:id} give the
+required rate at exact power. Finally
+\[
+ \frac{\max_{x\in\op{supp}X}x^2}{P}
+ \le\frac{4md_b}{v}\le4M\ee^{1/(20M)}\le4(M+1),
+\]
+where \(\ee^x\le(1-x)^{-1}\) for \(0\le x<1\) gives the last step.
+This proves Theorem~\ref{th:uniform}.
+
+\clearpage
+\section{Scope}
+The exponent in \eqref{eq:joint} is attainable with a single explicit
+rule. When \(B^2/2\) is the smaller term, more
+levels alone cannot improve the leading exponent. They may still improve
+the finite loss. The rule in the proof of Theorem~\ref{th:joint} uses
+only as many levels as its peak guarantee permits. Without a peak constraint, the finite
+bounds differ by a factor of order \(\sqrt{md}\) as \(md\to\infty\).
+The joint limit determines the leading exponent. It does not determine
+the multiplicative constant or cover a bounded ratio \(m/\sqrt P\).
+
+Our rule uses nonuniform spacing and allows very small probabilities.
+Equally likely points at suitably chosen locations can also approach
+capacity at fixed power \cite{ST}. We do not determine the resource
+requirements under that restriction. The result concerns mutual
+information per use of a real scalar channel. It gives no decoding
+error guarantee at a specified block length.
+
+\section*{Use of AI}
+OpenAI Codex was used to develop mathematical arguments and proofs,
+search and compare the literature, prepare numerical and symbolic
+checks, and draft and revise the manuscript. Google Gemini reviewed
+an earlier draft and suggested strengthening the peak bound.
+These AI-assisted checks do not constitute human peer review.
+
+\begin{thebibliography}{12}
+\small\raggedright
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{WV}
+Y. Wu and S. Verd\'u.
+\href{https://doi.org/10.1109/ALLERTON.2010.5706965}{The impact of
+constellation cardinality on Gaussian channel capacity}.
+In \emph{48th Annual Allerton Conference on Communication, Control,
+and Computing}, pp.~620--628, 2010.
+
+\bibitem{MWY}
+Y. Ma, Y. Wu and P. Yang.
+\href{https://arxiv.org/abs/2404.08913v2}{On the best approximation
+by finite Gaussian mixtures}.
+\emph{IEEE Transactions on Information Theory}, 71, 5469--5492, 2025.
+Locators refer to arXiv:2404.08913v2.
+
+\bibitem{B}
+L. Blanchi.
+\href{https://hexagonmath.org/pdf/2612.04804v1}{Gaussian kernel
+quadrature and the capacity of finite constellations}.
+Hexagon, 2612.04804v1, 20 December 2026.
+
+\bibitem{PW}
+Y. Polyanskiy and Y. Wu.
+\href{https://arxiv.org/abs/1302.0084v3}{Peak-to-average power ratio of
+good codes for Gaussian channel}. \emph{IEEE Transactions on Information
+Theory}, 60, 7655--7660, 2014. Locators refer to arXiv:1302.0084v3.
+
+\bibitem{KMF}
+T. Koch, A. Martinez and A. Guill\'en i F\`abregas.
+\href{https://www.tsc.uc3m.es/~koch/files/ISIT2012.pdf}{The capacity
+loss of dense constellations}. In \emph{IEEE International Symposium on
+Information Theory}, pp.~135--139, 2012.
+
+\bibitem{BD}
+L. Barletta and A. Dytso.
+\href{https://arxiv.org/abs/2604.14915v2}{Support size of
+\(\varepsilon\)-capacity-achieving inputs for the amplitude-constrained
+AWGN channel}. \emph{Entropy}, 28, article 500, 2026.
+
+\bibitem{Li}
+L. Li.
+\href{https://arxiv.org/abs/2612.25946v1}{Support asymptotics of the
+capacity-achieving input distribution for the Gaussian channel with
+peak and average power constraints via heat flow}.
+arXiv:2612.25946v1, 2026.
+
+\bibitem{KS}
+T. Karvonen and S. S\"arkk\"a.
+\href{https://arxiv.org/abs/1803.09532}{Gaussian kernel quadrature
+at scaled Gauss--Hermite nodes}.
+\emph{BIT Numerical Mathematics}, 59, 877--902, 2019.
+
+\bibitem{KOG}
+T. Karvonen, C. J. Oates and M. Girolami.
+\href{https://arxiv.org/abs/2004.12654}{Integration in reproducing
+kernel Hilbert spaces of Gaussian kernels}.
+\emph{Mathematics of Computation}, 90, 2209--2233, 2021.
+
+\bibitem{G}
+B. Gauthier.
+\href{https://doi.org/10.1007/s11117-024-01041-8}{Kernel embedding
+of measures and low-rank approximation of integral operators}.
+\emph{Positivity}, 28, article 29, 2024.
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions.
+\href{https://dlmf.nist.gov/18.18\#E28}{Section 18.18, Eq.~18.18.28},
+Mehler's formula.
+
+\bibitem{ST}
+F.-W. Sun and H. C. A. van Tilborg.
+\href{https://doi.org/10.1109/18.259663}{Approaching capacity by
+equiprobable signaling on the Gaussian channel}.
+\emph{IEEE Transactions on Information Theory}, 39, 1714--1716, 1993.
+\end{thebibliography}
+\end{document}
