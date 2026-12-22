@@ -1,0 +1,93 @@
+{
+  "track": "COMPLEX22",
+  "date": "2026-12-22",
+  "lean_version": "4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "nodes": [
+    {
+      "id": "N1_rank2d_tail",
+      "statement": "Exact 2D Eckart-Young tail formula 1 - sum_{n=0}^{L-1} (n+1)(1-r^2)^2 r^{2n} = (L(1-r^2)+1) r^{2L} for all L in N, r in R.",
+      "depends_on": [],
+      "risk_tier": "medium",
+      "numerical_status": "exact-checked",
+      "red_team_status": "attacked-survived",
+      "lean_status": "proved",
+      "lean_file": "Rank2D.lean",
+      "assumptions": []
+    },
+    {
+      "id": "N2_rank2d_c2",
+      "statement": "Uniform 2D bounded-statistic constant c2(beta/2) = ((1+beta/2)log(1+beta/2) - beta/2)/(beta/2)^2 > 0.432 for all 0 < beta < 1.",
+      "depends_on": [],
+      "risk_tier": "medium",
+      "numerical_status": "exact-checked",
+      "red_team_status": "attacked-survived",
+      "lean_status": "proved",
+      "lean_file": "Rank2D.lean",
+      "assumptions": []
+    },
+    {
+      "id": "N3_peak2d_converse",
+      "statement": "Unconditional finite 2D circular peak-power KL converse: for any measurable X, Z in R x R with Z ~ N(0, I_2) and ||X||_2^2 <= 2 B^2 sigma^2 a.s., KL(L(X+Z) || N(0, (1+sigma^2) I_2)) >= (1 - (1 + 2 log s)/s^2) exp(-cutoff2D(sigma, s, B)^2 / 2).",
+      "depends_on": [],
+      "risk_tier": "high",
+      "numerical_status": "exact-checked",
+      "red_team_status": "attacked-survived",
+      "lean_status": "proved",
+      "lean_file": "Peak2D.lean",
+      "assumptions": []
+    },
+    {
+      "id": "N4_ce_deg3_cert",
+      "statement": "Exact rational degree-3 2D radial Laguerre FT certificate Q3(v) = (7/4+v)(v-15/2)^2 >= 0 on v >= 0, P3 = FT[Q3] < 0 for all u >= 723/100, yielding Delta_LP,2 <= 387287/420000 and 4*sqrt(Delta_LP,2) < 3.84107 < 4.",
+      "depends_on": [],
+      "risk_tier": "critical",
+      "numerical_status": "exact-checked",
+      "red_team_status": "attacked-survived",
+      "lean_status": "proved",
+      "lean_file": "Certificate.lean",
+      "assumptions": []
+    },
+    {
+      "id": "N4b_ce_deg5_cert",
+      "statement": "Exact rational degree-5 2D radial Laguerre FT certificate Q5(v) = (16167/10000+v)(v-50815/10000)^2(v-166816/10000)^2 >= 0 on v >= 0, P5 = FT[Q5] < 0 for all u >= 1048/100 (all 6 exact Taylor coefficients strictly negative), yielding Delta_LP,2 <= 106288498240866566123/116354753998799083300 and 4*sqrt(Delta_LP,2) < 3.82307 (0.363% from A2).",
+      "depends_on": [],
+      "risk_tier": "critical",
+      "numerical_status": "exact-checked",
+      "red_team_status": "attacked-survived",
+      "lean_status": "proved",
+      "lean_file": "Certificate.lean",
+      "assumptions": []
+    },
+    {
+      "id": "N5_strat_lattice_ach",
+      "statement": "Radially stratified dual-packing lattice achievability in R^D for arbitrary relative rates of P, m^(1/D)/sqrt(P), B -> infinity, including smooth partition of unity, Poisson summation, buffer truncation without P^(D/4), and power matching.",
+      "depends_on": [],
+      "risk_tier": "critical",
+      "numerical_status": "synthetic-checked",
+      "red_team_status": "attacked-survived",
+      "lean_status": "open",
+      "lean_file": null,
+      "assumptions": [
+        "Paper-proved; not yet formalized in Lean 4"
+      ]
+    },
+    {
+      "id": "N6_ce_positive_converse",
+      "statement": "Cohn-Elkies-Viazovska cube-tiling localization converse in R^D for positive m-point Gaussian mixtures (1 << E << sqrt(P) in chi^2, log P << E << sqrt(P) in KL/capacity), plus analytical Fourier transform identity connecting ft3 to the 2D radial integral and general D >= 3 peak/rank lifts.",
+      "depends_on": [
+        "N4_ce_deg3_cert",
+        "N4b_ce_deg5_cert"
+      ],
+      "risk_tier": "critical",
+      "numerical_status": "synthetic-checked",
+      "red_team_status": "attacked-survived",
+      "lean_status": "open",
+      "lean_file": null,
+      "assumptions": [
+        "Paper-proved; not yet formalized in Lean 4"
+      ]
+    }
+  ]
+}
