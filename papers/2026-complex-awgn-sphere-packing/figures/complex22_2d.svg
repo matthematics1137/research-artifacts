@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img" aria-labelledby="t1 d1">
+  <title id="t1">2D Complex AWGN Leading Exponent Coefficients</title>
+  <desc id="d1">Horizontal comparison of 2D high-SNR constellation capacity exponent coefficients from Product Gauss-Hermite (2.8284) through Stratified A2 (3.8093), degree-5 and Lean-verified degree-3 Cohn-Elkies LP converses (3.8231 and 3.8411), and the signed rank converse (4.0000).</desc>
+  <rect x="0" y="0" width="720" height="330" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="24" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Complex AWGN (D = 2): Coefficient of &#x221A;m / &#x221A;P in &#x2212;log &#x0394;</text>
+  <text x="24" y="49" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">Positive 2D constellations are bracketed strictly inside [3.8093, 3.8411], separated from the signed rank bound 4.0000</text>
+
+  <!-- Gridlines: range 2.5 to 4.1 -> x = 215 + (v - 2.5)/1.6 * 435 -->
+  <!-- 2.5: 215, 2.8: 296.6, 3.0: 350.9, 3.2: 405.3, 3.4: 459.7, 3.6: 514.1, 3.8: 568.4, 4.0: 622.8 -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="215" y1="68" x2="215" y2="278"/>
+    <line x1="350.9" y1="68" x2="350.9" y2="278"/>
+    <line x1="486.9" y1="68" x2="486.9" y2="278"/>
+    <line x1="568.4" y1="68" x2="568.4" y2="278"/>
+    <line x1="622.8" y1="68" x2="622.8" y2="278"/>
+  </g>
+
+  <!-- Bracket highlight band [3.8093, 3.8411] -->
+  <!-- 3.8093 -> 571.0, 3.8411 -> 579.6 -->
+  <rect x="571.0" y="68" width="8.6" height="210" fill="#0d9488" fill-opacity="0.18"/>
+  <line x1="571.0" y1="68" x2="571.0" y2="278" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="579.6" y1="68" x2="579.6" y2="278" stroke="#b45309" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="622.8" y1="68" x2="622.8" y2="278" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Bars -->
+  <!-- 1. Product GH: 2.8284 -> 304.3 -->
+  <text x="206" y="92" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#1e293b">Square QAM / Prod. GH</text>
+  <rect x="215" y="78" width="89.3" height="20" rx="3" fill="#94a3b8"/>
+  <text x="311" y="92" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#334155">2.8284</text>
+
+  <!-- 2. Disk-Truncated GH: 2.9727 -> 343.5 -->
+  <text x="206" y="122" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#1e293b">Disk-Truncated GH</text>
+  <rect x="215" y="108" width="128.5" height="20" rx="3" fill="#64748b"/>
+  <text x="350" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#334155">2.9727</text>
+
+  <!-- 3. Variable-Ring Polar: 3.5449 -> 499.1 -->
+  <text x="206" y="152" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#1e293b">Polar GL &#x00D7; Fourier*</text>
+  <rect x="215" y="138" width="284.1" height="20" rx="3" fill="#2563eb"/>
+  <text x="506" y="152" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#1e3a8a">3.5449</text>
+
+  <!-- 4. Stratified A2 Achievable: 3.8093 -> 571.0 -->
+  <text x="206" y="182" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">Stratified A&#x2082; (Thm. 3)</text>
+  <rect x="215" y="168" width="356.0" height="20" rx="3" fill="#0f766e"/>
+  <text x="577" y="182" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f766e">3.8093 (+34.7%)</text>
+
+  <!-- 5. Deg-5 CE-LP Converse: 3.8231 -> 574.7 -->
+  <text x="206" y="212" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#92400e">CE-LP deg-5 (exact rat.)</text>
+  <rect x="215" y="198" width="359.7" height="20" rx="3" fill="#d97706"/>
+  <text x="581" y="212" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#92400e">3.8231 (0.36% gap)</text>
+
+  <!-- 6. Deg-3 CE-LP Converse (Lean): 3.8411 -> 579.6 -->
+  <text x="206" y="242" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#b45309">CE-LP deg-3 (Lean&#x2020;)</text>
+  <rect x="215" y="228" width="364.6" height="20" rx="3" fill="#b45309"/>
+  <text x="586" y="242" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#b45309">3.8411</text>
+
+  <!-- 7. Signed Rank Converse: 4.0000 -> 622.8 -->
+  <text x="206" y="272" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">Signed Rank UB (Thm. 1)</text>
+  <rect x="215" y="258" width="407.8" height="20" rx="3" fill="#134453"/>
+  <text x="629" y="272" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#134453">4.0000</text>
+
+  <!-- Axis ticks -->
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">
+    <text x="215" y="294">2.5</text>
+    <text x="350.9" y="294">3.0</text>
+    <text x="486.9" y="294">3.5</text>
+    <text x="568.4" y="294">3.8</text>
+    <text x="622.8" y="294">4.0</text>
+  </g>
+  <line x1="215" y1="278" x2="660" y2="278" stroke="#64748b" stroke-width="1"/>
+  <text x="24" y="315" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#64748b">*Numerical heuristic (formal uniform-in-P proof open). &#x2020;Exact rational Laguerre certificate proved unconditionally in Lean 4; localization link is paper-proved.</text>
+</svg>

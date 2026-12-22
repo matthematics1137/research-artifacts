@@ -1,0 +1,1764 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.98in,top=1.0in,bottom=1.0in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{19,68,83}
+\definecolor{teal}{RGB}{15,118,110}
+\definecolor{amber}{RGB}{180,83,9}
+\definecolor{slate}{RGB}{71,85,105}
+\definecolor{lightbg}{RGB}{248,250,252}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Sphere Packing, Radially Stratified Lattices, and High-SNR Multidimensional Gaussian Constellation Capacity},
+ pdfsubject={High-SNR finite-constellation capacity on the D-dimensional AWGN channel},
+ pdfauthor={Matthew Schwartz}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\loss}{\Delta}
+\newcommand{\KL}[2]{D\bigl(#1\,\|\,#2\bigr)}
+\newcommand{\chisq}[2]{\chi^2\bigl(#1\,\|\,#2\bigr)}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\HS}{\mathrm{HS}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.6pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+
+\newcommand{\singleauthorinfo}[1]{\\[0.25em]{\small #1}}
+\author{Matthew Schwartz\singleauthorinfo{Independent researcher \enspace
+\href{https://orcid.org/0009-0009-4171-7247}{ORCID 0009-0009-4171-7247}
+\enspace \href{mailto:matthew.schwartz.research@gmail.com}{\texttt{matthew.schwartz.research@gmail.com}}}}
+\makeatletter
+\newcommand{\paperbyline}{\@author}
+\makeatother
+\begin{document}
+\begin{center}
+{\Large\bfseries Sphere Packing, Radially Stratified Lattices, and High-SNR\\[3pt] Multidimensional Gaussian Constellation Capacity\par}
+\vspace{6pt}
+{\small Preprint \enspace\(\cdot\)\enspace 22 December 2026\par}
+{\large\paperbyline\par}\vspace{4pt}
+\end{center}
+
+\begin{abstract}
+How many constellation points and how much peak power does a
+\(D\)-dimensional additive white Gaussian noise (AWGN) transmitter need
+to approach Gaussian channel capacity at high signal-to-noise ratio
+(SNR)? Consider \(Y=X+Z\) in \(\R^D\) with \(Z\sim\N(0,I_D)\), average
+power budget \(\E\norm{X}_2^2\le DP\), at most \(m\) constellation
+points, and spherical peak-power budget \(\norm{X}_2^2\le DB^2P\).
+First, lifting the scalar Hermite rank argument yields a universal
+finite-SNR lower bound whose high-SNR exponent is
+\((D!)^{1/D}\,2\sqrt{2}\,m^{1/D}/\sqrt{P}\)---valid even for signed
+\(m\)-point mixtures---together with a finite spherical peak-power
+converse matching exponent \(DB^2/2\) (twice the square-peak exponent
+in \(D=2\), and \(D\) times the \(\ell_\infty\) exponent in \(\R^D\)).
+Second, we construct radially stratified dual-packing lattice
+constellations meeting \(\E\norm{X}_2^2=DP\) and
+\(\norm{X}_2^2\le DB^2P\) exactly, attaining the exponent
+\(\min\{\Delta(\Lambda_0^*)^{1/D}(D!)^{1/D}\,2\sqrt{2}\,m^{1/D}/\sqrt{P},\,DB^2/2\}\)
+across arbitrary relative rates as \(P\), \(m^{1/D}/\sqrt{P}\), and
+\(B\) diverge, where \(\Delta(\Lambda_0^*)\) is the sphere-packing
+density of the dual lattice. Third, we prove a Cohn--Elkies linear
+programming converse showing that no positive \(m\)-point Gaussian
+mixture (with or without power limits) can surpass exponent
+\(\Delta_{\mathrm{LP},D}^{1/D}(D!)^{1/D}\,2\sqrt{2}\,m^{1/D}/\sqrt{P}\)
+for \(\chi^2\) divergence when \(1\ll m^{1/D}/\sqrt{P}\ll\sqrt{P}\) and
+for relative entropy and capacity gap when
+\(\log P\ll m^{1/D}/\sqrt{P}\ll\sqrt{P}\). Combining these results with
+Viazovska's theorem and its \(24\)-dimensional counterpart yields exact
+optimal exponents in \(D=1\) (\(\Z\)), \(D=8\) (\(E_8\)), and \(D=24\)
+(\(\Lambda_{24}\)), while exact rational degree-\(3\) and degree-\(5\) Laguerre
+certificates unconditionally separate positive \(2\mathrm{D}\)
+constellations from the signed rank bound (\(3.80925\le c_{2,+}\le
+3.82307<4\)) and rule out uniform \(m\sim L^2/2\) positive
+\(2\mathrm{D}\) Gaussian cubatures. Core finite \(2\mathrm{D}\)
+components (45 named theorems, including both exact certificates) are
+formally verified in Lean~4.24.0.
+\end{abstract}
+
+\section{Introduction and Main Results}
+Consider the \(D\)-dimensional AWGN channel \(Y=X+Z\), where
+\(Z\sim\N(0,I_D)\) is independent of \(X\in\R^D\). Write
+\(\varphi_v(x)=(2\pi v)^{-D/2}\exp(-\norm{x}_2^2/(2v))\) for the
+isotropic Gaussian density of per-coordinate variance \(v>0\). Under the
+average-power constraint \(\E\norm{X}_2^2\le DP\), the capacity in nats
+per channel use is \(C^{(D)}(P)=\frac{D}{2}\log(1+P)\), uniquely
+attained by \(X\sim\N(0,PI_D)\). For any input \(X\) satisfying
+\(\E\norm{X}_2^2\le DP\), expanding the differential entropy yields the
+exact capacity-gap identity
+\begin{equation}\label{eq:capgap}
+ C^{(D)}(P)-I(X;Y)
+ \;=\;
+ \KL{\mathcal{L}(Y)}{\N(0,(1+P)I_D)}
+ \;+\;\frac{DP-\E\norm{X}_2^2}{2(1+P)}.
+\end{equation}
+Let \(\loss_{m,B}^{(D)}(P):=\inf\{C^{(D)}(P)-I(X;Y)\}\) denote the
+minimum capacity gap over discrete inputs \(X\) supported on at most
+\(m\) points with \(\E\norm{X}_2^2\le DP\) and spherical peak-to-average
+power ratio (PAPR) constraint \(\norm{X}_2^2\le DB^2P\) almost surely.
+Let \(a_{m,B}^{(D)}(P):=\inf\KL{\mathcal{L}(Y)}{\N(0,(1+P)I_D)}\) denote
+the corresponding infimum of output relative entropy over \(m\)-point
+inputs obeying the peak constraint alone (without an average-power
+constraint). By \eqref{eq:capgap},
+\(a_{m,B}^{(D)}(P)\le \loss_{m,B}^{(D)}(P)\), with equality whenever
+\(\E\norm{X}_2^2=DP\). We omit the subscript \(B\) when \(B=\infty\).
+Throughout, write
+\begin{align}\label{eq:params}
+ \beta &:= \frac{P}{1+P}, &
+ d &:= \sqrt{1-\beta^2} = \frac{\sqrt{1+2P}}{1+P}, \nonumber\\
+ r &:= \frac{\sqrt{1+2P}-1}{\sqrt{1+2P}+1} = \frac{1-d}{1+d}, &
+ E_{\mathrm{ch}} &:= -2\log r = 2\operatorname{arctanh} d.
+\end{align}
+As \(P\to\infty\), \(E_{\mathrm{ch}}\sim 2\sqrt{2}/\sqrt{P}\) and
+\(1-r^2=2d/(1+d)\sim 2\sqrt{2}/\sqrt{P}\). We also write
+\(\omega_D=\pi^{D/2}/\Gamma(D/2+1)\) for the volume of the unit
+Euclidean ball in \(\R^D\), \(\Delta(\Lambda_0^*)=\omega_D
+(\lambda_1(\Lambda_0^*)/2)^D\) for the sphere-packing density of the
+dual of a unit-covolume lattice \(\Lambda_0\subset\R^D\) (with shortest
+nonzero dual vector length \(\lambda_1(\Lambda_0^*)\)), and
+\(\Delta_D\) for the supremum sphere-packing density in \(\R^D\).
+
+In dimension \(D=1\), the high-SNR joint exponent of alphabet size and
+peak power is determined in~\cite{P1} (see also~\cite{Bl} for the sharp
+fixed-\(P\) constant): \(-\log\loss_{m,B}^{(1)}(P)\sim
+\min\{2\sqrt{2}\,m/\sqrt{P},\,B^2/2\}\). In \(D\ge 2\) dimensions---most
+prominently the complex (I--Q) channel \(D=2\)---a fundamentally new
+geometric phenomenon appears. Product Gauss--Hermite constellations
+(square QAM) achieve only the \(1\mathrm{D}\) coefficient \(2\sqrt{2}\)
+multiplying \(m^{1/D}/\sqrt{P}\). Lifting the scalar Hermite rank
+obstruction gives the larger upper bound
+\((D!)^{1/D}\,2\sqrt{2}\,m^{1/D}/\sqrt{P}\) (equal to \(4\sqrt{m}/\sqrt{P}\)
+in \(D=2\)), which ignores nonnegativity of probability weights. We
+show that positivity introduces an exact sphere-packing factor
+\(\Delta_D^{1/D}\).
+
+\subsection{Main Theorems}
+
+\begin{theorem}[Universal \(D\)-Dimensional Rank--KL Converse]\label{th:rank}
+For every integer \(D\ge 1\), every \(P>0\), and every integer \(m\ge 1\),
+let \(L\ge 1\) be the unique integer such that
+\(\binom{L+D-2}{D}<m\le\binom{L+D-1}{D}\). Define the negative-binomial
+tail
+\begin{equation}\label{eq:tauD}
+ \tau_D(m,r)
+ \;:=\;
+ \left(\binom{L+D-1}{D}-m\right)(1-r^2)^D r^{2(L-1)}
+ \;+\;
+ \sum_{k=0}^{D-1}\binom{L+D-1}{k}(1-r^2)^k r^{2(L+D-1-k)},
+\end{equation}
+and set \(A_D(P):=\frac{(1+\beta)^{D/2}-1}{2}\) and
+\(c(a):=\frac{(1+a)\log(1+a)-a}{a^2}\) for \(a>0\). Then
+\begin{equation}\label{eq:rankkl}
+ -\log\bigl(1-c(A_D(P))\,\tau_D(m,r)\bigr)
+ \;\le\; a_m^{(D)}(P) \;\le\; \loss_m^{(D)}(P).
+\end{equation}
+In particular, \(c(A_D(P))>c\bigl(\frac{2^{D/2}-1}{2}\bigr)>0\)
+uniformly in \(P>0\) (e.g., \(c(A_1(P))>0.468\),
+\(c(A_2(P))>6\log(3/2)-2>0.432\), \(c(A_3(P))>0.393\),
+\(c(A_4(P))>0.351\)), and along any sequence with \(P\to\infty\) and
+\(m^{1/D}/\sqrt{P}\to\infty\),
+\begin{equation}\label{eq:ranklim}
+ \limsup \frac{-\log a_m^{(D)}(P)}{(D!)^{1/D}\,2\sqrt{2}\,m^{1/D}/\sqrt{P}}
+ \;\le\; 1.
+\end{equation}
+The same lower bound holds for output \(\chi^2\) divergence
+\(\chisq{\mathcal{L}(Y)}{\N(0,(1+P)I_D)}\) and does not require
+nonnegativity of the \(m\) weights (it applies to signed \(m\)-point
+Gaussian combinations).
+\end{theorem}
+
+\begin{theorem}[Exact Finite Spherical Peak-Power Converse]\label{th:peak}
+Fix an integer \(D\ge 2\), and let \(s:=\sqrt{1+P}\),
+\(\sigma:=\sqrt{P}\), and \(\overline{F}_{\chi_D^2}(x):=\Pr(\chi_D^2>x)\).
+For any random vector \(X\in\R^D\) (with no independence, density, or
+finite-alphabet assumption) satisfying \(\norm{X}_2^2\le DB^2P\) almost
+surely, define
+\begin{equation}\label{eq:peak-u}
+ u \;:=\; \frac{s B\sqrt{D} + \sqrt{DB^2 + 2D\log s}}{\sigma}.
+\end{equation}
+Then for every \(P>0\) and every \(B>0\),
+\begin{equation}\label{eq:peakD}
+ \KL{\mathcal{L}(X+Z)}{\N(0,s^2 I_D)}
+ \;\ge\;
+ \left(1-\frac{1+2\log s}{s^2}\right)\overline{F}_{\chi_D^2}(u^2).
+\end{equation}
+In \(D=2\), \(\overline{F}_{\chi_2^2}(u^2)=\ee^{-u^2/2}\) gives the
+elementary closed form
+\begin{equation}\label{eq:peak2}
+ a_{m,B}^{(2)}(P)
+ \;\ge\;
+ \left(1-\frac{1+2\log s}{s^2}\right)\exp\!\left(-\frac{u^2}{2}\right),
+ \qquad
+ u=\frac{\sqrt{2}\,sB+\sqrt{2B^2+4\log s}}{\sigma}.
+\end{equation}
+Consequently, for every \(D\ge 2\) and any sequence with \(P\to\infty\)
+and \(B\to\infty\) at arbitrary relative rates,
+\begin{equation}\label{eq:peaklim}
+ \limsup \frac{-\log a_{m,B}^{(D)}(P)}{DB^2/2} \;\le\; 1.
+\end{equation}
+\end{theorem}
+
+Under a square/hypercube (\(\ell_\infty\)) peak constraint
+\(\max_{1\le i\le D}\abs{X_i}\le B\sqrt{P}\) (having the same corner
+PAPR \(B^2\)), projecting to one coordinate yields exponent at most
+\(B^2/2\)---smaller than \eqref{eq:peaklim} by a full factor of \(D\)
+(\(3.01\,\mathrm{dB}\) in \(D=2\)).
+
+\begin{theorem}[Radially Stratified Dual-Packing Lattice Achievability]\label{th:ach}
+Fix a dimension \(D\ge 1\) and any lattice \(\Lambda_0\subset\R^D\) of
+covolume \(\det(\Lambda_0)=1\), with dual sphere-packing density
+\(\Delta(\Lambda_0^*)=\omega_D(\lambda_1(\Lambda_0^*)/2)^D\). Along any
+sequence \((P,m,B)\) with \(P\to\infty\), \(m^{1/D}/\sqrt{P}\to\infty\),
+and \(B\to\infty\) at arbitrary relative rates, there exist \(m\)-point
+discrete random vectors \(X\) in \(\R^D\) satisfying
+\(\E\norm{X}_2^2=DP\) exactly and \(\norm{X}_2^2\le DB^2P\) almost
+surely such that
+\begin{equation}\label{eq:ach}
+ \liminf
+ \frac{-\log\loss_{m,B}^{(D)}(P)}
+ {\min\bigl\{\Delta(\Lambda_0^*)^{1/D}(D!)^{1/D}\,2\sqrt{2}\,m^{1/D}/\sqrt{P},\;DB^2/2\bigr\}}
+ \;\ge\; 1.
+\end{equation}
+More precisely, constructing at inflated power
+\(P_b=P\ee^{1/(10E_b)}\) with smoothing \(\eta=P_b^{1/10}\), shell
+count \(K=\lfloor\min(E_b/2,P_b^{1/5})\rfloor\), and uniform buffer
+\(b_k=\sqrt{2E_b}\,\eta\) incurs relative exponent error
+\(O_{\Lambda_0,D}(P^{-1/5}+E_b^{-1})\) for \(D\ge 2\) and
+\(O(P^{-1/10}+E_b^{-1/2})\) for \(D=1\), uniformly across all relative
+growth rates of \(P\) and \(E_b\) (including \(E_b\gg P\) and
+\(E_b\ll\log P\)).
+\end{theorem}
+
+By Petersen--Middleton duality, the optimal sampling lattice
+\(\Lambda_0\) is the \emph{dual} of the densest sphere packing (e.g.,
+\(\mathrm{BCC}\) in \(D=3\) so \(\Lambda_0^*=\mathrm{FCC}\); self-dual
+\(A_2,D_4,E_8,\Lambda_{24}\) in \(D=2,4,8,24\)). In \(D=2\), hexagonal
+\(A_2\) achieves \(\sqrt{8\pi/\sqrt{3}}\approx 3.80925\), a \(34.7\%\)
+exponent gain over square QAM (\(2\sqrt{2}\approx 2.82843\)), using
+\(44.9\%\) fewer constellation points at a given vanishing-loss target.
+
+\begin{theorem}[Cohn--Elkies Linear-Programming Converse for Positive Mixtures]\label{th:ce}
+Fix \(D\ge 1\), and denote the Fourier transform by
+\(\widehat{f}(x)=\int_{\R^D}f(k)\ee^{-2\pi i\inner{k}{x}}\,\dd k\).
+Let \(\Delta_{\mathrm{LP},D}:=\inf\Delta(f_1)\) be the Cohn--Elkies
+sphere-packing linear-programming bound~\cite{CE}, taken over radial
+Schwartz functions \(f_1\in\mathcal{S}(\R^D)\) satisfying \(f_1(0)>0\),
+\(f_1(k)\le 0\) for \(\norm{k}_2\ge r_0\), and \(\widehat{f_1}\ge 0\),
+where \(\Delta(f_1):=\omega_D(r_0/2)^D f_1(0)/\widehat{f_1}(0)\).
+Consider any \(m\)-point probability measure
+\(\mu=\sum_{a=1}^m w_a\delta_{x_a}\) (\(w_a\ge 0\), \(\sum_a w_a=1\))
+on \(\R^D\), with no average-power or peak-power restriction, and let
+\(p=\mu*\varphi_1\).
+\begin{enumerate}
+ \item \emph{(\(\chi^2\) regime.)} Along any sequence \((P,m)\) with
+ \(P\to\infty\) and \(1\ll m^{1/D}/\sqrt{P}\ll\sqrt{P}\),
+ \begin{equation}\label{eq:ce-chi2}
+  \limsup
+  \frac{-\log\inf_\mu\chisq{\mu*\varphi_1}{\varphi_{1+P}}}
+  {\Delta_{\mathrm{LP},D}^{1/D}(D!)^{1/D}\,2\sqrt{2}\,m^{1/D}/\sqrt{P}}
+  \;\le\; 1.
+ \end{equation}
+ \item \emph{(Relative entropy and capacity-gap regime.)} Along any
+ sequence \((P,m)\) with \(P\to\infty\) and
+ \(\log P\ll m^{1/D}/\sqrt{P}\ll\sqrt{P}\),
+ \begin{equation}\label{eq:ce-kl}
+  \limsup
+  \frac{-\log\loss_m^{(D)}(P)}
+  {\Delta_{\mathrm{LP},D}^{1/D}(D!)^{1/D}\,2\sqrt{2}\,m^{1/D}/\sqrt{P}}
+  \;\le\;
+  \limsup
+  \frac{-\log a_m^{(D)}(P)}
+  {\Delta_{\mathrm{LP},D}^{1/D}(D!)^{1/D}\,2\sqrt{2}\,m^{1/D}/\sqrt{P}}
+  \;\le\; 1.
+ \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Exact Optimal Exponents in \(D=1,8,24\) and Unconditional \(2\mathrm{D}\) Separation]\label{cor:exact}
+Combining Theorems~\ref{th:peak}--\ref{th:ce} with
+Viazovska~\cite{V} (\(D=8\), \(\Delta_{\mathrm{LP},8}=\Delta(E_8)=\pi^4/384\))
+and Cohn--Kumar--Miller--Radchenko--Viazovska~\cite{CKMRV17}
+(\(D=24\), \(\Delta_{\mathrm{LP},24}=\Delta(\Lambda_{24})=\pi^{12}/12!\)),
+for \(D\in\{1,8,24\}\) and any sequence with \(P\to\infty\),
+\(\log P\ll m^{1/D}/\sqrt{P}\ll\sqrt{P}\), and \(B\to\infty\),
+\begin{align}\label{eq:exactD}
+ \lim
+ \frac{-\log\loss_{m,B}^{(D)}(P)}
+ {\min\bigl\{\Delta_D^{1/D}(D!)^{1/D}\,2\sqrt{2}\,m^{1/D}/\sqrt{P},\;DB^2/2\bigr\}}
+ &= 1, \nonumber\\
+ \lim
+ \frac{-\log a_{m,B}^{(D)}(P)}
+ {\min\bigl\{\Delta_D^{1/D}(D!)^{1/D}\,2\sqrt{2}\,m^{1/D}/\sqrt{P},\;DB^2/2\bigr\}}
+ &= 1,
+\end{align}
+with the same limit for \(-\log\chisq{\mu*\varphi_1}{\varphi_{1+P}}\)
+(without the peak term) across \(1\ll m^{1/D}/\sqrt{P}\ll\sqrt{P}\).
+In \(D=2\), the explicit degree-\(3\) Laguerre certificate
+\(Q_3(v)=(\frac{7}{4}+v)(v-\frac{15}{2})^2\) (formally checked in
+Lean~4) proves \(\Delta_{\mathrm{LP},2}\le 387287/420000\), which
+unconditionally separates positive \(2\mathrm{D}\) mixtures from the
+signed rank bound \(4\):
+\begin{equation}\label{eq:2dbracket}
+ 3.809251 \;<\; \sqrt{\frac{8\pi}{\sqrt{3}}}
+ \;\le\; c_{2,+}
+ \;\le\; 4\sqrt{\frac{387287}{420000}}
+ \;<\; 3.841067 \;<\; 4.
+\end{equation}
+The exact-rational degree-\(5\) certificate
+\(Q_5(v)=(\frac{16167}{10000}+v)(v-\frac{50815}{10000})^2(v-\frac{166816}{10000})^2\)
+tightens the upper bound to \(4\sqrt{\Delta_{\mathrm{LP},2}}\le 3.823060\)
+(within \(0.36\%\) of \(A_2\)).
+\end{corollary}
+
+Here \(c_{2,+}\) denotes any subsequential limit of
+\((-\log\inf_\mu\chisq{\mu*\varphi_1}{\varphi_{1+P}})/(\sqrt{m}/\sqrt{P})\)
+along \(1\ll\sqrt{m}/\sqrt{P}\ll\sqrt{P}\), or of
+\((-\log\loss_m^{(2)}(P))/(\sqrt{m}/\sqrt{P})\) along
+\(\log P\ll\sqrt{m}/\sqrt{P}\ll\sqrt{P}\).
+
+\begin{corollary}[Positive \(2\mathrm{D}\) Gaussian Cubature Obstruction]\label{cor:cub}
+Unconditionally from the degree-\(3\) certificate, for any fixed
+\(\eps>0\) and any sequence \((P,L,m)\) with \(P\to\infty\),
+\(1\ll L/\sqrt{P}\ll\sqrt{P}\), and
+\(m\le\bigl(\frac{210000}{387287}-\eps\bigr)L^2\)
+(\(\approx 0.5422\,L^2\); in particular \(m\sim L^2/2\)), no sequence of
+positive \(m\)-point \(2\mathrm{D}\) probability measures \(\mu\) can
+achieve \(\chisq{\mu*\varphi_1}{\varphi_{1+P}}\le
+\ee^{o(L/\sqrt{P})}r^{2L}\). The degree-\(5\) certificate raises the
+unconditional constant to \(\approx 0.5474\,L^2\); conditional on the
+conjecture \(\Delta_{\mathrm{LP},2}=\Delta(A_2)\), it reaches
+\((\sqrt{3}/\pi)L^2\approx 0.5513\,L^2\).
+\end{corollary}
+
+\begin{table}[t]
+\centering
+\caption{Leading coefficients of \(m^{1/D}/\sqrt{P}\) in
+\(-\log\loss_m^{(D)}(P)\) across dimensions \(D\in\{1,2,3,4,8,24\}\).
+Values for \(D=3,4\) LP bounds use Cohn--Elkies~\cite{CE}.}
+\label{tab:dims}
+\begin{tabular}{@{}rlrrrrc@{}}
+\toprule
+\(D\) & Dual lattice \(\Lambda_0\) & Prod.\ GH & Strat.\ (Thm.~\ref{th:ach}) & CE--LP (Thm.~\ref{th:ce}) & Rank (Thm.~\ref{th:rank}) & Gain \\
+\midrule
+1  & \(\Z\)                  & 2.8284 & \textbf{2.8284} & \textbf{2.8284} & 2.8284  & 1.00\(\times\) \\
+2  & \(A_2\) (deg-3, Lean)   & 2.8284 & 3.8093          & 3.8411          & 4.0000  & 1.35\(\times\) \\
+2  & \(A_2\) (deg-5, Lean)   & 2.8284 & 3.8093          & 3.8231          & 4.0000  & 1.35\(\times\) \\
+3  & BCC (\(\Lambda_0^*\)=FCC) & 2.8284 & 4.6498        & 4.7305          & 5.1396  & 1.64\(\times\) \\
+4  & \(D_4\)                 & 2.8284 & 5.5481          & 5.6162          & 6.2603  & 1.96\(\times\) \\
+8  & \(E_8\)                 & 2.8284 & \textbf{8.9695} & \textbf{8.9695}~\cite{V} & 10.6472 & \textbf{3.17\(\times\)} \\
+24 & Leech \(\Lambda_{24}\)  & 2.8284 & \textbf{21.3699}& \textbf{21.3699}~\cite{CKMRV17} & 27.7273 & \textbf{7.56\(\times\)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % x maps [2.5, 4.15] -> [0, 8.6]
+  \def\xscale{5.21}
+  \fill[lightbg,rounded corners=4pt] (-3.55,-0.55) rectangle (9.65,3.25);
+  % Gridlines
+  \foreach \v in {2.5,3.0,3.5,3.8,4.0} {
+    \pgfmathsetmacro{\xx}{(\v-2.5)*\xscale}
+    \draw[slate!25,thin] (\xx,0.05) -- (\xx,2.85);
+    \node[font=\footnotesize,slate] at (\xx,-0.18) {\v};
+  }
+  % Bracket highlight [3.8093, 3.8411]
+  \pgfmathsetmacro{\xa}{(3.8093-2.5)*\xscale}
+  \pgfmathsetmacro{\xb}{(3.8411-2.5)*\xscale}
+  \pgfmathsetmacro{\xc}{(4.0-2.5)*\xscale}
+  \fill[teal!18] (\xa,0.05) rectangle (\xb,2.85);
+  \draw[teal,dashed,thin] (\xa,0.05) -- (\xa,2.85);
+  \draw[amber,dashed,thin] (\xb,0.05) -- (\xb,2.85);
+  \draw[slate,dashed,thin] (\xc,0.05) -- (\xc,2.85);
+  % Bars (y, label, value, color, note)
+  \foreach \y/\lbl/\v/\col/\note in {
+    2.55/{Square QAM / Prod.\ GH}/2.8284/slate!55/{2.8284},
+    2.15/{Disk-truncated GH}/2.9727/slate!80/{2.9727},
+    1.75/{Polar GL \(\times\) Fourier\(^*\)}/3.5449/blue!65!ink/{3.5449},
+    1.35/{Stratified \(A_2\) (Thm.~\ref{th:ach})}/3.8093/teal/{3.8093 (+34.7\%)},
+    0.95/{CE--LP deg-5 (Lean\(\dagger\))}/3.8231/amber!80!yellow/{3.8231 (0.36\% gap)},
+    0.55/{CE--LP deg-3 (Lean\(\dagger\))}/3.8411/amber/{3.8411},
+    0.15/{Signed rank UB (Thm.~\ref{th:rank})}/4.0000/ink/{4.0000}
+  } {
+    \pgfmathsetmacro{\xx}{(\v-2.5)*\xscale}
+    \node[anchor=east,font=\footnotesize,ink] at (-0.15,\y+0.11) {\lbl};
+    \fill[\col,rounded corners=1pt] (0,\y) rectangle (\xx,\y+0.22);
+    \node[anchor=west,font=\scriptsize\bfseries,\col] at (\xx+0.08,\y+0.11) {\note};
+  }
+  \draw[slate,thin] (0,0.05) -- (8.6,0.05);
+\end{tikzpicture}
+\caption{Complex AWGN (\(D=2\)) leading coefficients of
+\(\sqrt{m}/\sqrt{P}\) in \(-\log\loss\). Positive \(2\mathrm{D}\)
+constellations are unconditionally bracketed in \([3.8093,3.8411]\),
+strictly below the signed rank converse \(4.0000\).
+\(^*\)Numerical design (uniform-in-\(P\) proof open).
+\(\dagger\)Algebraic certificate proved unconditionally in Lean~4; the
+localization link (Theorem~\ref{th:ce}) is paper-proved.}
+\label{fig:2d}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[lightbg,rounded corners=4pt] (-0.95,-0.75) rectangle (11.6,4.55);
+  % y maps [0, 30] -> [0, 4.1], scale 0.13667
+  \def\ys{0.13667}
+  \foreach \v in {0,5,10,15,20,25,30} {
+    \pgfmathsetmacro{\yy}{\v*\ys}
+    \draw[slate!25,thin] (0,\yy) -- (11.1,\yy);
+    \node[anchor=east,font=\footnotesize,slate] at (-0.12,\yy) {\v};
+  }
+  % Prod GH line
+  \pgfmathsetmacro{\ygh}{2.8284*\ys}
+  \draw[slate!75,thick,dashed] (0,\ygh) -- (11.1,\ygh);
+  \node[anchor=south east,font=\scriptsize,slate] at (11.05,\ygh+0.04) {Prod.\ GH = 2.83};
+  % Category x: 0.9, 2.8, 4.7, 6.6, 8.5, 10.4
+  % Signed rank UB
+  \draw[ink,thick,dashed]
+    (0.9,{2.8284*\ys}) -- (2.8,{4.0000*\ys}) -- (4.7,{5.1396*\ys}) --
+    (6.6,{6.2603*\ys}) -- (8.5,{10.6472*\ys}) -- (10.4,{27.7273*\ys});
+  \foreach \x/\v in {0.9/2.8284,2.8/4.0000,4.7/5.1396,6.6/6.2603,8.5/10.6472,10.4/27.7273}
+    \fill[ink] (\x,{\v*\ys}) circle (2pt);
+  % CE-LP UB
+  \draw[amber,thick]
+    (0.9,{2.8284*\ys}) -- (2.8,{3.8411*\ys}) -- (4.7,{4.7305*\ys}) --
+    (6.6,{5.6162*\ys}) -- (8.5,{8.9695*\ys}) -- (10.4,{21.3699*\ys});
+  % Stratified Lattice
+  \draw[teal,very thick]
+    (0.9,{2.8284*\ys}) -- (2.8,{3.8093*\ys}) -- (4.7,{4.6498*\ys}) --
+    (6.6,{5.5481*\ys}) -- (8.5,{8.9695*\ys}) -- (10.4,{21.3699*\ys});
+  \foreach \x/\v in {0.9/2.8284,2.8/3.8093,4.7/4.6498,6.6/5.5481,8.5/8.9695,10.4/21.3699}
+    \fill[teal] (\x,{\v*\ys}) circle (2.2pt);
+  % Exact match rings
+  \foreach \x/\v/\lbl in {0.9/2.8284/{2.83},8.5/8.9695/{8.97},10.4/21.3699/{21.37}} {
+    \draw[amber,very thick] (\x,{\v*\ys}) circle (4.2pt);
+    \node[font=\scriptsize\bfseries,teal,anchor=north] at (\x,{\v*\ys-0.14}) {\lbl\ exact};
+  }
+  \node[font=\scriptsize\bfseries,ink,anchor=east] at (10.22,{27.7273*\ys}) {Rank: 27.73};
+  \node[font=\scriptsize\bfseries,ink,anchor=south] at (8.5,{10.6472*\ys+0.08}) {10.65};
+  % X axis labels
+  \draw[slate,thin] (0,0) -- (11.1,0);
+  \foreach \x/\lbl in {
+    0.9/{D=1 (\(\Z\))},2.8/{D=2 (\(A_2\))},4.7/{D=3 (BCC)},
+    6.6/{D=4 (\(D_4\))},8.5/{D=8 (\(E_8\))},10.4/{D=24 (\(\Lambda_{24}\))}
+  } \node[font=\footnotesize,ink] at (\x,-0.22) {\lbl};
+  % Legend
+  \draw[ink,thick,dashed] (0.5,-0.55) -- (1.1,-0.55);
+  \node[anchor=west,font=\scriptsize,ink] at (1.18,-0.55) {Signed rank UB};
+  \draw[amber,thick] (3.5,-0.55) -- (4.1,-0.55);
+  \node[anchor=west,font=\scriptsize,ink] at (4.18,-0.55) {CE--LP UB};
+  \draw[teal,very thick] (6.1,-0.55) -- (6.7,-0.55);
+  \node[anchor=west,font=\scriptsize,ink] at (6.78,-0.55) {Stratified lattice};
+  \draw[amber,very thick] (9.2,-0.55) circle (3.2pt);
+  \fill[teal] (9.2,-0.55) circle (1.8pt);
+  \node[anchor=west,font=\scriptsize,ink] at (9.35,-0.55) {Exact match};
+\end{tikzpicture}
+\caption{Leading exponent coefficients of \(m^{1/D}/\sqrt{P}\) across
+dimensions \(D\in\{1,2,3,4,8,24\}\). Radially stratified dual-packing
+lattices match the Cohn--Elkies--Viazovska LP converse exactly in
+\(D=1\), \(8\) (\(E_8\)), and \(24\) (Leech \(\Lambda_{24}\)).}
+\label{fig:dims}
+\end{figure}
+
+\subsection{Relation to Prior Work}
+In dimension \(D=1\), Wu and Verd\'u~\cite{WV} introduced exponential
+cardinality bounds and a Gauss--Hermite construction at fixed SNR; Ma,
+Wu, and Yang~\cite{MWY} proved the \(\Theta(1/\sqrt{P})\) scaling for
+finite Gaussian mixtures and posed the exact constant problem;
+Blanchi~\cite{Bl} established the sharp fixed-\(P\) scalar asymptotic;
+and~\cite{P1} determined the joint high-SNR \((P,m,B)\) exponent and
+tighter KL peak bound in \(D=1\). Polyanskiy and Wu~\cite{PW} studied
+peak-amplitude gaps at fixed \(P\) via Pinsker's inequality, losing a
+factor of \(2\) in the lower exponent and prescribing no alphabet size.
+Koch, Martinez, and Guill\'en i F\`abregas~\cite{KMF} examined dense
+constellations on a fixed bounded region as noise vanishes. Barletta
+and Dytso~\cite{BD1,BD2} and Li~\cite{Li} studied support cardinality
+relative to amplitude-constrained capacity or exact peak-constrained
+optimizers at fixed average-to-peak ratio.
+
+In multiple dimensions, Ling and Belfiore~\cite{LB} developed
+uniform-density discrete lattice Gaussians via flatness factors;
+however, truncating a single uniform lattice to a ball loses the factor
+\(\Gamma(D/2+1)^2/D!\) in the exponent (a factor of \(2\) in \(D=2\),
+\(70\) in \(D=8\), and \(2.70\times 10^6\) in \(D=24\)), which radial
+stratification recovers completely. M\'eric~\cite{Me} proved
+qualitative capacity approach for equiprobable Box--Muller APSK
+without exponential rates. From the numerical-analysis side, Karvonen,
+Oates, and Girolami~\cite{KOG} analyzed tensor-product scaled
+Gauss--Hermite rules in \(\R^D\), and Gnewuch, Ritter, and
+R\"u\ss mann~\cite{GRR} determined the optimal order \(N^{1/D}\) while
+explicitly leaving exact constants open. Finally, the sphere-packing
+linear-programming framework of Cohn and Elkies~\cite{CE}, the
+breakthrough proofs of optimality of \(E_8\)~\cite{V} and
+\(\Lambda_{24}\)~\cite{CKMRV17}, universal optimality~\cite{CKMRV22},
+and stealthy hyperuniformity~\cite{TZS} do not treat finite Gaussian
+mixtures, AWGN constellation capacity, or radially stratified lattices;
+likewise classical \(2\mathrm{D}\) Gaussian cubature~\cite{CR} studies
+algebraic degree \(2L-1\) for fixed weights rather than high-SNR
+relative-entropy exponents.
+
+\section{Proof of Theorem~\ref{th:rank}: Universal Rank--KL Converse}\label{sec:rank}
+
+Recall \eqref{eq:params} and set \(g(y):=\varphi_{1+P}(y)\) in \(D=1\),
+\(g^{(D)}(y):=\varphi_{1+P}(y)=\prod_{i=1}^D g(y_i)\) in \(\R^D\), and
+\(k(x,y):=\varphi_1(y-x)\).
+
+\subsection{Tensorized Gaussian Rotation and Exact Tail Sum}
+Recall the Gaussian rotation from~\cite[Section~3]{P1}. Put
+\(t:=1/\sqrt{1+2P}\), so that \(r=(1-t)/(1+t)\). In \(D=1\), let
+\(p_1\) denote the density of \(Y/\sqrt{1+P}\), and write
+\(g_s(y):=(2\pi s^2)^{-1/4}\exp(-y^2/(4s^2))\) and \(g:=g_1\) (so
+\(g^2=\varphi_1\) and \(\int_\R g_s(z)^2\,\dd z=1\)). For
+\(y=(u+v)/\sqrt{2}\) and \(z=(u-v)/\sqrt{2}\), define
+\((Jf)(u,v):=f(y)g_t(z)\), which is an isometry from \(L^2(\R)\) into
+the Hilbert--Schmidt operators on \(L^2(\R)\) (with Lebesgue measure).
+A scalar component \(p_{1,b}\) centered at \(b/\sqrt{1+P}\) with
+variance \(1-\beta\) satisfies \(J(p_{1,b}/g)\propto c_b\otimes c_b\)
+with \(c_b(u):=g_t\bigl(u-\frac{\sqrt{2}\,b}{1+\beta}\bigr)\) and a
+positive proportionality constant. Setting \(\ell:=\sqrt{2t}\) and
+letting \(\psi_j^\ell(x):=\ell^{-1/2}\psi_j(x/\ell)\) denote the
+rescaled orthonormal physicists' Hermite functions, Mehler's formula
+gives the positive trace-class operator
+\[
+ T := Jg, \qquad
+ T(u,v) = \frac{\ee^{-(u+v)^2/8-(u-v)^2/(8t^2)}}{\sqrt{2\pi t}}
+        = \sum_{j=0}^\infty \lambda_j\,\psi_j^\ell(u)\psi_j^\ell(v),
+ \qquad
+ \lambda_j = \sqrt{1-r^2}\,r^j.
+\]
+
+Now pass to \(D\) dimensions by taking the \(D\)-fold Hilbert-space
+tensor product: let \(p^{(D)}\) be the density of \(Y/\sqrt{1+P}\) on
+\(\R^D\), \(g^{(D)}(y):=\prod_{i=1}^D g(y_i)\) (so
+\((g^{(D)})^2=\varphi_1\) on \(\R^D\)), \(J_D:=J^{\otimes D}\), and
+\(T_D:=J_D g^{(D)}=T^{\otimes D}\). For a discrete input supported on
+at most \(m\) points \(\{x_1,\dots,x_m\}\subset\R^D\) with real weights
+summing to \(1\), each component \(p^{(D)}_{x_j}\) satisfies
+\(J_D(p^{(D)}_{x_j}/g^{(D)})\propto c_{x_j}\otimes c_{x_j}\), where
+\(c_{x_j}(u):=\prod_{i=1}^D c_{x_{j,i}}(u_i)\), again with a positive
+proportionality constant. The operator \(T_D\) is positive trace-class
+with product Hermite eigenfunctions
+\(\psi_\alpha^\ell(u):=\prod_{i=1}^D\psi_{\alpha_i}^\ell(u_i)\) and
+eigenvalues \(\lambda_\alpha=(1-r^2)^{D/2}r^{\abs{\alpha}_1}\)
+indexed by \(\alpha\in\Z_{\ge 0}^D\), obeying
+\(\sum_{\alpha\in\Z_{\ge 0}^D}\lambda_\alpha^2=1\).
+
+\begin{lemma}[Negative-Binomial Rank-\(m\) Tail]\label{lem:tail}
+For \(D\ge 1\), \(0<r<1\), and \(m\ge 1\), let \(L\ge 1\) satisfy
+\(\binom{L+D-2}{D}<m\le\binom{L+D-1}{D}\). Then the sum
+\(\tau_D(m,r)\) of all eigenvalues \(\lambda_\alpha^2\) except the
+\(m\) largest is given identically by \eqref{eq:tauD}.
+\end{lemma}
+\begin{proof}
+Since \(\lambda_\alpha^2=(1-r^2)^D r^{2\abs{\alpha}_1}\) is strictly
+decreasing in \(\abs{\alpha}_1\), the \(m\) largest eigenvalues consist
+of all multi-indices with \(\abs{\alpha}_1\le L-2\) (count
+\(\binom{L+D-2}{D}\)) together with \(m-\binom{L+D-2}{D}\) multi-indices
+at level \(\abs{\alpha}_1=L-1\). Therefore
+\[
+ \tau_D(m,r)
+ = \left(\binom{L+D-1}{D}-m\right)(1-r^2)^D r^{2(L-1)}
+   + S_D(L,r^2),
+\]
+where \(S_D(L,q):=\sum_{n=L}^\infty\binom{n+D-1}{D-1}(1-q)^D q^n\)
+(with \(q=r^2\)). We prove by induction on \(L\ge 0\) that
+\[
+ S_D(L,q) = \sum_{k=0}^{D-1}\binom{L+D-1}{k}(1-q)^k q^{L+D-1-k}.
+\]
+For \(L=0\), \(S_D(0,q)=\sum_{n=0}^\infty\binom{n+D-1}{D-1}(1-q)^D q^n=1\),
+while the right-hand side is
+\(\sum_{k=0}^{D-1}\binom{D-1}{k}(1-q)^k q^{D-1-k}=(1-q+q)^{D-1}=1\).
+For the inductive step, compute \(S_D(L,q)-S_D(L+1,q)\) on the
+right-hand side using Pascal's identity
+\(\binom{L+D}{k}-\binom{L+D-1}{k}=\binom{L+D-1}{k-1}\):
+\begin{align*}
+ &\sum_{k=0}^{D-1}\binom{L+D-1}{k}(1-q)^k q^{L+D-1-k}
+  - \sum_{k=0}^{D-1}\binom{L+D}{k}(1-q)^k q^{L+D-k} \\
+ &\quad= \sum_{k=0}^{D-1}\binom{L+D-1}{k}(1-q)^{k+1} q^{L+D-1-k}
+  - \sum_{j=0}^{D-2}\binom{L+D-1}{j}(1-q)^{j+1} q^{L+D-1-j} \\
+ &\quad= \binom{L+D-1}{D-1}(1-q)^D q^L.
+\end{align*}
+This matches the \(n=L\) term of \(S_D(L,q)\), completing the induction.
+\end{proof}
+
+In \(D=2\), \(L=\lceil(\sqrt{8m+1}-1)/2\rceil\), and \eqref{eq:tauD}
+simplifies to
+\begin{equation}\label{eq:tau2}
+ \tau_2(m,r)
+ = \left(\frac{L(L+1)}{2}-m\right)(1-r^2)^2 r^{2(L-1)}
+   + \bigl(L(1-r^2)+1\bigr)r^{2L}
+ \;\ge\; \bigl(L(1-r^2)+1\bigr)r^{2L}.
+\end{equation}
+Unlike \(D=1\) (where \(\tau_1(m,r)=r^{2m}\)), every \(D\ge 2\) gains a
+growing polynomial prefactor \(\asymp (L(1-r^2))^{D-1}/(D-1)!\).
+
+\subsection{Pointwise Bounded Statistic and Exponential Test}
+Let \(Q_D\) project orthogonally in \(L^2(\R^D)\) onto the at most
+\(m\)-dimensional span of \(\{T_D^{1/2}c_{x_j}\}_{j=1}^m\), and define
+\[
+ U_D := T_D^{1/2}(\id-Q_D)T_D^{1/2},
+ \qquad
+ F_D(y) := \frac{(J_D^* U_D)(y)}{g^{(D)}(y)}
+ = \frac{1}{g^{(D)}(y)}\int_{\R^D} U_D\!\left(\frac{y+z}{\sqrt{2}},\frac{y-z}{\sqrt{2}}\right)g_t^{(D)}(z)\,\dd z,
+\]
+where \(g_t^{(D)}(z):=\prod_{i=1}^D g_t(z_i)\). Then
+\(0\preceq U_D\preceq T_D\), \(U_D c_{x_j}=0\) for every
+\(j=1,\dots,m\), and \(\operatorname{rank}(T_D-U_D)\le m\). Write
+\(\mu_D:=\E_{\varphi_1}[F_D]\) (where \(\varphi_1=(g^{(D)})^2\) is
+the density of \(\N(0,I_D)\)). Pairing \(U_D\) with each
+\(J_D(p^{(D)}_{x_j}/g^{(D)})\propto c_{x_j}\otimes c_{x_j}\) yields
+\(\E_{p^{(D)}}[F_D]=0\) even for signed weights summing to \(1\).
+By positivity \(U_D(T_D-U_D)\succeq 0\), the Eckart--Young--Mirsky
+theorem on \(\operatorname{rank}(T_D-U_D)\le m\) with
+Lemma~\ref{lem:tail}, and contractivity of \(J_D^*\),
+\begin{equation}\label{eq:momD}
+ \E_{p^{(D)}}[F_D] = 0,
+ \qquad
+ \mu_D = \tr(U_D T_D) \ge \tr(U_D^2) \ge \tau_D(m,r),
+ \qquad
+ \E_{\varphi_1}[F_D^2] = \norm{J_D^* U_D}_2^2 \le \tr(U_D^2) \le \mu_D.
+\end{equation}
+Moreover, by Cauchy--Schwarz,
+\(\mu_D^2=(\E_{p^{(D)}-\varphi_1}[F_D])^2\le
+\chisq{p^{(D)}}{\varphi_1}\,\E_{\varphi_1}[F_D^2]\le
+\chisq{p^{(D)}}{\varphi_1}\,\mu_D\), giving
+\(\chisq{p^{(D)}}{\varphi_1}\ge\mu_D\ge\tau_D(m,r)\ge
+-\log(1-c(A_D)\tau_D(m,r))\) (since \(c(a)<\frac{1}{2}\) for all
+\(a>0\) and \(x+\log(1-x/2)\ge 0\) on \([0,1]\)).
+
+To bound \(F_D\) pointwise, identify \(L^2(\R^D)\) with
+\(\ell^2(\Z_{\ge 0}^D)\) in the product Hermite basis and let
+\(h_D(u):=(\sqrt{\lambda_\alpha}\,\psi_\alpha^\ell(u))_{\alpha\in\Z_{\ge 0}^D}\).
+Then \(\norm{h_D(u)}_2^2=T_D(u,u)=\prod_{i=1}^D T(u_i,u_i)\), and
+\(h_D\) is norm-continuous (by coordinatewise continuity, local
+boundedness, and continuity of the diagonal Mehler formula). Since
+\(U_D(u,v)=\inner{(\id-Q_D)h_D(u)}{(\id-Q_D)h_D(v)}\) and
+\((T_D-U_D)(u,v)=\inner{Q_D h_D(u)}{Q_D h_D(v)}\) agree with the
+operator kernels by basis expansion (as \(\int\norm{h_D(u)}_2^2\,\dd u=\tr T_D<\infty\)),
+two applications of Cauchy--Schwarz give
+\[
+ \abs{U_D(u,v)} + \abs{(T_D-U_D)(u,v)}
+ \;\le\; \sqrt{T_D(u,u)\,T_D(v,v)}
+ \;=\; \prod_{i=1}^D \frac{g(y_i)g(z_i)}{\sqrt{t}}.
+\]
+Integrating against \(g_t^{(D)}(z)/g^{(D)}(y)\) and using
+\(J_D^* T_D=g^{(D)}\) yields, for every \(y\in\R^D\),
+\begin{equation}\label{eq:FDbound}
+ \abs{F_D(y)} + \abs{1-F_D(y)}
+ \;\le\; \left(\frac{1}{\sqrt{t}}\int_\R g(z)g_t(z)\,\dd z\right)^D
+ \;=\; \left(\sqrt{\frac{2}{1+t^2}}\right)^D
+ \;=\; (1+\beta)^{D/2}.
+\end{equation}
+Since \(1-2F_D(y)\le\abs{F_D(y)}+\abs{1-F_D(y)}\) whenever \(F_D(y)<0\),
+we obtain the uniform lower bound
+\begin{equation}\label{eq:AD}
+ F_D(y) \;\ge\; -A_D(P)
+ \qquad\text{where}\qquad
+ A_D(P) := \frac{(1+\beta)^{D/2}-1}{2} < \frac{2^{D/2}-1}{2}.
+\end{equation}
+
+For any \(\lambda>0\), \(A>0\), and \(x\ge -A\), Taylor's formula with
+integral remainder gives
+\[
+ \ee^{-\lambda x}
+ \;\le\; 1 - \lambda x + \frac{\ee^{\lambda A}-1-\lambda A}{A^2}\,x^2,
+\]
+because
+\((\ee^{-\lambda x}-1+\lambda x)/x^2=\lambda^2\int_0^1(1-u)\ee^{-u\lambda x}\,\dd u\)
+is strictly decreasing in \(x\). Setting
+\(\lambda:=\log(1+A_D)/A_D\), taking expectation under \(\varphi_1\),
+and applying \eqref{eq:momD} gives
+\[
+ \E_{\varphi_1}\bigl[\ee^{-\lambda F_D}\bigr]
+ \;\le\; 1 - \lambda\mu_D
+  + \frac{A_D-\log(1+A_D)}{A_D^2}\E_{\varphi_1}[F_D^2]
+ \;\le\; 1 - c(A_D)\,\mu_D
+ \;\le\; 1 - c(A_D)\,\tau_D(m,r),
+\]
+where \(c(a)=\frac{(1+a)\log(1+a)-a}{a^2}\). Nonnegativity of the
+relative entropy from \(p^{(D)}\) to the tilted probability density
+proportional to \(\varphi_1\ee^{-\lambda F_D}\), combined with
+\(\E_{p^{(D)}}[F_D]=0\) and scale invariance of relative entropy,
+proves \eqref{eq:rankkl}.
+
+\begin{lemma}[Monotonicity and Uniform Lower Bounds for \(c(a)\)]\label{lem:cD}
+The function \(c(a)=\frac{(1+a)\log(1+a)-a}{a^2}\) is strictly
+decreasing on \((0,\infty)\). In particular, for all \(P>0\),
+\(c(A_D(P))>c\bigl(\frac{2^{D/2}-1}{2}\bigr)>0\).
+\end{lemma}
+\begin{proof}
+Differentiating gives \(a^3 c'(a)=2a-(2+a)\log(1+a)\). Set
+\(\phi(a):=2a-(2+a)\log(1+a)\). Then \(\phi(0)=0\) and
+\(\phi'(a)=2-\log(1+a)-\frac{2+a}{1+a}=\frac{a}{1+a}-\log(1+a)<0\)
+for all \(a>0\) (since \(\log(1+a)>\frac{a}{1+a}\)). Hence
+\(c'(a)<0\) for all \(a>0\). Table~\ref{tab:cD} lists numerical lower
+bounds; in \(D=2\), \(c_2(\beta/2)>6\log(3/2)-2>0.432\) is formally
+verified in Lean~4 (`Rank2D.lean`).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Uniform finite-\(P\) rank--KL constants for \(D=1,2,3,4\)
+from \texttt{complex22\_checks.out}.}
+\label{tab:cD}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(D\) & Upper bound on \(A_D(P)\) & \(c_D\) lower bound & Linear bound \(1/2-A_D/6\) \\
+\midrule
+1 & 0.207107 & 0.468666 & 0.465482 \\
+2 & 0.500000 & 0.432791 & 0.416667 \\
+3 & 0.914214 & 0.393280 & 0.347631 \\
+4 & 1.500000 & 0.351434 & 0.250000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Finally, to obtain \eqref{eq:ranklim}, observe that
+\(\binom{L+D-1}{D}\ge m\) implies \(L\ge (D!\,m)^{1/D}-D\). From
+\eqref{eq:tauD}, keeping the \(k=0\) term gives
+\(\tau_D(m,r)\ge r^{2(L+D-1)}\), so
+\(-\log\tau_D(m,r)\le (L+D-1)E_{\mathrm{ch}}\). As \(P\to\infty\) and
+\(m^{1/D}/\sqrt{P}\to\infty\), \(c(A_D(P))\tau_D(m,r)\to 0\) and
+\(-\log(1-c(A_D(P))\tau_D(m,r))\sim c(A_D(P))\tau_D(m,r)\), whence
+\(-\log a_m^{(D)}(P)\le (1+o(1))(D!)^{1/D}\,2\sqrt{2}\,m^{1/D}/\sqrt{P}\).
+This completes the proof of Theorem~\ref{th:rank}. \hfill\(\square\)
+
+\section{Proof of Theorem~\ref{th:peak}: Exact Spherical Peak Converse}\label{sec:peak}
+
+Fix \(D\ge 2\), \(P>0\), \(B>0\), \(s=\sqrt{1+P}\), \(\sigma=\sqrt{P}\),
+and \(A:=B\sqrt{DP}\). For any threshold \(u>A/\sigma\), set
+\(v:=su-A>u\) and define the radial tail event
+\(E_R:=\{y\in\R^D:\norm{y}_2>su\}\).
+
+Let \(q:=\Pr_{Y\sim\N(0,s^2I_D)}(E_R)=\overline{F}_{\chi_D^2}(u^2)\),
+and let \(p:=\Pr(X+Z\in E_R)\). Since \(\norm{X}_2\le A\) almost
+surely, the triangle inequality implies that \(\norm{X+Z}_2>su\) entails
+\(\norm{Z}_2>su-A=v\). Therefore
+\[
+ p \;\le\; \Pr(\norm{Z}_2>v) \;=\; \overline{F}_{\chi_D^2}(v^2).
+\]
+Write \(g_D(t):=\frac{1}{2^{D/2}\Gamma(D/2)}t^{D/2-1}\ee^{-t/2}\) for
+the \(\chi_D^2\) density on \((0,\infty)\). Setting \(\delta:=v^2-u^2>0\),
+for every \(t\ge u^2\) we have (since \(D/2-1\ge 0\))
+\[
+ \frac{g_D(t+\delta)}{g_D(t)}
+ \;=\; \left(\frac{t+\delta}{t}\right)^{D/2-1}\ee^{-\delta/2}
+ \;\le\; \left(\frac{u^2+\delta}{u^2}\right)^{D/2-1}\ee^{-\delta/2}
+ \;=\; \left(\frac{v}{u}\right)^{D-2}\ee^{-(v^2-u^2)/2}.
+\]
+(In \(D=2\), this holds with equality identically.) Integrating
+\(g_D(t+\delta)\le (v/u)^{D-2}\ee^{-(v^2-u^2)/2}g_D(t)\) over
+\(t\in[u^2,\infty)\) and noting \(v=su-A<su\) yields
+\[
+ \frac{p}{q}
+ \;\le\; \frac{\overline{F}_{\chi_D^2}(v^2)}{\overline{F}_{\chi_D^2}(u^2)}
+ \;\le\; \left(\frac{v}{u}\right)^{D-2}\ee^{-(v^2-u^2)/2}
+ \;\le\; s^{D-2}\ee^{-(v^2-u^2)/2}.
+\]
+Choose \(u\) so that \(v^2-u^2=2D\log s\). Expanding
+\((su-A)^2-u^2=\sigma^2 u^2 - 2sAu + A^2 = 2D\log s\) and taking the
+larger root gives \eqref{eq:peak-u}, since
+\(s^2A^2+\sigma^2(2D\log s-A^2)=A^2+2D\sigma^2\log s\), so
+\[
+ u = \frac{sA+\sqrt{A^2+2D\sigma^2\log s}}{\sigma^2}
+   = \frac{sB\sqrt{D}+\sqrt{DB^2+2D\log s}}{\sigma}.
+\]
+Notice \(v=su-A=(A+\sqrt{A^2+2D\sigma^2\log s})/\sigma\) satisfies
+\(v^2=u^2+2D\log s>u^2\), so \(v>u>0\) holds automatically for all
+\(P>0,B>0\). With this choice,
+\[
+ \frac{p}{q} \;\le\; s^{D-2}\cdot s^{-D} \;=\; s^{-2} =: c \in (0,1).
+\]
+Applying the data-processing inequality for relative entropy to the
+binary indicator \(\mathbf{1}_{E_R}\) gives
+\[
+ \KL{\mathcal{L}(X+Z)}{\N(0,s^2I_D)}
+ \;\ge\; p\log\frac{p}{q} + (1-p)\log\frac{1-p}{1-q}
+ \;\ge\; p\log\frac{p}{q} + q - p
+ \;=\; q\bigl(z\log z - z + 1\bigr),
+\]
+where \(z:=p/q\in[0,c]\) (using \(\log(1/x)\ge 1-x\) for \(x=(1-q)/(1-p)\)).
+Because \(z\mapsto z\log z-z+1\) is strictly decreasing on \([0,1]\),
+we obtain \(z\log z-z+1\ge c\log c - c + 1 = 1-(1+2\log s)/s^2>0\),
+proving \eqref{eq:peakD}. In \(D=2\),
+\(\overline{F}_{\chi_2^2}(u^2)=\ee^{-u^2/2}\) yields \eqref{eq:peak2}.
+
+As \(P\to\infty\) and \(B\to\infty\), we have \(s/\sigma\to 1\) and
+\(u=\sqrt{D}\,B(1+o(1))+O\bigl(\sqrt{(\log P)/P}\bigr)\), whence
+\[
+ u^2 \;=\; DB^2\bigl(1+o(1)\bigr)
+       + O\!\left(B\sqrt{\frac{\log P}{P}}+\frac{\log P}{P}\right)
+     \;\sim\; DB^2
+\]
+across \emph{all} relative growth rates of \(P\to\infty\) and
+\(B\to\infty\) (since \((\log P)/P\to 0\) and
+\(B\sqrt{(\log P)/P}=B^2\sqrt{(\log P)/(PB^2)}=o(B^2)\)). Moreover, the standard \(\chi_D^2\) tail lower bound
+\[
+ \overline{F}_{\chi_D^2}(u^2)
+ \;\ge\; \frac{u^{D-2}}{2^{D/2-1}\Gamma(D/2)}\,\ee^{-u^2/2}
+\]
+(for \(D\ge 2\), since
+\(\int_{u^2}^\infty t^{D/2-1}\ee^{-t/2}\dd t\ge
+u^{D-2}\int_{u^2}^\infty\ee^{-t/2}\dd t=2u^{D-2}\ee^{-u^2/2}\)) gives
+\(-\log\overline{F}_{\chi_D^2}(u^2)\le (1+o(1))u^2/2\sim DB^2/2\), and
+\(-\log(1-(1+2\log s)/s^2)=o(1)\), proving \eqref{eq:peaklim}.
+\hfill\(\square\)
+
+\section{Proof of Theorem~\ref{th:ach}: Radially Stratified Dual-Packing Lattices}\label{sec:ach}
+
+Fix \(D\ge 1\) and a unit-covolume lattice \(\Lambda_0\subset\R^D\)
+with dual shortest nonzero vector length \(\lambda_0:=\lambda_1(\Lambda_0^*)\)
+and covering radius \(d_0:=\sup_{x\in\R^D}\operatorname{dist}(x,\Lambda_0)<\infty\).
+Define the lattice theta constant
+\begin{equation}\label{eq:CLam}
+ C(\Lambda_0^*) \;:=\; \ee\sum_{\xi\in\Lambda_0^*\setminus\{0\}}\ee^{-\norm{\xi}_2^2/\lambda_0^2} \;<\; \infty.
+\end{equation}
+Along any sequence \((P,m,B)\) with \(P\to\infty\),
+\(m^{1/D}/\sqrt{P}\to\infty\), and \(B\to\infty\), let
+\[
+ E_{\mathrm{tgt}} := \min\left\{\Delta(\Lambda_0^*)^{1/D}(D!)^{1/D}\,\frac{2\sqrt{2}\,m^{1/D}}{\sqrt{P}},\;\frac{DB^2}{2}\right\},
+\]
+so \(E_{\mathrm{tgt}}\to\infty\). Fix any small \(\eps\in(0,1/4)\) and
+set \(E_b:=(1-\eps)E_{\mathrm{tgt}}\) and
+\(P_b:=P\,\ee^{1/(10E_b)}\) (so \(P_b\sim P\) and
+\(\beta_b:=P_b/(1+P_b)\to 1\)). Set the smoothing variance, shell
+count, outer radius, and uniform buffer width to
+\begin{equation}\label{eq:strat-params}
+ \eta := P_b^{1/10}, \qquad
+ K := \bigl\lfloor\min(E_b/2,\,P_b^{1/5})\bigr\rfloor, \qquad
+ R^2 := 2(P_b+\eta^2)E_b, \qquad
+ b := \sqrt{2E_b}\,\eta.
+\end{equation}
+For all sufficiently large \((P,m,B)\), we have \(K\ge 2\),
+\(\eta\to\infty\), \(\eta^2/P_b=P_b^{-4/5}\to 0\),
+\(K\eta/\sqrt{P_b}\le P_b^{-1/5}\to 0\), and \(E_b/K\ge 2\).
+
+\subsection{Shell Partition, Conditioning Identities, and Poisson Summation}
+Partition the ball \(\{\norm{u}_2<R\}\) into \(K\) equal-energy
+concentric shells \(A_k:=\{r_{k-1}\le\norm{u}_2<r_k\}\) with
+\(r_k:=R\sqrt{k/K}\) for \(k=0,1,\dots,K\), and let
+\(A_\infty:=\{\norm{u}_2\ge R\}\). Define the smooth radial partition
+of unity
+\[
+ \chi_k(x) := (\mathbf{1}_{A_k}*\varphi_{\eta^2})(x)
+ = \int_{A_k}\varphi_{\eta^2}(x-u)\,\dd u
+ \qquad (k=1,\dots,K,\infty),
+\]
+so \(\chi_k\ge 0\) and \(\sum_{k=1}^K\chi_k(x)+\chi_\infty(x)=1\)
+everywhere. Let \(V_0\sim\N(0,P_bI_D)\) and \(W\sim\N(0,\eta^2I_D)\) be
+independent, so \(U:=V_0+W\sim\N(0,(P_b+\eta^2)I_D)\). For each
+\(k\in\{1,\dots,K\}\), define the scaled lattice
+\(\Lambda_k:=h_k\Lambda_0\) (with dual \(\Lambda_k^*=h_k^{-1}\Lambda_0^*\))
+and buffered shell \(B_k:=\{x\in\R^D:\max(0,r_{k-1}-b)\le\norm{x}_2\le r_k+b\}\).
+Define the unnormalized discrete input measure
+\[
+ \mu' \;:=\; \sum_{k=1}^K h_k^D \sum_{\lambda\in\Lambda_k\cap B_k} \chi_k(\lambda)\,\varphi_{P_b}(\lambda)\,\delta_\lambda,
+\]
+and output density \(p':=\mu'*\varphi_1\). Decompose the pointwise
+error against \(\varphi_{1+P_b}\) into three pieces:
+\[
+ p'(y)-\varphi_{1+P_b}(y)
+ \;=\; \sum_{k=1}^K \Delta_k(y) - \sum_{k=1}^K T_k(y) - R_\infty(y),
+\]
+where
+\begin{align*}
+ \Delta_k(y) &:= h_k^D\sum_{\lambda\in\Lambda_k}\chi_k(\lambda)\varphi_{P_b}(\lambda)\varphi_1(y-\lambda)
+                 - \int_{\R^D}\chi_k(x)\varphi_{P_b}(x)\varphi_1(y-x)\,\dd x, \\
+ T_k(y)      &:= h_k^D\sum_{\lambda\in\Lambda_k\setminus B_k}\chi_k(\lambda)\varphi_{P_b}(\lambda)\varphi_1(y-\lambda), \\
+ R_\infty(y) &:= \int_{\R^D}\chi_\infty(x)\varphi_{P_b}(x)\varphi_1(y-x)\,\dd x.
+\end{align*}
+
+We use two exact Gaussian conditioning identities (verified by
+completing the square in the exponents and matching determinants):
+\begin{align}
+ \varphi_{P_b}(x)\,\varphi_1(y-x)
+ &= \varphi_{1+P_b}(y)\,\varphi_{\beta_b}(x-\beta_b y),
+ \label{eq:cond1} \\
+ \varphi_{\eta^2}(x-u)\,\varphi_{\beta_b}(x-\beta_b y)
+ &= \varphi_{\eta^2+\beta_b}(u-\beta_b y)\,\varphi_{s^2}\bigl(x-m(u,y)\bigr),
+ \label{eq:cond2}
+\end{align}
+where \(s^2:=\frac{\eta^2\beta_b}{\eta^2+\beta_b}\) and
+\(m(u,y):=\frac{\beta_b u+\eta^2\beta_b y}{\eta^2+\beta_b}\). Note
+that \(s^2<\beta_b<1\) and \(s^2\to 1\) as \(P_b\to\infty\).
+
+Applying \eqref{eq:cond1}--\eqref{eq:cond2} and the Poisson summation
+formula on \(\Lambda_k\) (valid by absolute convergence of the Gaussian
+Fourier series and Fubini's theorem) gives
+\begin{equation}\label{eq:poisson}
+ \frac{\Delta_k(y)}{\varphi_{1+P_b}(y)}
+ \;=\;
+ \sum_{\xi\in\Lambda_k^*\setminus\{0\}} \ee^{-2\pi^2 s^2\norm{\xi}_2^2}
+ \int_{A_k}\varphi_{\eta^2+\beta_b}(u-\beta_b y)\,\ee^{-2\pi i\inner{\xi}{m(u,y)}}\,\dd u.
+\end{equation}
+Choose the lattice spacing \(h_k>0\) by setting
+\begin{equation}\label{eq:hk}
+ 4\pi^2 s^2\left(\frac{\lambda_0}{h_k}\right)^2
+ \;=\; E_{\mathrm{rem},k}
+ \;:=\; \left(1-\frac{k-1}{K}\right)E_b.
+\end{equation}
+Then \(t_k:=2\pi^2 s^2(\lambda_0/h_k)^2=\frac{1}{2}E_{\mathrm{rem},k}\ge
+\frac{E_b}{2K}\ge 1\) for every \(k\in\{1,\dots,K\}\) (since
+\(K\le E_b/2\)). For every \(\xi\in\Lambda_k^*\setminus\{0\}\), writing
+\(\xi=h_k^{-1}\zeta\) with \(\zeta\in\Lambda_0^*\setminus\{0\}\) and
+\(\norm{\zeta}_2/\lambda_0\ge 1\), we have
+\(t_k(\norm{\zeta}_2/\lambda_0)^2\ge (t_k-1)+(\norm{\zeta}_2/\lambda_0)^2\),
+whence
+\begin{equation}\label{eq:theta-bound}
+ \Theta_k \;:=\; \sum_{\xi\in\Lambda_k^*\setminus\{0\}}\ee^{-2\pi^2 s^2\norm{\xi}_2^2}
+ \;\le\; \ee^{-t_k}\cdot \ee\sum_{\zeta\in\Lambda_0^*\setminus\{0\}}\ee^{-\norm{\zeta}_2^2/\lambda_0^2}
+ \;=\; C(\Lambda_0^*)\,\ee^{-t_k}.
+\end{equation}
+From \eqref{eq:poisson}, taking absolute values, applying
+Cauchy--Schwarz to the probability measure against
+\(\int_{A_k}\varphi_{\eta^2+\beta_b}(u-\beta_b y)\,\dd u\), and
+integrating against \(\varphi_{1+P_b}(y)\,\dd y\) (noting that if
+\(Y^*\sim\N(0,(1+P_b)I_D)\) and \(W'\sim\N(0,(\eta^2+\beta_b)I_D)\) are
+independent, then \(\beta_b Y^*+W'\sim\N(0,(P_b+\eta^2)I_D)\)) yields
+\begin{align*}
+ \norm{\Delta_k}_{L^2(1/\varphi_{1+P_b})}^2
+ &\le \Theta_k^2 \int_{\R^D}\left(\int_{A_k}\varphi_{\eta^2+\beta_b}(u-\beta_b y)\,\dd u\right)^2\varphi_{1+P_b}(y)\,\dd y \\
+ &\le \Theta_k^2 \Pr\bigl(\norm{U}_2\ge r_{k-1}\bigr)
+  = \Theta_k^2 \Pr\!\left(\chi_D^2 \ge 2\frac{k-1}{K}E_b\right).
+\end{align*}
+By the elementary Chernoff bound, valid for \emph{every} \(x\ge 0\)
+(including \(x\le D\)) and proved by optimizing
+\(\inf_{0\le\theta<1/2}(1-2\theta)^{-D/2}\ee^{-\theta x}\) at
+\(\theta=\frac{1}{2}\max(0,1-D/x)\),
+\begin{equation}\label{eq:chi-chernoff}
+ \Pr(\chi_D^2\ge x)
+ \;\le\; \ee^{D/2}\left(1+\frac{x}{D}\right)^{D/2}\ee^{-x/2}
+ \qquad \forall\,x\ge 0.
+\end{equation}
+Combining \eqref{eq:theta-bound} and \eqref{eq:chi-chernoff} at
+\(x=2\frac{k-1}{K}E_b\), the shell exponents cancel identically:
+\(-2t_k-\frac{x}{2}=-\bigl(1-\frac{k-1}{K}\bigr)E_b-\frac{k-1}{K}E_b=-E_b\).
+Hence, uniformly for every \(k=1,\dots,K\),
+\begin{equation}\label{eq:Delta-k-err}
+ \norm{\Delta_k}_{L^2(1/\varphi_{1+P_b})}
+ \;\le\; C(\Lambda_0^*)\,\ee^{D/4}\left(1+\frac{2E_b}{D}\right)^{D/4}\ee^{-E_b/2}.
+\end{equation}
+
+\subsection{Uniform-in-\texorpdfstring{\(y\)}{y} Buffer Truncation and Outer Tail}
+For any \(\lambda\notin B_k\), every \(u\in A_k\) satisfies
+\(\norm{\lambda-u}_2\ge b=\sqrt{2E_b}\,\eta\), so by
+\eqref{eq:chi-chernoff},
+\[
+ \delta_k \;:=\; \sup_{\lambda\notin B_k}\chi_k(\lambda)
+ \;\le\; \Pr(\norm{W}_2\ge b)
+ \;=\; \Pr(\chi_D^2\ge 2E_b)
+ \;\le\; \ee^{D/2}\left(1+\frac{2E_b}{D}\right)^{D/2}\ee^{-E_b}.
+\]
+Because \(s^2<\beta_b\) and \(t_k\ge 1\), Poisson summation on the
+unwindowed lattice yields, uniformly for \emph{every} \(y\in\R^D\)
+with zero \(P_b\)- or \(E_b\)-dependence,
+\begin{equation}\label{eq:Tk-bound}
+ 0 \;\le\; \frac{T_k(y)}{\varphi_{1+P_b}(y)}
+ \;\le\; \delta_k\,h_k^D\sum_{\lambda\in\Lambda_k}\varphi_{\beta_b}(\lambda-\beta_b y)
+ \;\le\; \delta_k\left(1+\sum_{\xi\in\Lambda_k^*\setminus\{0\}}\ee^{-2\pi^2\beta_b\norm{\xi}_2^2}\right)
+ \;\le\; \bigl(1+C(\Lambda_0^*)\ee^{-1}\bigr)\delta_k.
+\end{equation}
+(Note that the simple constant \(2\) cannot be used in \(D\ge 3\):
+already the first shell gives \(1+\kappa\ee^{-2}=2.624\) for FCC,
+\(4.248\) for \(D_4\), \(33.480\) for \(E_8\), and \(26{,}602.5\) for
+\(\Lambda_{24}\); the exact lattice constant
+\(1+C(\Lambda_0^*)\ee^{-1}\) holds in every dimension.) Integrating
+\eqref{eq:Tk-bound} squared against \(\varphi_{1+P_b}(y)\,\dd y\) gives
+\(\norm{T_k}_{L^2(1/\varphi_{1+P_b})}\le
+(1+C(\Lambda_0^*)\ee^{-1})\delta_k\).
+
+For the outer tail \(R_\infty\), applying \eqref{eq:cond1} and
+Jensen's inequality yields
+\begin{align*}
+ \norm{R_\infty}_{L^2(1/\varphi_{1+P_b})}^2
+ &\le \int_{\R^D}\chi_\infty(x)\varphi_{P_b}(x)\,\dd x
+  = \Pr(\norm{U}_2\ge R) \\
+ &= \Pr(\chi_D^2\ge 2E_b)
+  \le \ee^{D/2}\left(1+\frac{2E_b}{D}\right)^{D/2}\ee^{-E_b}.
+\end{align*}
+Summing all \(2K+1\) terms via the triangle inequality gives the total
+\(L^2(1/\varphi_{1+P_b})\) discrepancy
+\begin{equation}\label{eq:Eerr}
+ \mathcal{E} \;:=\; \norm{p'-\varphi_{1+P_b}}_{L^2(1/\varphi_{1+P_b})}
+ \;\le\; C_1(\Lambda_0,D)\,E_b^{D/4+1}\,\ee^{-E_b/2}.
+\end{equation}
+
+\subsection{Exact Power Matching and Spherical Peak Bound}
+Let \(H:=\int_{\R^D}p'(y)\,\dd y=\mu'(\R^D)\) be the total mass, let
+\(V\) be a random vector drawn from the normalized probability measure
+\(\mu'/H\), and define \(v:=\E\norm{V}_2^2/(DP_b)\), so
+\(\E\norm{V+Z}_2^2=D(1+P_b v)\). Testing \(p'-\varphi_{1+P_b}\) against
+the functions \(1\) (norm \(1\) in \(L^2(\varphi_{1+P_b})\)) and
+\(\frac{\norm{y}_2^2}{1+P_b}-D\) (norm \(\sqrt{2D}\) in
+\(L^2(\varphi_{1+P_b})\)) via Cauchy--Schwarz yields
+\[
+ \abs{H-1}\le\mathcal{E},
+ \qquad
+ \bigl\lvert H D\beta_b(v-1)\bigr\rvert
+ = \left\lvert\int\left(\frac{\norm{y}_2^2}{1+P_b}-D\right)(p'-\varphi_{1+P_b})\,\dd y\right\rvert
+ \le \sqrt{2D}\,\mathcal{E}.
+\]
+Hence \(\abs{v-1}\le \frac{\sqrt{2/D}}{H\beta_b}\mathcal{E}\ll
+\frac{1}{20E_b}\) for all sufficiently large \((P,m,B)\). In
+particular, \(P_b v = P\ee^{1/(10E_b)}(1+o(1/E_b))\ge P\), so
+\(\alpha:=\sqrt{P/(P_b v)}\in(0,1]\).
+
+Using \(\KL{p'/H}{\varphi_{1+P_b}}\le\chisq{p'/H}{\varphi_{1+P_b}}
+=(\mathcal{E}^2-(H-1)^2)/H^2\le\mathcal{E}^2/H^2\), replacing the
+target \(\N(0,(1+P_b)I_D)\) by the trace-matched isotropic Gaussian
+\(\N(0,(1+P_b v)I_D)\) lowers relative entropy by exactly
+\(\KL{\N(0,(1+P_b v)I_D)}{\N(0,(1+P_b)I_D)}\ge 0\) (using only
+\(\E\norm{V+Z}_2^2=D(1+P_b v)\)). Applying the Gaussian attenuation
+channel \(y\mapsto\alpha y+\sqrt{1-\alpha^2}\,Z'\) (with independent
+\(Z'\sim\N(0,I_D)\)) maps \(V+Z\) to \(\alpha V+Z\) and
+\(\N(0,(1+P_b v)I_D)\) to \(\N(0,(1+P)I_D)\). Setting \(X:=\alpha V\),
+data processing gives
+\begin{equation}\label{eq:ach-kl}
+ \loss(X) = \KL{\mathcal{L}(X+Z)}{\N(0,(1+P)I_D)}
+ \;\le\; \KL{p'/H}{\varphi_{1+P_b}}
+ \;\le\; \frac{\mathcal{E}^2}{H^2}
+ \;\le\; \ee^{-(1-o(1))E_b},
+\end{equation}
+with \emph{exact} average power \(\E\norm{X}_2^2=DP\) and spherical peak
+\begin{align*}
+ \norm{X}_2^2 = \alpha^2\norm{V}_2^2
+ &\le (R+b)^2
+  = \bigl(\sqrt{2(P_b+\eta^2)E_b}+\sqrt{2E_b}\,\eta\bigr)^2 \\
+ &= (1+o(1))2PE_b
+  \le (1-\eps)(1+o(1))DB^2P
+  \le DB^2P
+\end{align*}
+for all sufficiently large \((P,m,B)\).
+
+\subsection{Cardinality Bound and Arbitrary Relative Rates}
+If two shells share a lattice point \(\lambda\), merging their weights
+only decreases cardinality, so
+\(\abs{\supp(X)}\le\sum_{k=1}^K\abs{\Lambda_k\cap B_k}\). Let
+\(d_k:=h_k d_0\) be the covering diameter of \(\Lambda_k\). By
+\eqref{eq:hk}, \(h_k=2\pi s\lambda_0/\sqrt{E_{\mathrm{rem},k}}
+\le 2\pi\lambda_0\sqrt{K/E_b}\), so
+\(d_k/b\le \pi\lambda_0 d_0/(\sqrt{E_b}\,\eta)\to 0\) uniformly over
+all \(k\) and all relative rates of \((P,E_b)\). Setting
+\(\tilde{b}_k:=b+d_k=(1+o(1))b\) and counting disjoint Voronoi cells
+(each of volume \(h_k^D\)), we have
+\(\abs{\Lambda_k\cap B_k}\le h_k^{-D}\Vol(B_k^{+d_k})\). Notice that
+\(\sqrt{E_b}\) cancels identically in the relative buffer width:
+\[
+ \frac{b}{\Delta r_k}
+ = \frac{\sqrt{2E_b}\,\eta}{R(\sqrt{k/K}-\sqrt{(k-1)/K})}
+ \le \frac{2K\eta}{\sqrt{P_b}}
+ \le 2P_b^{-1/5} \;\to\; 0
+\]
+uniformly for all \(1\le k\le K\) (including \(k=1,2\), since
+\(\sqrt{k}-\sqrt{k-1}=1/(\sqrt{k}+\sqrt{k-1})\ge 1/(2\sqrt{K})\)).
+Using \(r_k^D-r_{k-1}^D\ge r_k^{D-1}\Delta r_k\) and
+\((r_k+\tilde{b}_k)^D-r_k^D\le D(r_k+\tilde{b}_k)^{D-1}\tilde{b}_k\),
+we obtain \(\Vol(B_k^{+d_k})/\Vol(A_k)=1+O_D(P_b^{-1/5})\) uniformly
+for all \(k=1,\dots,K\). Substituting \(h_k^{-D}\) from \eqref{eq:hk}
+and \(\Vol(A_k)=\omega_D R^D(t_k^{D/2}-t_{k-1}^{D/2})\) with
+\(t_k=k/K\),
+\[
+ \abs{\supp(X)}
+ \;\le\; \bigl(1+O_D(P_b^{-1/5})\bigr)\,\omega_D
+         \left(\frac{R\sqrt{E_b}}{2\pi s\lambda_0}\right)^D
+         \sum_{k=1}^K (1-t_{k-1})^{D/2}\bigl(t_k^{D/2}-t_{k-1}^{D/2}\bigr).
+\]
+The Riemann--Stieltjes sum approximates the Beta integral
+\[
+ I_D := \int_0^1 (1-t)^{D/2}\,\frac{D}{2}t^{D/2-1}\,\dd t
+      = \frac{\Gamma(D/2+1)^2}{D!}
+\]
+with additive error \(O_D(K^{-1})\) for \(D\ge 2\) (where
+\((1-t)^{D/2}\) is \(D/2\)-Lipschitz and \(t^{D/2-1}\) is bounded) and
+\(O(K^{-1/2})\) for \(D=1\) (where \(t^{1/2}\) is concave at \(0\)).
+Using \(R=\sqrt{2(P_b+\eta^2)E_b}=(1+O(P_b^{-4/5}))\sqrt{2PE_b}\),
+\(s^{-1}=1+O(P_b^{-4/5})\), \(\omega_D=\pi^{D/2}/\Gamma(D/2+1)\), and
+\(\Delta(\Lambda_0^*)=\omega_D(\lambda_0/2)^D\), we obtain
+\begin{equation}\label{eq:Mtot}
+ \abs{\supp(X)}
+ \;\le\; \bigl(1+\delta_{P,E_b}\bigr)\,\frac{1}{\Delta(\Lambda_0^*)\,D!}
+         \left(\frac{E_b\sqrt{P}}{2\sqrt{2}}\right)^D
+ \;\le\; (1-\eps)^D\bigl(1+\delta_{P,E_b}\bigr)\,m
+ \;\le\; m
+\end{equation}
+for all sufficiently large \((P,m,B)\), where
+\(\delta_{P,E_b}=O_{\Lambda_0,D}(P^{-1/5}+E_b^{-1})\) for \(D\ge 2\)
+and \(O(P^{-1/10}+E_b^{-1/2})\) for \(D=1\). Combining
+\eqref{eq:ach-kl} and \eqref{eq:Mtot} and letting \(\eps\downarrow 0\)
+proves \eqref{eq:ach}. Notice that in the numerical check in
+\texttt{complex22\_checks.out} for \(D=2\), \(A_2\) at \(P=10^{12}\)
+(\(E=100\log P\), \(K=251\), \(\eta=15.85\)), the effective point-count
+coefficient reaches \(3.77813\), or \(99.18\%\) of
+\(\sqrt{8\pi/\sqrt{3}}=3.80925\). \hfill\(\square\)
+
+\subsection{Practical Finite-\texorpdfstring{\(P\) \(2\mathrm{D}\)}{P 2D} Constructions}
+Theorem~\ref{th:ach} requires \(P\to\infty\) so that
+\(K\eta/\sqrt{P}\to 0\). For moderate \(P\) in \(D=2\), two simpler
+designs operate cleanly (evaluated numerically in
+\texttt{complex22\_checks.out}; formal uniform-in-\(P\) proofs remain
+open):
+\begin{itemize}
+ \item \emph{Disk-truncated \(n\times n\) scaled Gauss--Hermite:}
+ keeping points with \(z_1^2+z_2^2\le 4n\) drops the outer \(9.47\%\)
+ (\(P_{\mathrm{semi}}(1)=0.905285\)) of the square grid, raising the
+ heuristic coefficient from \(2.8284\) to \(2.9727\) while halving peak
+ power.
+ \item \emph{Variable-ring polar Gauss--Laguerre \(\times\) Fourier
+ (tilted APSK):} placing \(N_r=L/2\) Gauss--Laguerre rings with
+ \(M_j=\lceil\sqrt{\rho_j^2(4L-\rho_j^2)}\rceil\) equispaced phases on
+ ring \(j\) achieves the heuristic coefficient
+ \(2\sqrt{\pi}\approx 3.5449\) (\(+25.3\%\) over square QAM) with
+ circular peak \(B^2=E\).
+\end{itemize}
+Table~\ref{tab:p25} reports exact \(\chi^2\) evaluations at \(P=25\)
+(synthetic benchmark): at nearly matched constellation size
+(\(m=274\) vs.\ \(m=256\)), variable-ring polar reduces \(\chi^2\) by
+\(3.6\times\).
+
+\begin{table}[t]
+\centering
+\caption{Exact \(\chi^2\) comparison of \(2\mathrm{D}\) constructions at
+\(P=25\) (\texttt{complex22\_checks.out}, synthetic).}
+\label{tab:p25}
+\begin{tabular}{@{}lrrrc@{}}
+\toprule
+Construction & \(m\) & \(\chi^2\) & \(-\log\chi^2/(\sqrt{m}\,E_{\mathrm{ch}})\) & Peak \(B^2\) \\
+\midrule
+Square QAM (\(n=12\))       & 144 & \(1.0650\times 10^{-2}\) & 0.6713 & --- \\
+Square QAM (\(n=16\))       & 256 & \(1.2845\times 10^{-3}\) & 0.7380 & --- \\
+Disk-trunc.\ GH (\(n=14\))  & 184 & \(3.7880\times 10^{-3}\) & 0.7291 & --- \\
+Disk-trunc.\ GH (\(n=17\))  & 269 & \(7.7222\times 10^{-4}\) & 0.7750 & --- \\
+Polar-Var (\(N_r=8\))       & 177 & \(2.7328\times 10^{-3}\) & 0.7869 & 6.28 \\
+Polar-Var (\(N_r=10\))      & 274 & \(3.5486\times 10^{-4}\) & 0.8512 & 8.22 \\
+Polar-Var (\(N_r=12\))      & 391 & \(4.3130\times 10^{-5}\) & 0.9016 & 10.19 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof of Theorem~\ref{th:ce} and Corollaries~\ref{cor:exact}--\ref{cor:cub}}\label{sec:ce}
+
+Let \(f_1\in\mathcal{S}(\R^D)\) be any radial admissible Cohn--Elkies
+function: \(f_1(0)>0\), \(f_1(k)\le 0\) for \(\norm{k}_2\ge r_0\), and
+\(g_1:=\widehat{f_1}\ge 0\). Note that \(g_1\ge 0\) implies
+\(f_1(k)=\int_{\R^D} g_1(x)\ee^{2\pi i\inner{k}{x}}\,\dd x\le
+\int_{\R^D} g_1(x)\,\dd x=f_1(0)\) for every \(k\in\R^D\).
+
+Let \(\mu=\sum_{a=1}^m w_a\delta_{x_a}\) (\(w_a\ge 0\),
+\(\sum_a w_a=1\)) be any \(m\)-point probability measure in \(\R^D\),
+let \(p:=\mu*\varphi_1\), and write \(\nu:=\mu-\varphi_P\) and
+\(h:=p-\varphi_{1+P}=\nu*\varphi_1\). Put
+\(E_{\mathrm{tgt}}:=\Delta(f_1)^{1/D}(D!)^{1/D}\,2\sqrt{2}\,m^{1/D}/\sqrt{P}\).
+To avoid any circularity when assuming \(E\ll\sqrt{P}\) from
+\(m^{1/D}/\sqrt{P}\ll\sqrt{P}\), set
+\(E:=-\log\chisq{p}{\varphi_{1+P}}\) in part~(1) (resp.\
+\(E:=-\log\KL{p}{\varphi_{1+P}}\) in part~(2)). If
+\(E\le \frac{1}{2}E_{\mathrm{tgt}}\), the desired bound holds
+trivially. Otherwise define \(E_0:=\min(E,2E_{\mathrm{tgt}})\). Then
+both \(\chisq{p}{\varphi_{1+P}}\le\ee^{-E_0}\) (resp.\
+\(\KL{p}{\varphi_{1+P}}\le\ee^{-E_0}\)) and
+\(1\ll E_0\ll\sqrt{P}\) (resp.\ \(\log P\ll E_0\ll\sqrt{P}\)) hold;
+we prove \(E_0\le (1+o(1))E_{\mathrm{tgt}}\), which rules out
+\(E_0=2E_{\mathrm{tgt}}\) and forces \(E=E_0\le(1+o(1))E_{\mathrm{tgt}}\).
+(Independently, Theorem~\ref{th:rank} also bounds \(E\) above by
+\((1+o(1))(D!)^{1/D}\,2\sqrt{2}\,m^{1/D}/\sqrt{P}\ll\sqrt{P}\).)
+To lighten notation, write \(E\) for \(E_0\) below.
+
+\subsection{Cube Tiling and Local Mass Lower Bound}
+Fix \(\eps\in(0,1/4)\) and \(\delta>0\). Define the window scale,
+cube half-side, buffer width, and dual smoothing variance by
+\begin{equation}\label{eq:ce-params}
+ \sigma_w = \alpha := \min\!\left\{\left(\frac{\sqrt{P}}{E}\right)^{1/4},\;\ee^{\eps E/(4D)}\right\},
+ \qquad
+ R_0 := \frac{\sqrt{P}}{\sqrt{E}\,\alpha},
+ \qquad
+ b := 2\sqrt{E}\,\alpha,
+ \qquad
+ \gamma^2 := \frac{\sigma_w^2}{\sigma_w^2-1}.
+\end{equation}
+Since \(1\ll E\ll\sqrt{P}\), we have \(\alpha\to\infty\),
+\(\gamma^2\to 1^+\), \(\frac{E\alpha^2}{P}\le\frac{E^{1/2}}{P^{3/4}}\to 0\),
+\(\frac{b}{R_0}=\frac{2E\alpha^2}{\sqrt{P}}\le 2\sqrt{\frac{E}{\sqrt{P}}}\to 0\),
+and \(\alpha^D\le\ee^{\eps E/4}\). Tile \(\R^D\) with strictly
+pairwise-disjoint \emph{half-open} buffered cubes
+\(Q_j^+:=x_j+[-R_0-b,R_0+b)^D\) centered on
+\(x_j\in 2(R_0+b)\Z^D\), with inner cubes \(Q_j:=x_j+[-R_0,R_0]^D\)
+(note \(\sum_j N(Q_j^+)\le m\) with zero boundary double-counting,
+where \(N(Q_j^+):=\abs{\{a:x_a\in Q_j^+\}}\)). Retain only the
+collection \(\mathcal{J}\) of cubes with \(Q_j\) intersecting the ball
+\(\{\norm{x}_2^2\le 2P(1-3\eps)E\}\). Since the diameter of \(Q_j\) is
+\(2\sqrt{D}\,R_0=o(\sqrt{P/E})\), every \(j\in\mathcal{J}\) satisfies
+\begin{equation}\label{eq:ball-norm}
+ \frac{\norm{x_j}_2^2}{2P} \;\le\; (1-2\eps)E
+\end{equation}
+for all sufficiently large \((P,E)\). Define the un-truncated flat-top
+window \(\chi_{Q_j}:=\mathbf{1}_{Q_j}*\varphi_{\sigma_w^2}\) and the
+weighted measure \(\tilde{\mu}:=\chi_{Q_j}\mu=\sum_{a=1}^m\tilde{w}_a\delta_{x_a}\)
+(\(\tilde{w}_a:=\chi_{Q_j}(x_a)w_a\ge 0\)). For every \(j\in\mathcal{J}\),
+define \(k_0=k_0(x_j)>0\) by
+\begin{equation}\label{eq:k0}
+ 4\pi^2\gamma^2 k_0(x_j)^2 + \frac{\norm{x_j}_2^2}{2P} \;=\; (1-\eps)E,
+\end{equation}
+so \(4\pi^2\gamma^2 k_0(x_j)^2\ge \eps E\) everywhere on \(\mathcal{J}\).
+
+\begin{lemma}[Local Mass Lower Bound]\label{lem:mass}
+Let \(M_j:=\int_{\R^D}\chi_{Q_j}(x)\varphi_P(x)\,\dd x\). Uniformly
+over \(j\in\mathcal{J}\),
+\[
+ M_j = \bigl(1+o(1)\bigr)\Vol(Q_j)\varphi_P(x_j)
+ \qquad\text{and}\qquad
+ \sum_{x_a\in Q_j^+}\tilde{w}_a = \bigl(1-o(1)\bigr)M_j > 0.
+\]
+In particular, \(N(Q_j^+)\ge 1\) for every \(j\in\mathcal{J}\) when
+\((P,E)\) are sufficiently large.
+\end{lemma}
+\begin{proof}
+By Gaussian convolution, \(M_j=\int_{Q_j}\varphi_{P+\sigma_w^2}(u)\,\dd u\).
+For \(u\in Q_j\),
+\(\abs{\norm{u}_2^2-\norm{x_j}_2^2}/(2P)\le\frac{\sqrt{D}\,R_0\norm{x_j}_2}{P}+\frac{DR_0^2}{2P}=O(\alpha^{-1}+E^{-1}\alpha^{-2})=o(1)\),
+and \(\sigma_w^2\norm{u}_2^2/(2P^2)=O(E\alpha^2/P)=o(1)\), so
+\(\varphi_{P+\sigma_w^2}(u)=(1+o(1))\varphi_P(x_j)\) uniformly on
+\(Q_j\). Thus \(M_j=(1+o(1))(2R_0)^D\varphi_P(x_j)
+=(1+o(1))\bigl(\frac{\sqrt{2/\pi}}{\sqrt{E}\,\alpha}\bigr)^D\ee^{-\norm{x_j}_2^2/(2P)}\).
+
+For the tail outside \(Q_j^+\), any \(x\notin Q_j^+\) lies at distance
+\(>b\) from \([x_j^{(i)}-R_0,x_j^{(i)}+R_0]\) in at least one
+coordinate \(i\). Since the product Gaussian kernel factors across
+coordinates,
+\[
+ \sup_{x\notin Q_j^+}\chi_{Q_j}(x)
+ \;\le\; \Pr(\abs{Z_1}\ge b/\alpha)
+ \;=\; 2\overline{\Phi}(2\sqrt{E})
+ \;\le\; 2\ee^{-2E}.
+\]
+Because \(\sum_{a=1}^m w_a=1\), \eqref{eq:ball-norm} and
+\(\alpha^D\le\ee^{\eps E/4}\) imply
+\[
+ \frac{1}{M_j}\sum_{x_a\notin Q_j^+}\tilde{w}_a
+ \;\le\; O_D\bigl(E^{D/2}\alpha^D\ee^{-2E+(1-2\eps)E}\bigr)
+ \;=\; O_D\bigl(E^{D/2}\ee^{-(1+7\eps/4)E}\bigr) \;=\; o(1).
+\]
+
+For the discrepancy \(\int\chi_{Q_j}\,\dd\nu\), write
+\(\chi_{Q_j}=\psi_j*\varphi_1\) with
+\(\psi_j:=\mathbf{1}_{Q_j}*\varphi_{\sigma_w^2-1}\in[0,1]\), so
+\(\int\psi_j\varphi_{1+P}=M_j\). By Fubini's theorem,
+\(\int\chi_{Q_j}\,\dd\nu=\int\psi_j(z)h(z)\,\dd z\).
+\begin{itemize}
+ \item In part~(1) (\(\chi^2\le\ee^{-E}\)): Cauchy--Schwarz gives
+ \(\abs{\int\psi_j h}\le\sqrt{M_j\chisq{p}{\varphi_{1+P}}}\), so
+ \(\abs{\int\psi_j h}/M_j\le\sqrt{\ee^{-E}/M_j}
+ =O_D(E^{D/4}\alpha^{D/2}\ee^{-\eps E})=O_D(E^{D/4}\ee^{-(7\eps/8)E})=o(1)\).
+ \item In part~(2) (\(\KL{p}{\varphi_{1+P}}\le\ee^{-E}\)): partition
+ \(\R^D\) into \(S:=\{p>2\varphi_{1+P}\}\) and \(S^c\). On \(S\),
+ \(t\log t-t+1\ge(\log 2-\frac{1}{2})t>\frac{1}{6}t\) for \(t>2\), so
+ \(\int_S\abs{h}\le\int_S p\le 6\KL{p}{\varphi_{1+P}}\). On \(S^c\),
+ Taylor's theorem with \(\frac{\dd^2}{\dd t^2}(t\log t-t+1)=\frac{1}{t}\ge\frac{1}{2}\)
+ on \((0,2]\) gives \(t\log t-t+1\ge\frac{1}{4}(t-1)^2\), so
+ \(\int_{S^c}h^2/\varphi_{1+P}\le 4\KL{p}{\varphi_{1+P}}\). Hence
+ \(\abs{\int_{S^c}\psi_j h}/M_j\le\sqrt{4\ee^{-E}/M_j}=o(1)\) and
+ \(\abs{\int_S\psi_j h}/M_j\le 6\ee^{-E}/M_j=o(1)\).
+\end{itemize}
+Combining \(\sum_{x_a\in Q_j^+}\tilde{w}_a=M_j+\int\chi_{Q_j}\,\dd\nu-\sum_{x_a\notin Q_j^+}\tilde{w}_a\)
+proves the lemma.
+\end{proof}
+
+\subsection{Plancherel Upper Bound and Exact Zero-Commutator Identity}
+Set \(f(k):=f_1(r_0 k/k_0)\) and
+\(g(x):=\widehat{f}(x)=(k_0/r_0)^D g_1(k_0 x/r_0)\ge 0\). Keeping
+\(\tilde{\mu}=\chi_{Q_j}\mu\) un-truncated, positivity of
+\(\tilde{w}_a\) and \(g\) lets us drop all off-diagonal terms and all
+points outside \(Q_j^+\), then apply Cauchy--Schwarz and Lemma~\ref{lem:mass}:
+\begin{align}\label{eq:ce-lb}
+ \int_{\R^D} f(k)\,\abs{\widehat{\tilde{\mu}}(k)}^2\,\dd k
+ &= \sum_{a,b=1}^m\tilde{w}_a\tilde{w}_b\,g(x_a-x_b)
+  \ge g(0)\sum_{x_a\in Q_j^+}\tilde{w}_a^2 \nonumber\\
+ &\ge \frac{g(0)}{N(Q_j^+)}\left(\sum_{x_a\in Q_j^+}\tilde{w}_a\right)^2
+  = (1-o(1))\frac{g(0)M_j^2}{N(Q_j^+)}.
+\end{align}
+On the other hand, since \(f(k)\le 0\) for \(\norm{k}_2\ge k_0\) and
+\(f(k)\le f(0)\) everywhere (from \(g\ge 0\)), we have
+\(f(k)\le f(0)\mathbf{1}_{\{\norm{k}_2\le k_0\}}\). Writing
+\(\widehat{\tilde{\mu}}=\widehat{\chi_{Q_j}\varphi_P}+\widehat{\chi_{Q_j}\nu}\),
+applying \(\abs{A+B}^2\le(1+\delta)\abs{A}^2+(1+\delta^{-1})\abs{B}^2\),
+inserting
+\(1\le\ee^{4\pi^2\gamma^2 k_0^2}\abs{\widehat{\varphi_{\gamma^2}}(k)}^2\)
+on \(\{\norm{k}_2\le k_0\}\) (as
+\(\widehat{\varphi_{\gamma^2}}(k)=\ee^{-2\pi^2\gamma^2\norm{k}_2^2}\)),
+and applying Plancherel's theorem yields
+\begin{equation}\label{eq:ce-ub}
+ \int_{\R^D} f(k)\,\abs{\widehat{\tilde{\mu}}(k)}^2\,\dd k
+ \;\le\; (1+\delta)f(0)\norm{\chi_{Q_j}\varphi_P}_2^2
+         + (1+\delta^{-1})f(0)\,\ee^{4\pi^2\gamma^2 k_0^2}\norm{(\chi_{Q_j}\nu)*\varphi_{\gamma^2}}_2^2.
+\end{equation}
+
+For the main term in \eqref{eq:ce-ub}, since \(0\le\chi_{Q_j}\le 1\)
+and \(\varphi_P(x)^2=(4\pi P)^{-D/2}\varphi_{P/2}(x)\),
+\begin{equation}\label{eq:mainterm}
+ \norm{\chi_{Q_j}\varphi_P}_2^2
+ \le \int_{\R^D}\chi_{Q_j}(x)\varphi_P(x)^2\,\dd x
+ = (4\pi P)^{-D/2}\int_{Q_j}\varphi_{P/2+\sigma_w^2}(u)\,\dd u
+ = (1+o(1))\Vol(Q_j)\varphi_P(x_j)^2,
+\end{equation}
+using \(\varphi_{P/2+\sigma_w^2}(u)=(1+o(1))\varphi_{P/2}(x_j)\)
+uniformly on \(Q_j\) (as \(E\alpha^2/P\to 0\)).
+
+\begin{lemma}[Zero-Commutator Identity and Uniform-\(z\) Bound]\label{lem:zero-comm}
+With \(\frac{1}{\sigma_w^2}+\frac{1}{\gamma^2}=1\),
+\begin{equation}\label{eq:zcomm}
+ \bigl((\chi_{Q_j}\nu)*\varphi_{\gamma^2}\bigr)(y)
+ \;=\; \int_{Q_j}\varphi_{\sigma_w^2\gamma^2}(y-u)\,
+       h\!\left(\frac{u}{\sigma_w^2}+\frac{y}{\gamma^2}\right)\dd u
+ \qquad \forall\,y\in\R^D.
+\end{equation}
+Moreover, setting \(v:=\sigma_w^2-1\) and
+\(\tau:=\frac{1+P}{P+\sigma_w^2}\in(0,1)\), uniformly over all
+\(z\in\R^D\) and all \(j\in\mathcal{J}\),
+\begin{equation}\label{eq:unifz}
+ \varphi_{1+P}(z)\int_{Q_j}\varphi_v(z-u)\,\dd u
+ \;\le\; \bigl(1+o(1)\bigr)\varphi_P(x_j).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since \(\sigma_w^2+\gamma^2=\sigma_w^2\gamma^2\) and
+\(\frac{\sigma_w^2\gamma^2}{\sigma_w^2+\gamma^2}=1\), completing the
+square gives the exact product identity
+\(\varphi_{\sigma_w^2}(x-u)\varphi_{\gamma^2}(y-x)
+=\varphi_{\sigma_w^2\gamma^2}(y-u)\varphi_1\bigl(\frac{u}{\sigma_w^2}+\frac{y}{\gamma^2}-x\bigr)\),
+matching both exponents and normalizing constants. Integrating over
+\(u\in Q_j\) and \(x\in\R^D\) (with \(\nu*\varphi_1=h\)) proves
+\eqref{eq:zcomm}.
+
+For \eqref{eq:unifz}, completing the square in \(z\) gives
+\(\varphi_{1+P}(z)\varphi_v(z-u)=\varphi_{P+\sigma_w^2}(u)\varphi_{\tau v}(z-\tau u)\)
+(as \((1+P)+v=P+\sigma_w^2\) and \(\frac{(1+P)v}{P+\sigma_w^2}=\tau v\)).
+Integrating over \(u\in Q_j\), pulling out
+\(\sup_{u\in Q_j}\varphi_{P+\sigma_w^2}(u)\), and substituting
+\(w=\tau u\) gives
+\begin{align*}
+ \varphi_{1+P}(z)\int_{Q_j}\varphi_v(z-u)\,\dd u
+ &\le \tau^{-D}\sup_{u\in Q_j}\varphi_{P+\sigma_w^2}(u) \\
+ &\le \tau^{-D}\left(\frac{P}{P+\sigma_w^2}\right)^{D/2}
+      \ee^{\sqrt{D}\,\alpha^{-1}+E\alpha^2/P}\,\varphi_P(x_j)
+  = (1+o(1))\varphi_P(x_j),
+\end{align*}
+uniformly in \(z\in\R^D\) and \(j\in\mathcal{J}\) (preventing any
+blowup near \(z=0\)).
+\end{proof}
+
+We now bound \(\norm{(\chi_{Q_j}\nu)*\varphi_{\gamma^2}}_2^2\) in
+both regimes. Let \(z(u,y):=u/\sigma_w^2+y/\gamma^2\), so
+\(y-u=\gamma^2(z-u)\), \(\dd y=\gamma^{2D}\dd z\) for fixed \(u\), and
+\(\frac{\sigma_w^2\gamma^2}{\gamma^4}=\frac{\sigma_w^2}{\gamma^2}=\sigma_w^2-1=v\).
+Note that \(\int_{Q_j}\varphi_{\sigma_w^2\gamma^2}(y-u)\,\dd u\le 1\).
+
+\emph{Part~(1): \(\chi^2\) regime (\(1\ll E\ll\sqrt{P}\)).}
+By Jensen's inequality applied to \eqref{eq:zcomm} (with the sub-probability
+measure \(\varphi_{\sigma_w^2\gamma^2}(y-u)\mathbf{1}_{Q_j}(u)\,\dd u\)),
+Fubini's theorem, the substitution \(z=z(u,y)\), and \eqref{eq:unifz},
+\begin{align*}
+ \norm{(\chi_{Q_j}\nu)*\varphi_{\gamma^2}}_2^2
+ &\le \int_{\R^D}\int_{Q_j}\varphi_{\sigma_w^2\gamma^2}(y-u)\,h\bigl(z(u,y)\bigr)^2\,\dd u\,\dd y \\
+ &= \int_{\R^D}\left(\int_{Q_j}\varphi_v(z-u)\,\dd u\right)\varphi_{1+P}(z)\,\frac{h(z)^2}{\varphi_{1+P}(z)}\,\dd z \\
+ &\le (1+o(1))\varphi_P(x_j)\,\chisq{p}{\varphi_{1+P}}.
+\end{align*}
+Comparing with the main term \(\Vol(Q_j)\varphi_P(x_j)^2\) using
+\eqref{eq:k0} and \(\alpha^D\le\ee^{\eps E/4}\), the ratio of the
+second term in \eqref{eq:ce-ub} to the first is at most
+\[
+ O_D\!\left(\frac{1}{\delta}\cdot\frac{\ee^{4\pi^2\gamma^2 k_0^2}\varphi_P(x_j)\ee^{-E}}{\Vol(Q_j)\varphi_P(x_j)^2}\right)
+ = O_D\!\left(\frac{1}{\delta}\,E^{D/2}\alpha^D\ee^{-\eps E}\right)
+ = O_D\!\left(\frac{1}{\delta}\,E^{D/2}\ee^{-(3\eps/4)E}\right) = o(1).
+\]
+
+\emph{Part~(2): KL regime (\(\log P\ll E\ll\sqrt{P}\)).}
+Split \(h=h\mathbf{1}_{S^c}+h\mathbf{1}_S\) with
+\(S=\{p>2\varphi_{1+P}\}\), writing
+\((\chi_{Q_j}\nu)*\varphi_{\gamma^2}=I_1+I_2\) so
+\(\norm{I_1+I_2}_2^2\le 2\norm{I_1}_2^2+2\norm{I_2}_2^2\). For \(I_1\),
+the exact same Jensen--Fubini--Lemma~\ref{lem:zero-comm} calculation
+with \(\int_{S^c}h^2/\varphi_{1+P}\le 4\KL{p}{\varphi_{1+P}}\) gives
+\[
+ 2\norm{I_1}_2^2 \;\le\; 8(1+o(1))\varphi_P(x_j)\,\KL{p}{\varphi_{1+P}},
+\]
+whose ratio to \(\Vol(Q_j)\varphi_P(x_j)^2\) vanishes as in Part~(1).
+For \(I_2\), fix \(y\) and substitute \(u=\sigma_w^2 z-(\sigma_w^2-1)y\),
+so \(\dd u=\sigma_w^{2D}\dd z\) and \(y-u=\sigma_w^2(y-z)\). Then
+\(\varphi_{\sigma_w^2\gamma^2}(y-u)\,\dd u
+=\varphi_{\gamma^2/\sigma_w^2}(y-z)\,\dd z
+=\varphi_{v^{-1}}(y-z)\,\dd z\). Dropping \(\mathbf{1}_{Q_j}\) on the
+nonnegative integrand yields
+\(\abs{I_2(y)}\le(\varphi_{v^{-1}}*\abs{h\mathbf{1}_S})(y)\). By
+Young's convolution inequality \(\norm{K*f}_2\le\norm{K}_2\norm{f}_1\),
+\(\norm{\varphi_{v^{-1}}}_2^2=(v/(4\pi))^{D/2}\), and
+\(\norm{h\mathbf{1}_S}_1\le 6\KL{p}{\varphi_{1+P}}\),
+\[
+ 2\norm{I_2}_2^2
+ \;\le\; 2\left(\frac{\sigma_w^2-1}{4\pi}\right)^{D/2}\bigl(6\KL{p}{\varphi_{1+P}}\bigr)^2
+ \;=\; 72\left(\frac{\sigma_w^2-1}{4\pi}\right)^{D/2}\KL{p}{\varphi_{1+P}}^2.
+\]
+Using \eqref{eq:ball-norm}, \eqref{eq:k0}, \(\alpha^{2D}\le\ee^{\eps E/2}\),
+and \(\KL{p}{\varphi_{1+P}}\le\ee^{-E}\), the ratio of this \(I_2\)
+term in \eqref{eq:ce-ub} to \(\Vol(Q_j)\varphi_P(x_j)^2\) is bounded by
+\[
+ O_D\!\left(\frac{1}{\delta}\,P^{D/2}E^{D/2}\alpha^{2D}
+   \exp\!\left(4\pi^2\gamma^2 k_0^2+\frac{\norm{x_j}_2^2}{P}-2E\right)\right)
+ \;\le\; O_D\!\left(\frac{1}{\delta}\,P^{D/2}E^{D/2}\ee^{-(5\eps/2)E}\right).
+\]
+For fixed \(\eps>0\), this vanishes whenever
+\(E\ge\frac{D}{4\eps}\log P+\omega(1)\) (since then
+\(P^{D/2}E^{D/2}\ee^{-(5\eps/2)E}\le E^{D/2}\ee^{-(\eps/2)E}\to 0\));
+hence, under \(\log P\ll E\ll\sqrt{P}\), it vanishes uniformly for
+every fixed \(\eps>0\)!
+
+\subsection{Local Density Summation}
+Combining \eqref{eq:ce-lb}, \eqref{eq:ce-ub}, \eqref{eq:mainterm}, and
+Lemma~\ref{lem:mass}, and recalling
+\(\frac{g(0)}{f(0)}=\frac{\omega_D(k_0(x_j)/2)^D}{\Delta(f_1)}\), we
+obtain uniformly over \(j\in\mathcal{J}\)
+\[
+ N(Q_j^+)
+ \;\ge\; \frac{1-o(1)}{1+\delta}\cdot
+         \frac{\omega_D\bigl(k_0(x_j)/2\bigr)^D}{\Delta(f_1)}\,\Vol(Q_j).
+\]
+Since the half-open cubes \(Q_j^+\) are pairwise disjoint, summing over
+\(j\in\mathcal{J}\) and passing from the Riemann sum (with mesh
+\(2(R_0+b)=o(\sqrt{P/E})\)) to the integral over
+\(\{\norm{x}_2^2\le 2P(1-3\eps)E\}\) using
+\(k_0(x)=(1-o(1))\frac{1}{2\pi}\sqrt{(1-\eps)E-\norm{x}_2^2/(2P)}\)
+gives
+\begin{align*}
+ m \;\ge\; \sum_{j\in\mathcal{J}} N(Q_j^+)
+ &\ge \frac{1-o(1)}{1+\delta}\cdot\frac{\omega_D}{\Delta(f_1)(4\pi)^D}
+      \int_{\norm{x}_2^2\le 2P(1-3\eps)E}
+      \left((1-\eps)E-\frac{\norm{x}_2^2}{2P}\right)^{D/2}\dd x \\
+ &= \frac{1-o(1)}{1+\delta}\cdot\frac{\omega_D^2}{\Delta(f_1)(4\pi)^D}
+    (2PE)^{D/2}E^{D/2}\int_0^{1-3\eps}(1-\eps-t)^{D/2}\,\frac{D}{2}t^{D/2-1}\,\dd t.
+\end{align*}
+Using \(\omega_D^2\Gamma(D/2+1)^2=\pi^D\),
+\(\frac{\pi^D\cdot 2^{D/2}}{(4\pi)^D}=\frac{1}{(2\sqrt{2})^D}\), and
+\(\int_0^{1-3\eps}(1-\eps-t)^{D/2}\frac{D}{2}t^{D/2-1}\dd t\ge
+(1-O_D(\eps))\frac{\Gamma(D/2+1)^2}{D!}\), we conclude
+\[
+ m \;\ge\; \frac{1-O_D(\eps)-o(1)}{1+\delta}\cdot
+           \frac{1}{\Delta(f_1)\,D!}\left(\frac{E\sqrt{P}}{2\sqrt{2}}\right)^D,
+\]
+and hence
+\(E\le(1+O_D(\eps)+o(1))(1+\delta)^{1/D}E_{\mathrm{tgt}}\). Sending
+\(\delta\downarrow 0\), \(\eps\downarrow 0\), and taking the infimum
+over admissible \(f_1\) proves Theorem~\ref{th:ce}. \hfill\(\square\)
+
+\subsection{Explicit \texorpdfstring{\(2\mathrm{D}\)}{2D} Laguerre Certificates and Proofs of Corollaries~\ref{cor:exact}--\ref{cor:cub}}\label{subsec:certs}
+Define the radial functions
+\(\phi_n(x):=L_n(2\pi\norm{x}_2^2)\ee^{-\pi\norm{x}_2^2}\) on \(\R^2\),
+where \(L_n\) is the \(n\)-th standard Laguerre polynomial. Using the
+Laguerre generating function for \(\abs{t}<1\) and the \(2\mathrm{D}\)
+Gaussian Fourier transform
+\(\int_{\R^2}\ee^{-\pi a\norm{x}_2^2-2\pi i\inner{k}{x}}\,\dd x
+=a^{-1}\ee^{-\pi\norm{k}_2^2/a}\) at \(a=\frac{1+t}{1-t}>0\),
+\[
+ \sum_{n=0}^\infty t^n\widehat{\phi_n}(k)
+ = \frac{1}{1-t}\cdot\frac{1-t}{1+t}\exp\!\left(-\pi\frac{1-t}{1+t}\norm{k}_2^2\right)
+ = \sum_{n=0}^\infty (-t)^n\phi_n(k).
+\]
+Equating coefficients of \(t^n\) gives
+\(\widehat{\phi_n}(k)=(-1)^n\phi_n(k)\) for every \(n\ge 0\). Since
+\(v^j=\sum_{n=0}^j (-1)^n j!\binom{j}{n}L_n(v)\), expanding any
+polynomial \(Q(v)=\sum_{j=0}^d a_j v^j\) in the Laguerre basis and
+applying \(\widehat{\phi_n}=(-1)^n\phi_n\) cancels \((-1)^n\)
+identically, yielding
+\(P(u)=\sum_{n=0}^d\bigl(\sum_{j=n}^d a_j\,j!\binom{j}{n}\bigr)L_n(u)\).
+With \(L_n(u)=\sum_{i=0}^n\frac{(-1)^i}{i!}\binom{n}{i}u^i\), this
+defines an exact rational linear involution \(\mathcal{F}\) on
+polynomials such that
+\[
+ g_1(x) := Q(2\pi\norm{x}_2^2)\ee^{-\pi\norm{x}_2^2},
+ \qquad
+ f_1(k) := P(2\pi\norm{k}_2^2)\ee^{-\pi\norm{k}_2^2}
+\]
+satisfy \(\widehat{f_1}=g_1\) and \(\widehat{g_1}=f_1\) identically (matching
+\texttt{ft3} in \texttt{Certificate.lean} verbatim). If \(P(u)\le 0\)
+for all \(u\ge u_0\), then \(r_0=\sqrt{u_0/(2\pi)}\) gives
+\begin{equation}\label{eq:delta2d}
+ \Delta_{\mathrm{LP},2}
+ \;\le\; \pi\left(\frac{r_0}{2}\right)^2\frac{P(0)}{Q(0)}
+ \;=\; \frac{u_0}{8}\cdot\frac{P(0)}{Q(0)}.
+\end{equation}
+
+\emph{Degree-\(3\) certificate (Lean-verified).} Take
+\[
+ Q_3(v) := \left(\frac{7}{4}+v\right)\left(v-\frac{15}{2}\right)^2
+         = \frac{1575}{16} + 30v - \frac{53}{4}v^2 + v^3 \;\ge\; 0
+ \qquad \forall\,v\ge 0.
+\]
+Its exact Laguerre transform is
+\(P_3(u)=\mathcal{F}(Q_3)(u)=\frac{1607}{16}+4u+\frac{19}{4}u^2-u^3\).
+Expanding around \(u_0=\frac{723}{100}\) in \(t=u-u_0\ge 0\) yields
+\[
+ P_3\!\left(\frac{723}{100}+t\right)
+ = -\frac{69823}{250000} - \frac{841337}{10000}\,t - \frac{847}{50}\,t^2 - t^3 \;<\; 0
+ \qquad \forall\,t\ge 0.
+\]
+Hence \eqref{eq:delta2d} proves
+\[
+ \Delta_{\mathrm{LP},2}
+ \;\le\; \frac{723}{800}\cdot\frac{1607}{1575}
+ \;=\; \frac{387287}{420000} \;\approx\; 0.922112,
+ \qquad
+ 4\sqrt{\Delta_{\mathrm{LP},2}} \;\le\; 4\sqrt{\frac{387287}{420000}} \;<\; 3.841067 \;<\; 4.
+\]
+
+\emph{Degree-\(5\) certificate (Lean-verified).} Take
+\(Q_5(v)=\bigl(\frac{16167}{10000}+v\bigr)\bigl(v-\frac{50815}{10000}\bigr)^2\)
+\(\bigl(v-\frac{166816}{10000}\bigr)^2\ge 0\). Its exact transform
+\(P_5=\mathcal{F}(Q_5)\) has every Taylor coefficient at
+\(u_0=\frac{1048}{100}\) strictly negative (verified in exact rational
+arithmetic in \texttt{complex22\_checks.out}: approximately
+\(-436.92\), \(-23996.65\), \(-6784.57\), \(-790.85\), \(-44.31\),
+\(-1.00\)), proving \(P_5(u)<0\) for all \(u\ge\frac{1048}{100}\) and
+\[
+ \Delta_{\mathrm{LP},2}
+ \;\le\; \frac{106288498240866566123}{116354753998799083300}
+ \;\approx\; 0.913487,
+ \qquad
+ 4\sqrt{\Delta_{\mathrm{LP},2}} \;\le\; 3.823060,
+\]
+within \(0.36\%\) of \(A_2\)'s \(3.809251\).
+
+\emph{Proofs of Corollaries~\ref{cor:exact}--\ref{cor:cub}.}
+In \(D=1\) (\(\Delta_1=\Delta_{\mathrm{LP},1}=1\)), \(D=8\)
+(\(\Delta_8=\Delta_{\mathrm{LP},8}=\pi^4/384\)~\cite{V}), and \(D=24\)
+(\(\Delta_{24}=\Delta_{\mathrm{LP},24}=\pi^{12}/12!\)~\cite{CKMRV17}),
+the achievable exponent in Theorem~\ref{th:ach} matches the minimum of
+Theorems~\ref{th:peak} and~\ref{th:ce}, proving \eqref{eq:exactD}. The
+\(2\mathrm{D}\) bracket \eqref{eq:2dbracket} follows immediately from
+Theorem~\ref{th:ach} (\(A_2\), \(\Delta(A_2)=\pi/(2\sqrt{3})\)) and
+Theorem~\ref{th:ce} with \(Q_3\). For Corollary~\ref{cor:cub}, if
+\(m\le(\frac{1}{2\Delta_{\mathrm{LP},2}}-\eps)L^2\), then
+\(4\sqrt{\Delta_{\mathrm{LP},2}}\,\sqrt{m}/\sqrt{P}\le
+2\sqrt{2}\sqrt{1-2\eps\Delta_{\mathrm{LP},2}}\,L/\sqrt{P}\), strictly
+below \(E_{\mathrm{ch}}L\sim 2\sqrt{2}\,L/\sqrt{P}\), contradicting
+\eqref{eq:ce-chi2}; plugging in
+\(\Delta_{\mathrm{LP},2}\le 387287/420000\) gives
+\(1/(2\Delta_{\mathrm{LP},2})\ge 210000/387287\approx 0.542234\) (and
+\(\approx 0.547353\) for \(Q_5\), or \(\sqrt{3}/\pi\approx 0.551329\)
+conditional on \(\Delta_{\mathrm{LP},2}=\Delta(A_2)\)). \hfill\(\square\)
+
+\section{Machine-Checked Formalization and Reproducible Verification}\label{sec:lean}
+
+Three self-contained finite \(2\mathrm{D}\) modules---comprising
+\(45\) named theorems---have been formally proved unconditionally in
+Lean~4.24.0 (commit \texttt{797c613eb9b6d4ec95db23e3e00af9ac6657f24b})
+with Mathlib~v4.24.0 (commit
+\texttt{f897ebcf72cd16f89ab4577d0c826cd14afaafc7})
+with zero compiler warnings, zero \texttt{sorry}/\texttt{admit}/\texttt{native\_decide},
+and axioms restricted strictly to
+\(\{\texttt{propext},\,\texttt{Classical.choice},\,\texttt{Quot.sound}\}\)
+(passing both positive and negative controls). Table~\ref{tab:lean}
+summarizes the exact coverage.
+
+\begin{table}[t]
+\centering
+\caption{Lean~4.24.0 + Mathlib~v4.24.0 formalization coverage
+(\texttt{complex22-lean/replay.out}).}
+\label{tab:lean}
+\begin{tabular}{@{}lrlp{5.8cm}@{}}
+\toprule
+File & Thms & Manuscript Target & Scope \\
+\midrule
+\texttt{Rank2D.lean}      & 7  & Eq.~\eqref{eq:tau2}, Lem.~\ref{lem:cD} (\(D=2\)) & Exact triangular tail \((L(1-r^2)+1)r^{2L}\), strict antitonicity of \(c_2\), and \(c_2(\beta/2)>0.432\) for \(0<\beta<1\). \\
+\texttt{Peak2D.lean}      & 10 & Eq.~\eqref{eq:peak2} (Thm.~\ref{th:peak}, \(D=2\)) & Full measure-theoretic \(2\mathrm{D}\) circular peak KL converse via \texttt{lintegral\_comp\_polarCoord\_symm} (no density, independence, or finite-alphabet assumption on \(X\)). \\
+\texttt{Certificate.lean} & 28 & Sec.~\ref{subsec:certs}, Eq.~\eqref{eq:2dbracket} & Exact Laguerre involutions \texttt{ft3}/\texttt{ft5}, \(Q_3,Q_5\ge 0\), negative Taylor tails for \(P_3\) (\(u\ge 723/100\)) and \(P_5\) (\(u\ge 1048/100\)), \(4\sqrt{\Delta_{\mathrm{LP},2}}<3.84107\) (deg-3) and \(<3.82307<4\) (deg-5, \(0.363\%\) from \(A_2\)). \\
+\midrule
+\textbf{Not formalized}   & --- & Thms.~\ref{th:ach}, \ref{th:ce}; \(D\ge 3\) & Radially stratified lattice achievability, cube-tiling localization, analytic \(2\mathrm{D}\) FT integral bridge, and general-\(D\) lifts are human-audited paper proofs. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This formalization is \emph{partial}: it certifies the exact
+finite-\(2\mathrm{D}\) inequalities and both degree-\(3\) and degree-\(5\)
+certificate algebras, not the full paper. In addition, the pure Python standard-library
+script \texttt{complex22\_checks.py} (runtime \(0.03\,\mathrm{s}\))
+checks: (i)~the negative-binomial tail \eqref{eq:tauD} and constants
+\(c_D\) for \(D=1,2,3,4\); (ii)~the finite spherical peak inequalities
+\eqref{eq:peakD} for \(D=2,3,4\); (iii)~exact \(2\mathrm{D}\) \(\chi^2\)
+values at \(P=25\) (Table~\ref{tab:p25}); (iv)~exact rational
+certificates \(Q_3\), \(Q_5\) (all Taylor derivatives strictly negative
+at \(u_0=1048/100\)), and Poisson summation on \(A_2\) (error
+\(1.42\times 10^{-14}\)); and (v)~uniform-buffer stratified \(A_2\)
+point-count convergence through \(P=10^{12}\) (ratio \(0.9918\)) and
+the exact lattice truncation constant \(1+C(A_2)\ee^{-1}\approx 3.6276\).
+
+\section{Scope and Open Problems}\label{sec:scope}
+The theorems determine the leading high-SNR vanishing-loss exponent
+across dimensions, not finite-SNR multiplicative constants, bounded
+\(m^{1/D}/\sqrt{P}\), equiprobable constellations, or fixed-blocklength
+decoding error probabilities. Five concrete problems remain open:
+\begin{enumerate}
+ \item \emph{Regime \(E\gtrsim\sqrt{P}\) (including fixed \(P\), \(m\to\infty\)):}
+ cube-tiling localization in Theorem~\ref{th:ce} requires \(E\ll\sqrt{P}\)
+ so \(\varphi_P\) is locally flat; whether \(\Delta_D^{1/D}\) governs
+ fixed-\(P\) positive Gaussian mixtures as \(m\to\infty\) remains open.
+ \item \emph{Slow-divergence KL gap \(1\ll E\lesssim\log P\):} closed
+ in \(\chi^2\) by Theorem~\ref{th:ce}(1), open in KL because of the
+ spike-set term \(I_2^2\propto\ee^{-2E}\).
+ \item \emph{Exactness of \(\Delta_{\mathrm{LP},D}=\Delta_D\) for
+ \(D\notin\{1,8,24\}\):} in \(D=2\), Cohn--Elkies~\cite{CE} matches
+ \(\Delta(A_2)\) numerically to \(<10^{-6}\), leaving an analytical
+ equality proof open.
+ \item \emph{Signed versus positive mixtures in \(D\ge 2\):} whether
+ signed \(m\)-point Gaussian combinations can exceed
+ \(\Delta_{\mathrm{LP},D}^{1/D}\) and approach the rank bound
+ \((D!)^{1/D}\,2\sqrt{2}\,m^{1/D}/\sqrt{P}\).
+ \item \emph{Formal uniform-\(P\) proof for polar Gauss--Laguerre \(\times\) Fourier:}
+ establishing the observed \(2\sqrt{\pi}\) coefficient rigorously
+ alongside moderate-\(P\) finite guarantees.
+\end{enumerate}
+
+\section*{Acknowledgment}
+Google Gemini (Antigravity agent environment) was used to develop
+mathematical arguments, perform adversarial line-by-line proof auditing
+(identifying and correcting the \(D\ge 3\) truncation constant, the
+uniform-buffer scaling, the KL \(\log P\) threshold remark, and omitted
+localization lemmas), author Lean~4.24.0 formalizations and Python
+verification scripts, conduct literature searches, and draft the
+manuscript. OpenAI Codex was used in developing the cited \(1\mathrm{D}\)
+precursor~\cite{P1} and shared verification tooling. The author bears
+full responsibility for the content, correctness, and integrity of this
+work. These AI-assisted checks do not substitute for independent human
+peer review.
+
+\begin{thebibliography}{18}
+\small\raggedright
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+
+\bibitem{P1}
+Alphabet size and peak power near Gaussian channel capacity at high SNR.
+Zenodo preprint, \href{https://doi.org/10.5281/zenodo.25513548}{doi:10.5281/zenodo.25513548}, 21 December 2026.
+
+\bibitem{WV}
+Y.~Wu and S.~Verd\'u.
+\href{https://doi.org/10.1109/ALLERTON.2010.5706965}{The impact of
+constellation cardinality on Gaussian channel capacity}.
+In \emph{Proc.\ 48th Allerton Conf.\ Commun., Control, Comput.}, pp.~620--628, 2010.
+
+\bibitem{KMF}
+T.~Koch, A.~Martinez, and A.~Guill\'en i F\`abregas.
+\href{https://www.tsc.uc3m.es/~koch/files/ISIT2012.pdf}{The capacity
+loss of dense constellations}.
+In \emph{Proc.\ IEEE Int.\ Symp.\ Inf.\ Theory (ISIT)}, pp.~135--139, 2012.
+
+\bibitem{PW}
+Y.~Polyanskiy and Y.~Wu.
+\href{https://arxiv.org/abs/1302.0084v3}{Peak-to-average power ratio of
+good codes for Gaussian channel}.
+\emph{IEEE Trans.\ Inf.\ Theory}, vol.~60, pp.~7655--7660, 2014.
+
+\bibitem{LB}
+C.~Ling and J.-C.~Belfiore.
+\href{https://doi.org/10.1109/TIT.2014.2345379}{Achieving AWGN channel
+capacity with lattice Gaussian coding}.
+\emph{IEEE Trans.\ Inf.\ Theory}, vol.~60, pp.~6012--6026, 2014.
+
+\bibitem{Me}
+H.~M\'eric.
+\href{https://arxiv.org/abs/1503.04752}{Approaching the Gaussian channel
+capacity with equiprobable constellations}.
+\emph{IEEE Commun.\ Lett.}, vol.~19, pp.~1125--1128, 2015.
+
+\bibitem{KOG}
+T.~Karvonen, C.~J.~Oates, and M.~Girolami.
+\href{https://arxiv.org/abs/2004.12654}{Integration in reproducing
+kernel Hilbert spaces of Gaussian kernels}.
+\emph{Math.\ Comp.}, vol.~90, pp.~2209--2233, 2021.
+
+\bibitem{MWY}
+Y.~Ma, Y.~Wu, and P.~Yang.
+\href{https://arxiv.org/abs/2404.08913v2}{On the best approximation by
+finite Gaussian mixtures}.
+\emph{IEEE Trans.\ Inf.\ Theory}, vol.~71, pp.~5469--5492, 2025.
+
+\bibitem{GRR}
+M.~Gnewuch, K.~Ritter, and R.~R\"u\ss mann.
+\href{https://arxiv.org/abs/2412.05368}{Optimal numerical integration
+of multivariate functions with Gaussian kernel}.
+\emph{arXiv:2412.05368v2}, 2025.
+
+\bibitem{BD1}
+L.~Barletta and A.~Dytso.
+\href{https://arxiv.org/abs/2604.14915v2}{Support size of
+\(\varepsilon\)-capacity-achieving inputs for the amplitude-constrained
+AWGN channel}.
+\emph{Entropy}, vol.~28, art.~500, 2026.
+
+\bibitem{BD2}
+L.~Barletta and A.~Dytso.
+\href{https://arxiv.org/abs/2610.21726}{Fisher information and support
+complexity of Gaussian mixtures}.
+\emph{arXiv:2610.21726v1}, 2026.
+
+\bibitem{Li}
+L.~Li.
+\href{https://arxiv.org/abs/2612.25946v1}{Support asymptotics of the
+capacity-achieving input distribution for the Gaussian channel with
+peak and average power constraints via heat flow}.
+\emph{arXiv:2612.25946v1}, 2026.
+
+\bibitem{Bl}
+L.~Blanchi.
+\href{https://hexagonmath.org/pdf/2612.04804v1}{Gaussian kernel
+quadrature and the capacity of finite constellations}.
+Hexagon, 2612.04804v1, 20 December 2026.
+
+\bibitem{CE}
+H.~Cohn and N.~Elkies.
+\href{https://doi.org/10.4007/annals.2003.157.689}{New upper bounds on
+sphere packings I}.
+\emph{Ann.\ of Math.}, vol.~157, pp.~689--714, 2003.
+
+\bibitem{V}
+M.~S.~Viazovska.
+\href{https://doi.org/10.4007/annals.2017.185.3.7}{The sphere packing
+problem in dimension 8}.
+\emph{Ann.\ of Math.}, vol.~185, pp.~991--1015, 2017.
+
+\bibitem{CKMRV17}
+H.~Cohn, A.~Kumar, S.~D.~Miller, D.~Radchenko, and M.~Viazovska.
+\href{https://doi.org/10.4007/annals.2017.185.3.8}{The sphere packing
+problem in dimension 24}.
+\emph{Ann.\ of Math.}, vol.~185, pp.~1017--1033, 2017.
+
+\bibitem{CKMRV22}
+H.~Cohn, A.~Kumar, S.~D.~Miller, D.~Radchenko, and M.~Viazovska.
+\href{https://doi.org/10.4007/annals.2022.196.3.3}{Universal optimality
+of the \(E_8\) and Leech lattices and interpolation formulas}.
+\emph{Ann.\ of Math.}, vol.~196, pp.~983--1082, 2022.
+
+\bibitem{TZS}
+S.~Torquato, G.~Zhang, and F.~H.~Stillinger.
+\href{https://doi.org/10.1103/PhysRevX.5.021020}{Ensemble theory for
+stealthy hyperuniform disordered ground states}.
+\emph{Phys.\ Rev.\ X}, vol.~5, art.~021020, 2015.
+
+\bibitem{CR}
+R.~Cools and P.~Rabinowitz.
+\href{https://doi.org/10.1016/0377-0427(93)90027-9}{Monomial cubature
+rules since ``Stroud'': a compilation}.
+\emph{J.\ Comput.\ Appl.\ Math.}, vol.~48, pp.~309--326, 1993.
+
+\end{thebibliography}
+\end{document}

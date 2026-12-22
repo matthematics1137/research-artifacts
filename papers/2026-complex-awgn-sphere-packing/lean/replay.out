@@ -1,0 +1,66 @@
+Start UTC 2026-12-22T19:20:21.720552+00:00
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release) 797c613eb9b6d4ec95db23e3e00af9ac6657f24b
+mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+plausible dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805
+LeanSearchClient 99657ad92e23804e279f77ea6dbdeebaa1317b98
+importGraph d768126816be17600904726ca7976b185786e6b9
+proofwidgets 556caed0eadb7901e068131d1be208dd907d07a2
+aesop 725ac8cd67acd70a7beaf47c3725e23484c1ef50
+Qq dea6a3361fa36d5a13f87333dc506ada582e025c
+batteries 8da40b72fece29b7d3fe3d768bac4c8910ce9bee
+Cli 91c18fa62838ad0ab7384c03c9684d99d306e1da
+Trusted dependencies from the prepared Lean and mathlib builds. Fresh project output.
+OK Certificate.lean 5d982055250d19f41743b6c702e4841b9611f37e9d77ba0ae1f1979717de6c5b
+OK Peak2D.lean 5927943ce1a954210e64fb3a2b016fde3ebb023a51b162d843b5f497a4acf46c
+OK Rank2D.lean 6f32e53f9bb92200772e6be2f117b332e306ce7e4d773c31c53220784a29b548
+'Complex22Check.ft3_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.ft3_laguerre_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.Q3_eq_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.Q3_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.Q3_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.P3_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.Q3_ft_eq_P3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.P3_ft_eq_Q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.P3_eq_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.P3_neg_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.delta_LP2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.delta_LP2_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.exponent_2D_lt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.exponent_2D_strict_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.ft5_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.ft5_laguerre_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.Q5_eq_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.Q5_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.Q5_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.P5_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.Q5_ft_eq_P5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.P5_ft_eq_Q5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.P5_eq_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.P5_neg_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.delta5_LP2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.delta5_LP2_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.exponent_2D_deg5_lt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.exponent_2D_deg5_strict_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.kl_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.event_kl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.measurable_outside2D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.normSq_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.noise2D_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.target2D_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.output2D_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.cutoff2D_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.peak2D_coeff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.peak2D_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.two_mul_div_lt_log_one_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.rank2D_partial_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.rank2D_tail_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.c2_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.c2_at_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.log_three_halves_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex22Check.c2_uniform_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited 45 named theorems. Allowed subset of Classical.choice, Quot.sound, propext
+ACCEPTED calibration 0 < 1
+REJECTED as expected Negative Negative.lean:4:23: error: unsolved goals
+⊢ False
+OK. Pilot theorems verified unconditionally; paper-level open nodes tracked in lemma-dag.json.
+Finish UTC 2026-12-22T19:21:24.839245+00:00

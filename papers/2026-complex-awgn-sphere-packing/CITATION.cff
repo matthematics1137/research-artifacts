@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Cite the preprint for the theorems and this tagged release for the calculations and Lean 4 formalizations."
+title: "Sphere Packing, Radially Stratified Lattices, and High-SNR Multidimensional Gaussian Constellation Capacity — Reproducibility Artifact"
+type: software
+authors:
+  - family-names: Schwartz
+    given-names: Matthew
+    orcid: "https://orcid.org/0009-0009-4171-7247"
+version: "1.0.0"
+date-released: 2026-12-22
+repository-code: "https://github.com/matthematics1137/research-artifacts/tree/complex-awgn-sphere-packing-v1.0.0/papers/2026-complex-awgn-sphere-packing"
+url: "https://github.com/matthematics1137/research-artifacts/releases/tag/complex-awgn-sphere-packing-v1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - Gaussian channel
+  - channel capacity
+  - sphere packing
+  - Cohn-Elkies linear programming
+  - finite constellations
+  - Lean 4
+preferred-citation:
+  type: report
+  status: preprint
+  title: "Sphere Packing, Radially Stratified Lattices, and High-SNR Multidimensional Gaussian Constellation Capacity"
+  authors:
+    - family-names: Schwartz
+      given-names: Matthew
+      orcid: "https://orcid.org/0009-0009-4171-7247"
+  year: 2026
+  doi: "10.5281/zenodo.25542044"
+  url: "https://doi.org/10.5281/zenodo.25542044"
