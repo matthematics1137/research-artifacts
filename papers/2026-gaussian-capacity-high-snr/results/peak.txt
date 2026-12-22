@@ -1,0 +1,7 @@
+Exact lower certificate for gap / exp(-16) at P=4096, B²=27
+ratio > 1836917665/1826728051 > 1
+45 deterministic pairs checked. Sample lower bounds in nats per use
+P=1, B²=4, bound=4.01221436047e-08
+P=16, B²=16, bound=9.64151323221e-08
+P=4096, B²=16, bound=4.30855004185e-05
+P=4096, B²=27, bound=1.15538275305e-07
