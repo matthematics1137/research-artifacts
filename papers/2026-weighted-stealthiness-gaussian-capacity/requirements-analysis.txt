@@ -1,0 +1,2 @@
+# check_claims.py uses the Python 3.11+ standard library only.
+# Full numerical replay (certs/replay_all.py) additionally uses numpy, scipy, and mpmath.
