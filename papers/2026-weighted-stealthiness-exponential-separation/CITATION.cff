@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Cite the preprint for the theorems and this tagged release for the interval certificate and Lean 4 formalizations."
+title: "Exponential Separation Between Weighted Stealthiness and the Cohn-Elkies Bound — Reproducibility Artifact"
+type: software
+authors:
+  - family-names: Schwartz
+    given-names: Matthew
+    orcid: "https://orcid.org/0009-0009-4171-7247"
+version: "1.0.0"
+date-released: 2026-12-24
+repository-code: "https://github.com/matthematics1137/research-artifacts/tree/weighted-stealthiness-exponential-separation-v1.0.0/papers/2026-weighted-stealthiness-exponential-separation"
+url: "https://github.com/matthematics1137/research-artifacts/releases/tag/weighted-stealthiness-exponential-separation-v1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - weighted stealthiness
+  - sphere packing
+  - Cohn-Elkies linear programming
+  - Gaussian sums
+  - exponential frames
+  - Lean 4
+preferred-citation:
+  type: report
+  status: preprint
+  title: "Exponential Separation Between Weighted Stealthiness and the Cohn-Elkies Bound"
+  authors:
+    - family-names: Schwartz
+      given-names: Matthew
+      orcid: "https://orcid.org/0009-0009-4171-7247"
+  year: 2026
+  doi: "10.5281/zenodo.25613013"
+  url: "https://doi.org/10.5281/zenodo.25613013"

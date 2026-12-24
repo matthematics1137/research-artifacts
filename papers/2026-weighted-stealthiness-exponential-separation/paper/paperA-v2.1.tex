@@ -1,0 +1,2417 @@
+\documentclass[11pt,leqno]{amsart}
+\usepackage[letterpaper,hmargin=1in,vmargin=1.08in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,tikz}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=black,bookmarksnumbered]{hyperref}
+\hypersetup{pdfauthor={Matthew Schwartz},pdftitle={Exponential Separation Between Weighted Stealthiness and the Cohn--Elkies Bound}}
+\newtheorem*{mainthm}{Theorem A}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\LP}{\mathrm{LP}}
+\newcommand{\Le}{L_{\mathrm{eff}}}
+\newcommand{\Lfix}{L_{\mathrm{fix}}}
+\newcommand{\wh}{\widehat}
+\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{a_{\mathrm{diag}}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\vphi}{\varphi}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\dist}{\operatorname{dist}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+
+\title[Weighted stealthiness and the Cohn--Elkies bound]{Exponential separation between weighted\\ stealthiness and the Cohn--Elkies bound}
+\author{Matthew Schwartz}\date{}
+\begin{document}
+\begin{abstract}
+We study stationary point configurations with positive weights whose centered
+spectrum vanishes in a ball about the origin. We show that in all sufficiently
+large dimensions $D$, their weighted stealthiness is at most
+$\exp(-8.8560847\cdot10^{-12}D)$ times the Cohn--Elkies linear programming
+bound. The same estimate gives a lower bound for the redundancy of Parseval
+frames of exponentials on a ball. The proof uses a four-point inequality for
+Gaussian sums and a contour integral with prescribed boundary values.
+The finite numerical inequalities are verified by a self-contained
+pure-Python interval certificate.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+How large a gap can there be in the diffraction spectrum of a point
+configuration of density one? For a lattice this is a familiar question.
+The diffraction spectrum is supported on the dual lattice, so the largest
+possible gap is determined by the densest lattice packing in the same
+dimension. For a periodic configuration with several points per period,
+some of the diffraction peaks can disappear. One can arrange still more
+cancellation by varying the weights of the points.
+
+Following Cohen, Cohn, and Viazovska~\cite{CCV}, we formulate the question
+for stationary random measures. This includes periodic configurations
+after a uniformly random translation. Let $\Xi$ be a stationary positive
+atomic measure on $\R^D$, with finite positive mass intensity and finite positive intensity
+$\rho$ of distinct sites. We assume that the mass of
+every bounded set has finite second moment. Write $R$ for the largest
+radius of an open ball about zero on which the centered spectrum of
+$\Xi$ vanishes (see Section~\ref{sec:transfer}). If $v_D$ is the volume
+of the unit ball, put
+\[
+ W_D=\sup_\Xi\frac{v_D(R/2)^D}{\rho}.
+\]
+Thus changing a weight can change $R$, but each occupied site counts
+just once. The factor of two makes the quotient for a lattice equal
+to the packing density of its dual.
+
+The same linear programming bound $\Delta_{\LP,D}$ of Cohn and
+Elkies~\cite{CE} applies to sphere packing and to weighted stealthiness.
+In high dimensions one can improve on this bound for sphere
+packing~\cite{Tanaka,Zub}. We prove an analogous result for weighted
+stealthiness.
+
+\begin{mainthm}
+For all sufficiently large $D$,
+\[
+ W_D\le \exp(-8.8560847\cdot10^{-12}D)\,\Delta_{\LP,D}.
+\]
+\end{mainthm}
+The proof is asymptotic and does not yield an effective starting dimension $D_0$.
+
+Why should the linear programming bound lose an exponential factor?
+It uses positivity of the pair correlation and its Fourier transform.
+However, the pair correlation comes from taking differences of points
+in a single configuration. If we form two such differences, we can
+regroup the four points and take differences in another way. This
+observation gives an additional inequality for a complex Gaussian sum.
+Even a small improvement in this inequality matters, since we can
+apply it to arbitrarily large Cartesian powers.
+
+The difficulty is to use the inequality at the same time as the gap in
+the spectrum. We integrate complex Gaussians along a contour, following
+Zubrilina~\cite{Zub}. On two parts of the contour we use the four-point
+inequality, and near the origin we use the gap. On the Fourier side a
+whole interval of frequencies makes a positive contribution. Averaging
+over dilations lets us use this interval to control the remaining
+frequencies, where we do not know the sign.
+
+For comparison, our exponent is about $41.19\%$ of the indicative packing
+rate $2.15\cdot10^{-11}$ from \cite{Zub,record}. Here we have converted
+the rounded decrement in the exponential base in \cite[p.~1]{Zub} to a
+logarithmic rate using $s_*=\sqrt{e/(2\pi)}$, which gives
+$-\log(1-1.41415\cdot10^{-11}/s_*)$. These upper bounds do not determine
+the ordering of $W_D$ and the optimal packing density $\Delta_D$.
+
+There is also a sampling interpretation. In Section~\ref{sec:sampling}
+we show that $1/W_D$ is the least relative redundancy for Parseval
+sampling on a ball, in the setting of Huang~\cite{HI,HII,HIII}.
+For a relation with the capacity of finite constellations
+see~\cite{KMF,SchwartzB}. In dimensions eight and twenty-four the
+unweighted problem was solved in \cite{CCV}. A related Fourier
+certificate for planar packing appears in \cite{planar}.
+
+We use $n$ for the dimension in the proof and $m=n/2$. Section~\ref{sec:setup}
+reduces the problem to estimates for Gaussians. Sections~\ref{sec:packets}
+and~\ref{sec:gram} give the four-point inequality. In
+Sections~\ref{sec:profile}--\ref{sec:completion} we construct the contour
+and prove Theorem A; the finite numerical inequalities are verified by an
+accompanying pure-Python interval program (Appendix~\ref{app:cert}). We then consider two questions suggested by the
+proof. How far can one improve the four-point inequality? How much
+would such an improvement help the contour argument? Sections~\ref{sec:mid}--\ref{sec:model} address these questions.
+Neither the transport results nor the bounds on particular methods
+enter the proof of Theorem A.
+\section{Normalization and the two-point estimates}\label{sec:setup}
+
+Write $v_n=\pi^{n/2}/\Gamma(1+n/2)$ and set
+\[
+ r_0=\sqrt n/\pi,\qquad c_n=r_0v_n^{1/n}/2 .
+\]
+All logarithms are natural.
+We take $\wh f(\xi)=\int f(x)e^{-2\pi i x\cdot\xi}\dd x$, put $m=n/2$, and write $G_z(x)=e^{-\pi z|x|^2}$ for $\Re z>0$. Thus $\wh G_z=z^{-m}G_{1/z}$ with the real branch on the positive axis. For measures put
+\[
+ E_z(\nu,\sigma)=\iint G_z(x-y)\dd\nu(x)\dd\sigma(y),\quad
+ E_z(\nu)=E_z(\nu,\nu),\qquad \Theta_\nu(z)=\int G_z\dd\nu.
+\]
+We use
+\begin{equation}\label{eq:lp}
+ I_n=\inf f(0),\qquad \Delta_{\LP,n}=2^{-n}v_n I_n ,
+\end{equation}
+where $f$ is real Schwartz, $\wh f(0)=1$, $\wh f\ge0$ and $f(x)\le0$ for $|x|\ge1$. We can average over rotations. Fourier inversion gives $|f|\le f(0)$, hence $v_nf(0)\ge1$. Autocorrelations of smooth densities supported in the half-unit ball and tending in $L^2$ to its uniform probability density give $v_n I_n\le2^n$.
+
+\subsection{The lower direction of the LP asymptotic}
+For the asymptotic estimates we take $n\ge3$. We include the Mellin argument of \cite[Chapter 1, Section 3]{Ten} in the form needed here.
+\begin{lemma}\label{lem:lp}
+$\displaystyle\liminf_{n\to\infty}n^{-1}\log(\Delta_{\LP,n}/c_n^n)\ge0$.
+\end{lemma}
+\begin{proof}
+First let $n=2m$ be even. With $F=f(0)$ and $h(x)=f(F^{-1/n}x)$, the radial function $g=\wh h-h$ vanishes at zero, satisfies $\wh g=-g$, and is nonnegative outside radius $F^{1/n}$. It cannot vanish identically, since then $h=\wh h$ would be compactly supported, nonnegative and entire. Normalize $g$ to have $L^1$ norm one. Since $\int g=0$, at least half its absolute mass lies inside that radius.
+
+Fix $0<\kappa<1/\pi$, set $r=\kappa\sqrt n$, and form
+\[
+ Z_m(w)=\int (|x|/r)^{nw}g(x)\dd x.
+\]
+This function is bounded and analytic on a slightly enlarged closed strip $-1\le\Re w\le0$, since $g=O(|x|^2)$ near zero. On the right $|Z_m|\le1$. Integrate the identity
+$\int G_tg=-t^{-m}\int G_{1/t}g$ against $t^{-mw-1}\dd t$.
+Both iterated absolute integrals converge for $-1<\Re w<0$ by the gamma integral. Substituting $1/t$ on the right yields
+\[
+ Z_m(w)=-(\pi r^2)^{-m(2w+1)}
+ \frac{\Gamma(m(1+w))}{\Gamma(-mw)}Z_m(-1-w).
+\]
+Continuation to the left boundary and the gamma recurrence give the logarithmic majorant
+\[
+ h_m(y)=m\log(2\pi\kappa^2)-\sum_{j=0}^{m-1}\log|j/m+iy|.
+\]
+At $y=0$ the pole in the formula cancels against $Z_m(0)=0$.
+
+At $-\delta+is$, $0<\delta<1$, the left Poisson density is
+$P_\delta(y)=\sin(\pi\delta)/(2(\cosh(\pi y)+\cos(\pi\delta)))$
+at displacement $y$, of mass $\delta$. This follows by mapping the strip to a half-plane by $e^{-i\pi w}$ and changing variables in its Poisson kernel. For $L>0$ apply subharmonic comparison to $\max(\log|Z_m|,-L)$ with left data
+$\max(-L,\min(h_m,H))$, where $H$ exceeds both zero and $\sup\log|Z_m|$, and right data zero. These are bounded. The ends contribute nothing, as one sees by adding $\eps\cos(\Re w+1/2)\cosh(\Im w)$ on truncated strips and then letting $\eps\downarrow0$. Let $H,L\to\infty$. The logarithmic singularity and logarithmic growth are integrable against the kernel. Thus
+\[
+ \log|Z_m(-\delta+is)|\le (P_\delta*h_m)(s)\le(P_\delta*h_m)(0).
+\]
+For the second inequality first add $L$ to the truncated data and superpose indicators of centered intervals. Each has largest convolution at zero.
+
+The error of the left Riemann sum for $\log|x+iy|$, multiplied by $m$, is at most $\tfrac12\log(1+y^{-2})$ by monotonicity. Consequently the last expression equals
+\[
+ m\delta\left[\log(2\pi\kappa^2)-
+ \int_{\R}\frac{P_\delta(y)}{\delta}\int_0^1\log|x+iy|\dd x\dd y\right]+O_\delta(1).
+\]
+As $\delta\downarrow0$ the density tends to $p(y)=(\pi/4)\sech^2(\pi y/2)$ with a common exponentially decreasing bound. Put $J_p(x)=\int p(y)\log|x+iy|\dd y$. Shifting the integral of $e^{ity}p(y)$ up by $2i$ gives the factor $1-e^{-2t}$ on the left and residue contribution $2te^{-t}$ at $i$ (the leading Laurent coefficient there is $-1/\pi$). Thus the transform is $t/\sinh t$. Integrating $e^{-xt}\cos(yt)$ in $t$ gives
+$J_p'(x)=\int_0^\infty e^{-xt}t/\sinh t\dd t$ for $x>0$.
+Subtract at $x+2$ and use $J_p(x)=\log x+o(1)$ at infinity to obtain $J_p(x+2)-J_p(x)=2/(x+1)$. Iteration, integration and Stirling's formula yield
+\[
+ \int_0^1J_p(x)\dd x
+ =\lim_{N\to\infty}\left(\log(2N)-2\log\frac{(2N)!!}{(2N-1)!!}\right)=\log(2/\pi).
+\]
+The bracket tends to $\log(\pi^2\kappa^2)<0$. Fixing $\delta$ small therefore gives $|Z_m(-\delta+is)|\le e^{-\epsilon m}$ for large $m$, uniformly in $s$. Also $h_m(y)\le m\log(2\pi\kappa^2/|y|)$ gives the bound $m(C_\delta-\delta\log(1+|s|))$ for the logarithm. Indeed use $1+|s|\le(1+|s-y|)(1+|y|)$ and bound the convolution of $\log(1+1/|y|)$ by its centered value. Taking this last estimate with weight $2/(m\delta)$ and the first with complementary weight gives an exponentially small $L^1(\dd s)$ norm.
+In $v=n\log(|x|/r)$ the radial signed density multiplied by $e^{-\delta v}$ has Fourier integral $Z_m(-\delta+is)$ in angular frequency. Invert, multiply back and integrate over $v<0$. By radiality,
+\[
+ \int_{|x|<r}|g|\le(2\pi\delta)^{-1}\int|Z_m(-\delta+is)|\dd s=o(1).
+\]
+This excludes $F^{1/n}\le r$ uniformly. Let $\kappa\uparrow1/\pi$.
+
+For odd $n$ let $B_1$ be the autocorrelation of a nonnegative smooth probability density supported on $[-1/2,1/2]$. Put $a^2=n/(n+1)$ and $b^2=1/(n+1)$, with positive roots. Then $a^{-n}f(x/a)b^{-1}B_1(y/b)$ is admissible in dimension $n+1$ by support and $a^2+b^2=1$. Evaluation at zero gives
+\[
+ \frac{I_n}{(\sqrt n/\pi)^n}\ge
+ \frac{I_{n+1}}{(\sqrt{n+1}/\pi)^{n+1}}\frac1{\pi B_1(0)}.
+\]
+This proves the assertion.
+\end{proof}
+
+\subsection{A local estimate with linear prefactor}
+\begin{lemma}\label{lem:ball}
+Suppose $\sigma=\delta_0+\sigma_+$ is positive tempered, $\wh\sigma\ge0$, and $\sigma_+\ge0$ is supported on $|x|\ge1$. Uniformly for $r\ge1$,
+\begin{equation}\label{eq:ball}
+ \sigma_+(\overline B_r)\le P_n\,2^n\Delta_{\LP,n} r^n,\qquad
+ P_n=(e/2+o(1))n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $n>2$ and choose radial admissible $f$ with $f(0)\le2I_n$. Write
+$\mathcal N(x)=|x|^{2-n}/(n(n-2)v_n)$ and $U_f=\mathcal N*f$.
+Integrating the heat kernel $(4\pi t)^{-m}e^{-|x|^2/(4t)}$ from zero to infinity gives $\mathcal N$ by substitution, so $\wh U_f=\wh f/(4\pi^2|\xi|^2)$ is integrable. The spherical average of $\mathcal N(x-r\theta)$ equals $\mathcal N(\max(|x|,r))$ by the mean value property, interchanging the radii by rotation when necessary. The singularity on the sphere is integrable and continuity follows by bounding the near cap integral by a constant times its angular radius. For $|x|\ge1$ the only change from replacing the average by $\mathcal N(x)$ comes from radii greater than $|x|$, where $f\le0$. Hence $U_f(x)\ge\mathcal N(x)$ there.
+
+Put $F_t=\int\wh f(\xi)e^{-4\pi^2t|\xi|^2}\dd\xi$ and $a_t=F_t/\int_t^\infty F_s\dd s$. Then
+$Q_t=e^{-|x|^2/(4t)}(f-a_tU_f)$ is Schwartz (all derivatives of $U_f$ are bounded), with $\wh Q_t(0)=0$. At frequency $\eta$ the radial Fourier convolution after removal of a positive factor acquires the spherical mean of $\exp(8\pi^2t|\eta|r'\theta_1)$ at radius $r'$. This mean increases by symmetry. Subtract its value at $r'=\sqrt{a_t}/(2\pi)$ using the zero integral. The difference has the sign of $1-a_t/(4\pi^2r'^2)$, so $\wh Q_t\ge0$. Pairing with $\sigma$ and using $U_f(0)\ge0$ gives
+\[
+ \sigma_+(\overline B_r)\le f(0)e^{r^2/(4t)}/(a_t\mathcal N(r)).
+\]
+To choose $t$, set $a=r^2/(4t)$,
+$H_r(a)=\int f(x)e^{-a|x|^2/r^2}\dd x$ and
+$D_r(a)=(m-1)\int_0^1 u^{m-2}H_r(au)\dd u$.
+Gaussian multiplication preserves the sign conditions, so $0<H_r\le f(0)/I_n\le2$ by normalization. Substitution gives
+$\int_t^\infty F_s\dd s=(4\pi)^{-m}t^{1-m}D_r(a)/(m-1)$, whence
+$ta_t=m-1+aD_r'(a)/D_r(a)$.
+
+Take $j=\lceil2n/\log n\rceil$, $\eps=(\log n)^{-1/2}$. Interpolate $e^{-as}$ in $a$ at $1+i\eps/j$, $0\le i\le j$, evaluating at zero. The derivative remainder is nonnegative for $s\ge0$ and at most $2^{j+1}/(j+1)!$ for $s\le1$. Apply this inside $D_r$ with $s=u|x|^2/r^2$. Outside the unit ball the integrated remainder is nonpositive, and inside it is bounded above by $2^{n+1}2^{j+1}/(j+1)!=o(1)$. The absolute Lagrange weights sum to at most $(2j/\eps)^j2^j/j!\le(4e/\eps)^j$. Since $D_r(0)=1$, at some node $a_*$ we have $D_r(a_*)\ge(\eps/(4e))^j/2$.
+Apply the mean value theorem to $\log D_r$ in $\log a$ from $1-\eps$ to $a_*$. Somewhere in this interval
+\[
+ ta_t\ge m-1-(\log4+j\log(4e/\eps))/\eps=m-o(n).
+\]
+As $a=1+o(1)$ the prefactor multiplying $v_nf(0)r^n$ is $n(n-2)e^a/(4a\,ta_t)\le(e/2+o(1))n$. All errors are uniform. Let $f(0)\downarrow I_n$.
+\end{proof}
+
+\subsection{Stationarity and transfer}\label{sec:transfer}
+Our processes $\Xi$ are stationary random locally finite positive atomic measures, with finite positive expected mass and number of distinct sites per unit cube and finite second mass moments on bounded sets. The centered spectrum is the positive measure representing
+$\operatorname{Var}\int f\dd\Xi$ against $|\wh f|^2$, for Schwartz $f$. The open gap includes zero, as in \cite[Definition 2.1]{CCV}. An infinite gap would give zero variance on all tests, hence a deterministic multiple of Lebesgue measure by a countable dense family of tests, which contradicts atomicity. We need only processes with a positive gap. Rescale space to gap $2v_n^{-1/n}$ and weights to mass intensity one. The objective becomes $1/\rho$ with $\rho$ the new site intensity.
+
+In the coordinates $(x,y-x)$ the expected product measure is $\dd x\,\dd\gamma_0(y-x)$ by translation invariance in the first coordinate. Cauchy--Schwarz on translates of cubes bounds $\gamma_0$ uniformly on unit cubes, hence it is tempered. It is even by interchange. The product identity extends to absolutely integrable complex tests by linearity. With $\Xi(f)=\int f\dd\Xi$ and $\widetilde g(x)=\overline{g(-x)}$, evenness and Fourier inversion give
+\begin{align*}
+ \E[(\Xi(f)-\E\Xi(f))\overline{(\Xi(g)-\E\Xi(g))}]
+ &=\int(f*\widetilde g)\dd\gamma_0-\wh f(0)\overline{\wh g(0)}\\
+ &=\langle\wh\gamma_0-\delta_0,\wh f\,\overline{\wh g}\rangle .
+\end{align*}
+The centered spectrum is therefore $\wh\gamma_0-\delta_0$. Positivity on absolute squares implies positivity on smooth nonnegative compactly supported tests by taking the square root after adding a positive constant and multiplying by a smooth cutoff, then taking the constant to zero. Thus it is a measure. The mass $\diag=\gamma_0(\{0\})$ is the expected sum of squared site weights per unit volume. Applying Cauchy--Schwarz to the weights and then to the expectations gives $1\le\rho\diag$.
+
+Write $D_a x=ax$ and set
+\begin{equation}\label{eq:pair}
+ T=(D_{c_n})_*\wh\gamma_0=\delta_0+\mu,\qquad
+ \Gamma=\wh T=c_n^{-n}(D_{1/c_n})_*\gamma_0,\qquad
+ \Gamma(\{0\})=c_n^{-n}\diag .
+\end{equation}
+Now $\mu$ is supported on $|x|\ge r_0$. By Lemma~\ref{lem:ball} applied after scaling the gap to one, $\mu(\overline B_r)\le M_n v_nr^n$ for every $r$, where
+$M_n=P_n\Delta_{\LP,n}/c_n^n$. Superposing balls and transforming Gaussians gives
+\begin{equation}\label{eq:theta}
+ t^m\Theta_\mu(t)\le M_n\quad(t>0),\qquad
+ \Theta_T(z)=z^{-m}\Theta_\Gamma(1/z).
+\end{equation}
+
+We record the transfer also for nonunit radii. Suppose $|z_0|=1$, $\Re z_0>0$, $r=1/\rho'>0$ and
+$(r A)^{m/2}|E_{r z_0}(\nu)|\le E_1(\nu)$ for all finite positive $\nu$.
+Apply this to rescaled restrictions of $\Xi$ to cubes of side $L$, take expectations and divide by volume. The reduced integral acquires the factor $\prod_j(1-|x_j|/L)_+$ in the original coordinates. Gaussian domination against $\gamma_0$ permits passage to the limit. Thus
+$(r A)^{m/2}|\Theta_\Gamma(tr z_0)|\le\Theta_\Gamma(t)$ for every $t>0$, also with $z_0$ conjugated. Take $t=1/\lambda'$ with $\lambda'\ge1$. The Fourier factor in \eqref{eq:theta} contributes $(\rho')^{-m}$ relative to the real scale. Hence, if $\rho'A\le1$,
+\begin{equation}\label{eq:slitinput}
+ |\Theta_T(\lambda'\rho'\overline{z_0})-1|
+ \le 1+(\rho'A)^{-m/2}\Theta_T(\lambda')
+ \le K_n(\rho'A)^{-m/2},\qquad K_n=2+M_n .
+\end{equation}
+This is where realizability enters the contour argument.
+
+\section{Gaussian packets and the threshold}\label{sec:packets}
+For $d>0$ put
+\[
+ z_0=a_0+ib_0=\frac{1+id}{\sqrt{1+d^2}},\qquad
+ \ell=\sqrt{1+d^2}-d,\qquad A_0=|z_0-i|^2=2(1-b_0)=2a_0\ell .
+\]
+A cost $L$ means the assertion
+\begin{equation}\label{eq:pack}
+ (A_0e^{-2L})^{n/4}|E_{z_0}(\nu)|\le E_1(\nu)
+\end{equation}
+for every finite positive measure in every dimension. Define $\vartheta_*$ as the supremum of $d>0$ at which the assertion with $L=0$ fails. We assume no monotonicity of the failure set.
+
+\begin{theorem}\label{thm:threshold}
+$\displaystyle .714693307139<\vartheta_*\le2.585816746720$.
+\end{theorem}
+The upper estimate will follow from the comparison below. We give the lower example now, including its enumeration to avoid any reliance on theta identities.
+
+\subsection{A lattice test}
+Take the binary span of the twelve shifts by $0,\ldots,11$ of the polynomial with bit mask \texttt{0xae3}, in coordinates $0,\ldots,22$, and append a parity bit. The shifts are independent by their leading terms. Counting the weights of the $2^{12}$ exclusive sums (Appendix~\ref{app:cert}) gives
+$\sum N_w X^w=1+759X^8+2576X^{12}+759X^{16}+X^{24}$.
+Use the points
+\[
+ (m_0\mathbf{1}+2c'+4j')/\sqrt8,\quad
+ m_0\in\{0,1\},\quad c'\text{ a codeword},\quad j'\in\mathbb Z^{24},
+ \quad\sum j'_i\equiv m_0\pmod2.
+\]
+They form a lattice. Indeed the all-ones vector is in the code, and intersections of two codewords have even size by the weight formula for their sum. Thus in addition the first carry $m_0m_0'\mathbf{1}$ belongs to the code and the next carries have even sum (also when both first bits are one, by even weights). This proves closure, and the set is a union of cosets of a full lattice of finite index in the ambient grid.
+
+For complex argument $z$ write
+\[
+ f_{a,h}(z)=\sum_{j\in\mathbb Z}(-1)^{jh}e^{-\pi z(a+4j)^2/8},\qquad
+ \theta(z)=\frac12\sum_{w,m_0,h} N_w(-1)^{m_0h} f_{m_0+2,h}^w f_{m_0,h}^{24-w},
+\]
+where $m_0,h\in\{0,1\}$. Averaging over $h$ imposes the parity condition, proving the theta formula. For $d=.714693307139$ the certificate gives
+$A_0^6|\theta(z_0)|/\theta(1)>1+1.77\cdot10^{-12}$. In each series $|j|\ge7$ costs at most
+$2\sum_{j\ge7}e^{-.8\pi(4j-3)^2/8}<10^{-44}$ by geometric comparison.
+For counting measure in expanding centered cubes the energy divided by cardinality tends to this theta series at each argument. Each fixed lattice displacement retains a fraction tending to one by a boundary layer estimate with a bounded fundamental cell, and the terms have a summable Gaussian majorant. Thus some finite box violates \eqref{eq:pack} strictly and still does so for slightly larger $d$ by continuity.
+
+\subsection{Localization}
+Apart from the trivial zero measure, partition $\nu$ into restrictions $\nu_i$ to
+$2^i\le G_1*\nu<2^{i+1}$, and let $M_i=2^{i+1}$, $N_i=\|\nu_i\|$.
+On $L^2(\nu_i)$ the operator with kernel $G_r(x-y)$ has norm at most
+$M_i\max(1,r^{-m})$. For $r\ge1$ use the row bound and $2|ab|\le|a|^2+|b|^2$. For $r\le1$ compare Fourier multipliers $r^m\wh G_r\le\wh G_1$. A translate of the kernel obeys the same estimate by Fourier Cauchy--Schwarz, since translation only introduces a phase.
+
+At radius $r>0$ it suffices to prove the mixed estimate
+\begin{equation}\label{eq:mixed}
+ (rA_0)^{m/2}e^{-mL}|E_{rz_0}(\nu_i,\nu_j)|
+ \le M_i^{3/4}N_i^{1/4}M_j^{1/4}N_j^{3/4}.
+\end{equation}
+At $r=1$ this yields \eqref{eq:pack}. Indeed for $i\le j$ the right side is $2^{-(j-i)/2}D_i^{1/4}D_j^{3/4}$ with $D_i=M_iN_i$. Sum by H\"older at fixed difference and use symmetry and $\sum D_i\le2E_1(\nu)$. The resulting absolute constant disappears on applying the inequality to tensor powers and taking roots, because the Gaussian energies multiply.
+
+\subsection{The undisplaced packet}
+For a pair $y_1,y_2$ write $u=y_1-y_2$, $r_y=(y_1+y_2)/2$. Use primes for a second pair and set
+\[
+ U=(u+u')/2,\quad V=(u-u')/2,\quad P=r_y-r_y',\qquad
+ p_1=y_1-y_1'=P+V,\quad q_1=y_2-y_2'=P-V .
+\]
+Define
+\begin{align*}
+ \mathcal F_j(\xi)&=G_{\ell/2}(\xi)\int e^{2\pi i v\cdot\xi}\dd\nu_j(v),\\
+ \mathcal H_i(\xi)&=\iint G_{\ell/2}(u)G_{d/2}(\xi-u)e^{2\pi i r_y\cdot\xi}
+ \dd\nu_i(y_1)\dd\nu_i(y_2).
+\end{align*}
+Gaussian integration gives
+\begin{equation}\label{eq:mixedid}
+ \langle\mathcal H_i,\mathcal F_j\rangle=(2a_0)^m\int|G_{z_0}*\nu_i|^2\dd\nu_j,\qquad
+ \|\mathcal F_j\|_2^2=\ell^{-m}E_{1/\ell}(\nu_j).
+\end{equation}
+Indeed the exponent after integration divided by $\pi$ is
+$-a_0(|u|^2+4|r_y-v|^2)/2+2ib_0u\cdot(r_y-v)$, giving the two conjugate factors.
+
+In the squared norm of $\mathcal H_i$ insert
+$e^{\pi(d-t)(\xi-u)\cdot(\xi-u')}$ for $0<t\le d$. The difference from one is a positive semidefinite kernel by the series of tensor powers. The resulting quadratic form dominates the original for each frequency. Absolute integrability, even for the absolute series, follows from the bound
+$G_{t/2}(\xi-u)G_{t/2}(\xi-u')$ by $2|A\cdot A'|\le |A|^2+|A'|^2$.
+With the two outer factors suppressed, Fourier inversion in $\xi$ gives
+\begin{equation}\label{eq:walsh}
+ G_t(\xi-U)G_{2d-t}(V)
+ \quad\longmapsto\quad
+ t^{-m}G_{1/t}(P)G_{2d-t}(V)e^{2\pi i P\cdot U}.
+\end{equation}
+Set
+\[
+ h(f)=1-f/4+f/(4(2-f)),\quad h_0=h(\ell),\quad
+ T_0=1+1/(4h_0),\quad D_0(d)=2h_0+T_0/2 .
+\]
+For $d\ge D_0(d)$ use $t=T_0$. Since $h_0\ge3/4$, $D_0(d)>T_0$ and
+\[
+ (2d-T_0)/4\ge(2D_0(d)-T_0)/4=h_0.
+\]
+After taking absolute values we can therefore replace $G_{2d-T_0}(V)$ by $G_{4h_0}(V)$. Section~\ref{sec:gram} completes the estimate including this case.
+
+\section{A displaced Gram comparison}\label{sec:gram}
+We first allow the radius and the comparison widths to vary independently. All parameters in this section are local. Put
+\[
+ F_0=\ell/r,\quad f_0=r\ell,\quad T(f)=1+1/(4h(f)),\quad
+ z=2h(f_0)/r+rT(f_0)/2-d .
+\]
+In particular $z=D_0(d)-d$ when $r=1$. On $z>0$ use
+\begin{align*}
+ a&=.00500826-.00564z+.00155z^2,\qquad
+ b=.042734+.0125z-.014z^2,\\
+ c&=.237572+.407z-.07z^2,\qquad t_0=T(f_0)-cz+c^2z^2/4,\\
+ x&=az,\quad w_p=d/r-x,\quad j_p=d/w_p,\quad R_p=r-bz,\quad e_p=cz,\\
+ p&=\frac{t_0w_p}{w_p-t_0}(R_p-j_p)^2,\qquad
+ f=f_0-j_prx-p,\quad h=h(f),\quad H_p=\frac h{1+he_p^2},\\
+ t&=1-e_p+\frac1{4H_p},\qquad D'=\frac{2H_p}{R_p^2}+\frac t2,\qquad
+ \alpha_p=D'-\frac{dj_p+p}{R_p^2},\\
+ \beta_p&=D'-t,\qquad \Lambda=(1-(\alpha_p/\beta_p)^2)^{-1}.
+\end{align*}
+All decimal parameters are exact. Require $0<f,F_0+x\le1$, $R_p>0$,
+$w_p>t_0\ge t>0$, $|\alpha_p|<\beta_p$. In our active range $f\le f_0<1/2$, so
+$t_0-t=(1/h(f_0)-1/h(f))/4\ge0$ by monotonicity. For $z\le0$ require $f_0,F_0\le1$ and $d/r>T(f_0)$. Define
+\begin{equation}\label{eq:cost}
+ L(d,r)=
+ \begin{cases}
+ \frac14\log\displaystyle\frac{\ell^2(1+he_p^2)\Lambda}{(F_0+x)f},&z>0,\\[4pt]
+ 0,&z\le0 ,
+ \end{cases}
+ \qquad \Le(d)=L(d,1).
+\end{equation}
+\begin{proposition}\label{prop:gram}
+Under these feasibility conditions every finite positive measure satisfies
+\begin{equation}\label{eq:radial}
+ (rA_0)^{m/2}e^{-mL(d,r)}|E_{rz_0}(\nu)|\le E_1(\nu).
+\end{equation}
+The active estimate holds pointwise for any parameters satisfying the definitions and inequalities above, with $x,R_p,e_p,t_0$ free.
+\end{proposition}
+\begin{proof}
+First take finite support. For the inactive branch use $x=p=e_p=0$,
+$w_p=D'=d/r$, $j_p=R_p=r$, $f=f_0$, $H_p=h(f_0)$, $t=T(f_0)$,
+$\alpha_p=0$, $\Lambda=1$. On either branch use $F_0+x$ in place of $\ell$ in $\mathcal F_j$ and replace the real factors in $\mathcal H_i$ by
+\[
+ G_{(f_0-j_prx)/2}(u)G_{w_p/2}(\xi-j_pu).
+\]
+The squared norm of $\mathcal F_j$ is bounded by $(F_0+x)^{-m}M_jN_j$. To compute the mixed integral put $v'=2(r_y-v)$. The diagonal precisions before integration are
+\[
+ F_0+x+w_p=1/(ra_0),\qquad
+ f_0-j_prx+w_pj_p^2=r/a_0 ,
+\]
+since $w_pj_p=d$ and $j_p-r=rx/w_p$. The linear coefficient in units of $\pi$ is $du+iv'$. Integrating in $\xi$ leaves
+\[
+ (2ra_0)^m\exp\{-\pi ra_0(|u|^2+|v'|^2)/2+i\pi ra_0d\,u\cdot v'\}.
+\]
+Exchanging the pair conjugates the expression. Thus the mixed inner product is $(2ra_0)^m\int|G_{rz_0}*\nu_i|^2\dd\nu_j$.
+
+At fixed $\xi$ write $A=\xi-R_pu$ and use $A'$ for the primed variable. Divide the new factors by $G_{f/2}(u)G_{D'/2}(A)$. The quotient is
+\[
+ g_\xi(A)=\exp\{\tfrac\pi2(\alpha_p|A|^2+2B_p A\cdot\xi+C_p|\xi|^2)\},
+\quad
+ B_p=\frac{p-w_pj_p(R_p-j_p)}{R_p^2},\quad
+ C_p=-\frac{p+w_p(R_p-j_p)^2}{R_p^2}.
+\]
+The kernel $e^{\pi\beta_p A\cdot A'}$ is the inner product of the vectors of normalized monomials. In one variable a series $\sum c_i A^i$ has squared coefficient norm $\sum i!|c_i|^2/(\pi\beta_p)^i$. By angular orthogonality this equals the integral of its squared modulus at $z/\sqrt{\pi\beta_p}$ against $e^{-|z|^2}\dd^2z/\pi$. For $g_\xi$ the two real Gaussian precisions in this integral are $1\mp\alpha_p/\beta_p$, and completing the real square in each coordinate gives squared norm
+\[
+ \Lambda^m\exp\{\pi(C_p+B_p^2/(\beta_p-\alpha_p))|\xi|^2\}\le\Lambda^m.
+\]
+Indeed
+$-C_p(\beta_p-\alpha_p)-B_p^2=((w_p-t)p-w_pt(R_p-j_p)^2)/R_p^2\ge0$
+since on the active branch the numerator is $w_p^2(t_0-t)(R_p-j_p)^2/(w_p-t_0)$ and otherwise it vanishes. Coefficient Cauchy--Schwarz therefore dominates
+$g_\xi(A)g_\xi(A')$ in the positive semidefinite order by
+$\Lambda^m e^{\pi\beta_p A\cdot A'}$.
+
+Restore the outer factors and integrate. The absolute series is bounded after restoration by $\Lambda^m G_{t/2}(A)G_{t/2}(A')$ of integral at most $\Lambda^m t^{-m}$, uniformly in the pair variables. Thus the comparison applies to the integrated quadratic form, by approximation or direct coefficient integration. Completing the square about $R_p U$ leaves, apart from $G_{f/2}(u)G_{f/2}(u')$,
+\[
+ \Lambda^m t^{-m}G_{H_p}(p_1-q_1)G_{1/(4t)}(p_1+q_1)e^{2\pi iR_p P\cdot U}.
+\]
+In this expression the difference factor is written for the active branch, where $(2D'-t)R_p^2=4H_p$. On the inactive branch the difference precision $(2D'-t)R_p^2/4$ is at least $H_p$ by $z\le0$. Take absolute values after the integration in frequency and discard any excess difference precision.
+
+Set $\rho_p=1-e_p$. In the variables $(p_1,q_1)$ compare with
+$G_1(p_1)G_h(q_1-\rho_p p_1)$ and its swap. The inverse precision matrix of the first is
+$\left(\begin{smallmatrix}1&\rho_p\\\rho_p&\rho_p^2+1/h\end{smallmatrix}\right)$.
+The average of the two inverse matrices has sum and difference eigenvalues
+$((1+\rho_p)^2+1/h)/2=2t$ and $((1-\rho_p)^2+1/h)/2=1/(2H_p)$.
+These are those of the inverse precision on the left. The precision determinants are $h$ for the triangles and $H_p/t$ on the left. Fourier transformation and arithmetic-geometric mean thus dominate the multiplier including $t^{-m}$ by the mean of the triangular multipliers times $(h/H_p)^m$. We integrate against a squared Fourier modulus, that of
+$G_{f/2}(y_1-y_2)\dd\nu_i(y_1)\dd\nu_i(y_2)$, so this order suffices. The two triangular integrals coincide.
+
+Write $\sigma=\nu_i$, $M=M_i$, $N=N_i$. For fixed $y_1=y,y_1'=y'$ use Fourier Cauchy--Schwarz in the other two variables to remove the translation of $G_h$. This bounds the inner integral by $\sqrt{D(y)D(y')}$, where
+\[
+ D(y)=\iint G_{f/2}(y-z)G_{f/2}(y-z')G_h(z-z')\dd\sigma(z)\dd\sigma(z').
+\]
+The $G_1$ row estimate gives $M\int D\dd\sigma=M E_f(\sigma,\omega_f)$, with $\omega_f$ the pushforward of $G_{h+f/4}(z-z')\dd\sigma(z)\dd\sigma(z')$ under the midpoint map. For $r_f=f/(2-f)\le1$,
+\[
+ E_f(\sigma,\omega_f)\le f^{-m}\sqrt{E_1(\sigma)r_f^m E_{r_f}(\omega_f)}
+\]
+by Fourier Cauchy--Schwarz since $2/f=1+1/r_f$. For two pairs with differences $p',q'$ and midpoint difference $v'$, the mean of the four squared cross distances is $|v'|^2+(|p'|^2+|q'|^2)/4$. Since $h+f/4=1+r_f/4$, arithmetic-geometric mean leaves $G_1(p')G_1(q')$ times the average of four cross Gaussians of precision $r_f$. Integrating the unused points yields
+$E_{r_f}(\omega_f)\le M^2 E_{r_f}(\sigma)\le r_f^{-m}M^3N$.
+
+Consequently $\|\mathcal H_i\|_2^2\le(\Lambda(1+he_p^2)/f)^m M_i^3 N_i$. Square the mixed energy and bound it by $N_j\int |G_{rz_0}*\nu_i|^2\dd\nu_j$. Cauchy--Schwarz in frequency gives, after taking the square root, the numerical factor
+\[
+ (2ra_0)^{-m/2}\left(\frac{\Lambda(1+he_p^2)}{(F_0+x)f}\right)^{m/4}
+ =(rA_0)^{-m/2} e^{mL(d,r)}.
+\]
+This proves \eqref{eq:mixed}. Localization and tensor powers give the result for finite support. Restriction to compact sets followed by atomic approximation gives the general result since the kernels are bounded and continuous.
+\end{proof}
+
+\subsection{Quantitative form at the crossing}
+For $d\ge2.35$, $\ell<.21<2-\sqrt2$, and
+\[
+ D_0'(d)=\left(2-\frac1{8h_0^2}\right)
+ \left(\frac14-\frac1{2(2-\ell)^2}\right)\frac{\ell}{\sqrt{1+d^2}}\in(0,1).
+\]
+Here $\ell'=-\ell/\sqrt{1+d^2}$ and $h'(\ell)<0$. The endpoint check at $2.585816746720$ therefore proves the upper half of Theorem~\ref{thm:threshold}.
+
+For $k=\pi/2$, $s\ge4.9$, define
+\begin{equation}\label{eq:d}
+ u_s=e^{-ks},\qquad d(s)=\frac{(s-s^{-1})/2+1/\sinh(ks)}{1-(s-s^{-1})/(2\sinh(ks))},
+ \qquad\ell(s)=\frac{1-su_s}{s+u_s}.
+\end{equation}
+Indeed $d=(1/\ell-\ell)/2$. Here $d(4.9)>2.35$ and
+$d'=(1+d^2)(2/(1+s^2)-k\sech(ks))>0$, since $(1+s^2)\sech(ks)$ decreases by $k\tanh(ks)>2/s$ and the initial comparison holds. The unique crossing $d(s)=D_0(d(s))$ lies in
+$(5.35163021285096,5.35163021285097)$. Denote it by $s_b$ and put $d_*=d(s_b)=2.585816746719995\ldots$. For comparison let $\Lfix$ be \eqref{eq:cost} at $r=1$ with $(a,b,c,t_0)=(.005,.043,.238,1.2554)$, on $d\ge d(4.9)$. We use the variable profile at unit radius for $d\ge2.40$. On $5.277\le s\le s_b$, for either cost $L_s$ as a function of $s$, Appendix~\ref{app:cert} gives
+\begin{equation}\label{eq:quad}
+ .057<L_s''<.060,\qquad -\partial_s z>.5065 .
+\end{equation}
+At the join use active one-sided derivatives. Both losses vanish to second order and join the zero branch with continuous first derivative.
+
+For clarity, the calculation divides out the double zero. Put
+$p_2=p/z^2=t_0w_p(b+ra/w_p)^2/(w_p-t_0)$,
+$g_1=j_pra+zp_2$, so $f=f_0-zg_1$. Direct subtraction gives
+\begin{align*}
+ n_p&=(H_p-h(f_0))/z
+ =g_1\left(\tfrac14-\frac1{2(2-f)(2-f_0)}\right)-H_ph c^2z,\\
+ C_*&=(\ell^2-(F_0+x)f)/z^2=(j_pr+r\ell/w_p)a^2+(F_0+x)p_2,\\
+ A_*&=\alpha_pR_p^2/z
+ =r-g_1+(2-r^2/(8H_ph(f_0)))n_p-\tfrac12(r^2c+bt(R_p+r)),\\
+ B_*&=\beta_pR_p^2=2H_p-tR_p^2/2 .
+\end{align*}
+With $D_c'=C_*/\ell^2$ and $F'=(A_*/B_*)^2$, this yields
+\begin{equation}\label{eq:divided}
+ F=\frac{e^{4L}-1}{z^2}
+ =\frac{hc^2+D_c'+F'-D_c'F'z^2}{(1-D_c'z^2)(1-F'z^2)}.
+\end{equation}
+The signed continuation serves only to bound derivatives on cells meeting the join. At unit radius the variable coefficient is strictly smaller than the fixed one on $[2.40,d_*]$ including the limit. At $d=2.48$ the loss decreases by $0.643\%$ to three decimal places. These comparisons use the midpoint estimates in Appendix~\ref{app:cert}.
+
+\section{An Abel representation of the slit budget}\label{sec:profile}
+The four-point inequality gives us a choice of where to begin a slit.
+If we start far enough out, then the inequality costs nothing, but the
+slit has little effect at the origin. Moving the tip inwards increases
+its influence and also increases the loss. To see how to balance these
+effects, we first construct a holomorphic function with the desired
+real part on a straight slit.
+
+We now construct the analytic phase. Recall $k=\pi/2$. Throughout the strip $-2\le\Im w\le0$ put
+\[
+ \kappa=\pi/4,\quad z(w)=\tanh(\kappa w)(2/w-i),\quad
+ r(w)=\frac w{2\tanh(\kappa w)},\quad
+ H_0'=rz',\quad H_0(0)=\log k .
+\]
+Fill in removable values, including the pole of $\tanh$ canceled at $-2i$. Use $w^*=-w-2i$ and $f^*(w)=f(w^*)$. The functions respect $f(-\bar w)=\overline{f(w)}$. Since
+\[
+ H_0'=\frac{k(1-iw/2)}{\sinh(kw)}-\frac1w,\qquad rz=1-iw/2,
+\]
+integration of the real derivative along the upper edge gives
+$\Re H_0(s)=\log(2\tanh(\kappa s)/s)=\log\Re z(s)$.
+The identity $\tanh(\kappa w^*)=-\coth(\kappa w)$ gives $z^*=1/z$.
+Thus $\Re z>0$ on both edges and, by the minimum principle, throughout, since $\Re z\sim2/|\Re w|$ uniformly at the ends. Differentiating, using $(rz)^*=1-rz$, and evaluating at $-i$ gives
+\begin{equation}\label{eq:recip}
+ H_0^*=H_0-\log z,\qquad
+ \Re H_0(s-2i)=-\tfrac12\log(1+s^2/4).
+\end{equation}
+Here the logarithm is principal. These identities will implement Fourier inversion without moving a contour through a cut.
+
+\subsection{Middle line}
+On $w=s-i$, $s\ge4.9$, substitution of $\tanh(\kappa(s-i))=(\sinh(ks)-i)/\cosh(ks)$ gives $z=\overline{z_0(d(s))}$ with \eqref{eq:d}, and
+\[
+ |z+i|=\frac{2(1-su_s)}{\sqrt{1+s^2}\sqrt{1+u_s^2}}=\sqrt{A_0},\qquad
+ \partial_s\Re H_0(s-i)=\frac{ksu_s}{1+u_s^2}-\frac{s}{1+s^2}.
+\]
+The derivative formula for $H_0$ integrated vertically gives
+$\Re H_0(s-i)+\log|s-i|\to\log 2$. Integration back from infinity gives
+\begin{equation}\label{eq:budget}
+ B(s):=\log|z+i|-\Re H_0(s-i)
+ =k\int_s^\infty\frac{t e^{-kt}}{1+e^{-2kt}}\dd t
+   +\log(1-su_s)-\tfrac12\log(1+u_s^2).
+\end{equation}
+On the reflected ray the conjugate formula uses $|z-i|$. With $u=u_s$ we have
+\begin{equation}\label{eq:error}
+ 1-\mathfrak e(s)\le kB(s)/u\le1,\qquad
+ \mathfrak e(s)=(ks+1)u^2+\frac{ku}{2}\left(\frac{s^2}{1-su}+1\right).
+\end{equation}
+Indeed bracket the integral between $(1-u^2)u(s+1/k)$ and $u(s+1/k)$, and use $-x-x^2/(2(1-x))\le\log(1-x)\le-x$.
+
+\subsection{Convexity and inversion}
+Write $x=\sech(ks)$, $s(x)=k^{-1}\log((1+\sqrt{1-x^2})/x)$ and $X_*=\sech(5.277k)$. Take $L_s=\Le(d(s))$ or $\Lfix(d(s))$. We need a holomorphic perturbation with prescribed real part $B-L_s$ on both lips. The useful quantity is the deficit
+\begin{equation}\label{eq:deficit}
+ p(x)=p_g(x)+p_p(x),\qquad p_g=x-2kB(s),\quad p_p=2kL_s
+ \qquad(0\le x\le X_*).
+\end{equation}
+It is strictly convex with $p(0)=p'(0)=0$. Indeed, with $u=e^{-ks}$,
+\begin{equation}\label{eq:geoder}
+ p_g'(x)=
+ \frac{[k(s^2+1)-s]u-3u^2+[k(s^2+1)+s]u^3-u^4}
+ {(1-su)(1-u^2)} .
+\end{equation}
+The denominator decreases in $u$. The first numerator term has derivative $k(s^2+1)-3s+1/k>6u+4u^3$ and the third has positive derivative. The limits follow from \eqref{eq:budget} and $u\sim x/2$. In fact on $s\ge4.9$, writing the fraction as $N/D$, we have $0<N\le2s^2u$, $0<N_u\le2s^2$, $D>.997$, $|D_u|\le2s$ by $us_u=-1/k$. Since $du/dx<.501$, this gives $p_g''\le3s^2$ and the value at $4.9$ gives $p_g'<.02$.
+
+For $T_x=\sqrt{1-x^2}$ differentiation gives
+\[
+ p_p''(x)=2k\left(\frac{L_s''}{(kxT_x)^2}
+ +\frac{L_s'(1-2x^2)}{kx^2T_x^3}\right).
+\]
+By \eqref{eq:quad} and the double zero, $-.0045<L_s'\le0$. On the active part $x>.0004469$, so
+\begin{equation}\label{eq:pp}
+ 2(.049)/(kx^2)<p_p''(x)<430000 .
+\end{equation}
+The inactive part is zero and there is no derivative jump.
+
+Define the strictly increasing continuous function
+\[
+ \mathcal D(a)=\frac2\pi\int_0^{\pi/2}p'(a\cos\theta)\dd\theta
+ =\frac2\pi\int_0^a\frac{p'(t)}{\sqrt{a^2-t^2}}\dd t.
+\]
+Then
+\begin{equation}\label{eq:abel}
+ p(x)=\int_0^x\sqrt{x^2-a^2}\dd\mathcal D(a).
+\end{equation}
+Indeed integrate by parts, using $\mathcal D(0)=0$, and interchange nonnegative integrals. The inner integral of $a/(\sqrt{x^2-a^2}\sqrt{a^2-t^2})$ from $t$ to $x$ equals $\pi/2$ by linear substitution in $a^2$.
+
+\subsection{Analytic realization}
+Choose $A\le X_*$ with $\mathcal D(A)\le1$. Restrict $d\mathcal D$ to $[0,A]$ and add the missing mass at $A$ to form a probability $\omega$. For $0<a\le A$ put
+\[
+ M_a(w)=\frac{ia\sinh(kw)}{1+\sqrt{1+a^2\sinh^2(kw)}},\qquad
+ \Psi_a(w)=\frac{2M_a(w)}{ka}.
+\]
+With the principal root, the cuts are $s-i$, $|s|\ge s(a)$. Indeed $Y=ia\sinh(kw)$ has positive real part inside the strip and meets $[1,\infty)$ only there. The identity $Y=2M_a/(1+M_a^2)$ and $|M_a|^2=|(1-\sqrt{1-Y^2})/(1+\sqrt{1-Y^2})|$ place the image in the closed right half disk. The edges go to the imaginary diameter. The maps respect conjugation under $w\mapsto-\bar w$ and are invariant under $w\mapsto w^*$. Also $\Psi_a(0)=0$, $\Psi_a'(0)=i$. Define
+\[
+ \mathcal H(w)=\int_0^A\frac{a^2}4\Psi_a(w)\dd\omega(a),\qquad
+ R=\int_0^A\frac{a^2}4\dd\omega(a).
+\]
+The bound $a/(2k)$ on the integrand gives local analyticity and continuous one-sided limits, including at the tips. We have $\mathcal H'(0)=iR$. On the midline the real integrand is $(x-\sqrt{(x^2-a^2)_+})/(2k)$. The added atom contributes nothing to the square root for $x\le A$. Thus
+\begin{equation}\label{eq:abeltrace}
+ \Re\mathcal H(s-i)=B(s)-L_s,\qquad
+ t\Re(\mathcal H/R)(s-i)\le B(s)-L_s
+ \quad (s\ge s(A),\ 0\le t\le R).
+\end{equation}
+The same holds by reflection on the other slit. We use the inequality only on this range. If $\mathcal D(A)=1$, truncation of \eqref{eq:abel} for $x>A$ instead gives $\Re\mathcal H\ge B-L_s$.
+
+For $h=a^2$ put
+\begin{align}
+ \mathcal J(h)&=\frac h4-\frac a\pi\int_0^{\pi/2}p(a\cos\theta)\cos\theta\dd\theta\notag\\
+ &=\frac14\left(h-\int_0^a(h-t^2)\dd\mathcal D(t)\right).
+ \label{eq:objective}
+\end{align}
+The second identity follows from \eqref{eq:abel} by integrating the square root against $x/\sqrt{a^2-x^2}$, giving $\pi(a^2-t^2)/4$. Thus $\mathcal J(A^2)=R$ and $\mathcal J'(h)=(1-\mathcal D(\sqrt h))/4$.
+
+\subsection{Two choices of tip}
+Let $x_0=\sech(5.35163021285096k)$. For the variable profile take $A=\sqrt{1.0987338}\,x_0$. The certificate gives
+\[
+ .99999117<\mathcal D(A)<.99999821,\qquad
+ 5.25733050\cdot10^{-8}<R<5.25733055\cdot10^{-8}.
+\]
+Here $.000464<A<.000469$ and $s(A)=5.32165865\ldots$. We keep the atom at this tip.
+
+For the fixed comparison take $h=1.0986993x_0^2$. Now $1<\mathcal D(\sqrt h)<1.000011$. On $1.08x_0^2\le t\le h$, the angles with $\cos\theta\ge1/\sqrt{1.08}$ are active. Differentiating under the integral and using \eqref{eq:pp} gives
+\[
+ \frac{d}{dt}\mathcal D(\sqrt t)\ge
+ \frac{2(.049)\sqrt{1-1/1.08}}{k\pi h^{3/2}}>5/x_0^2 .
+\]
+There is a unique $A_f$ in this range of square roots with $\mathcal D(A_f)=1$. The tangent quadratic bound gives
+\[
+ \mathcal J(h)\le R_*:=\mathcal J(A_f^2)=\max_{0\le t\le X_*^2}\mathcal J(t)
+ \le\mathcal J(h)+x_0^2(\mathcal D(\sqrt h)-1)^2/40.
+\]
+Consequently $5.25726226\cdot10^{-8}<R_*<5.257262268\cdot10^{-8}$ and $5.3216686<s(A_f)<5.3216693$. This fixed comparison will enter Section~\ref{sec:model}.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=.68cm,y=1.17cm,>=stealth,font=\small]
+\fill[black!3] (-7,0) rectangle (7,-2);
+\draw[thin] (-7,0)--(7,0) (-7,-2)--(7,-2);
+\draw[black!45,densely dashed] (-7,-1)--(7,-1);
+\draw[->] (-3,-2)--(-2,-2);
+\draw[->] (2,0)--(3,0);
+\draw[line width=1.5pt] (-.76,0)--(.76,0);
+\foreach \i in {-1,1}{
+\draw[line width=1.2pt] (\i*7,-1)--(\i*5.32,-1);
+\fill (\i*5.32,-1) circle (1.6pt) (\i*.76,0) circle (1.35pt);
+\node[above] at (\i*5.32,-.96) {$\ifnum\i=-1 -\fi s(b_c)-i$};
+}
+\node[above] at (0,.04) {$[-x_*,x_*]$};
+\node[anchor=west] at (7,0) {$0$};
+\node[anchor=west] at (7,-1) {$-i$};
+\node[anchor=west] at (7,-2) {$-2i$};
+\draw[->] (0,-1.72)--(0,-.32);
+\end{tikzpicture}
+\par\smallskip
+\begin{tikzpicture}[x=.33cm,y=.55cm,font=\small]
+\draw[black!55] (0,0)--(0,2.5);
+\foreach \y/\name/\valuex in {1.85/Theorem A/8.8560847,.65/Packing/21.5}{
+\node[anchor=east] at (0,\y) {\name};
+\draw[line width=1.1pt] (0,\y)--(\valuex,\y);
+\fill (\valuex,\y) circle (1.75pt);
+\node[anchor=west] at (\valuex,\y) {$\valuex$};
+}
+\end{tikzpicture}
+\caption{The contour in the parameter strip. Moving the lower edge
+upward adds the two sides of each long slit. The short interval on
+the upper edge is shown enlarged. Its endpoints in the physical
+coordinate are $\pm x_*$. Below are the exponential rates relative
+to linear programming, in units of $10^{-12}$, with the packing
+rate rounded as in the introduction.}
+\label{fig:strip}
+\end{figure}
+\section{Curving the slits}\label{sec:curve}
+\subsection{The cost of crossing a circle}
+On the right write $w=S-iy$, $z(w)=\rho\overline{z_0}$, $d=-\Im z/\Re z$, $r=1/\rho$. In this section $r$ always denotes the inverse modulus. Put
+\[
+ \mathcal C(S,y)=\Re H_0(w)-\log|z(w)+i|,\qquad
+ P_\rho=\tfrac12\log(1+2(\cosh(\log\rho)-1)/A_0).
+\]
+By Proposition~\ref{prop:gram} and \eqref{eq:slitinput} with $A=A_0e^{-2L(d,r)}$, the upper bound for the exponent per $m$ of $e^{mH_0}\Theta_\mu(\lambda'z)$, apart from $K_n$, is
+\[
+ \Re H_0-\tfrac12\log(\rho A_0)+L(d,r)=\mathcal C+P_\rho+L(d,r)
+ \qquad(\lambda'\ge1,\ \rho A\le1).
+\]
+Indeed $|z+i|^2=(\rho-1)^2+\rho|z/\rho+i|^2=(\rho-1)^2+\rho A_0$. Thus the expense $P_\rho$ starts quadratically in $\log\rho$. This uses the radial inequality at the actual modulus on each lip.
+
+We give a uniform estimate for $\mathcal C$ that will also be useful later. For $S\ge4$, $0\le y\le2$, put $u_S=e^{-kS}$, $q_1=e^{-kw}$. Then
+\begin{equation}\label{eq:residual}
+ |\mathcal C(S,y)+u_S\sin(ky)/k|\le .58 S^2u_S^2 .
+\end{equation}
+Indeed $z+i=2(1-(1-iw)q_1)/(w(1+q_1))$. Expand both logarithms and integrate $H_0'+1/w$ horizontally from infinity. The linear term in the real part is $\Re(iq_1/k)$. The log tails start at degree two and the integrated tail at degree three. Dividing their absolute bounds by $S^2u_S^2$ gives at most
+\[
+ \tfrac12\left(\frac{1+S^{-2}}{1-1.04Su_S}+
+ \frac1{S^2(1-u_S)}\right)+
+ \frac{u_S((S+2)/3+1/(9k))}{S^2(1-u_S^2)}<.58
+\]
+by monotonicity from $4$. In particular the estimate is two-sided on the radius-$.4$ disks about our displaced points down to $S=4.92$.
+
+\subsection{A parametrized strip}
+Use the variable probability $\omega$ and tip $A$ from Section~\ref{sec:profile}.
+The bound on a straight slit is the same on both sides. We can do
+slightly better by moving both sides down, provided we allow them to
+move horizontally as well. We use the parameter strip in
+Figure~\ref{fig:strip} and put
+\[
+ a_c=.000444,\quad e_c=.00134,\quad c_c=1.000246,\quad
+ b_c=c_c A,\qquad f_c=.000234 .
+\]
+Use a parameter $u$ in the strip cut at $\pm s(b_c)-i$ and outwards. Define
+\begin{align*}
+ W(u)&=u-ie_c M_{a_c}(u),\\
+ Z(u)&=\int\frac{(c_c t)^2}4\Psi_{c_ct}(u)\dd\omega(t)
+ -f_c\frac{b_c^2}4\Psi_{b_c}(u)
+ +\frac{ie_ca_c}4\coth(ku)M_{a_c}(u)^2 .
+\end{align*}
+The last term is regular at the edge centers. The symmetry is left-right conjugation, $W(-\bar u)=-\overline{W(u)}$, $Z(-\bar u)=\overline{Z(u)}$. The last term changes sign under the star reflection. Write
+\[
+ R_c=c_c^2 R-f_c b_c^2/4,\quad
+ \mu_c=e_ca_ck/2,\quad h_c=e_ca_c^3 k/16,
+\]
+\begin{equation}\label{eq:slope}
+ \nu_c=\frac{R_c-h_c}{1+\mu_c}>5.2586294\cdot10^{-8}>\tau,
+ \qquad \tau=5.258629\cdot10^{-8}.
+\end{equation}
+In the parameter domain prescribe $\Psi(W(u))=Z(u)/\nu_c$. Its normalized inward derivative at zero is one. All expressions in $W(u)$ below mean this parametrization or its local inverse.
+
+The image stays in the strip since $\Re M_{a_c}\ge0$, $|M_{a_c}|\le1$, and within $.01$ of the bottom edge $|M_{a_c}'|\le100$ by Cauchy on radius-$.01$ disks in the reflected strip. The same derivative estimate holds near the top. Both edges map increasingly onto themselves with displacement at most $e_c$. For $|\Re w|\le5$ there is a unique inverse within $.001$ of $w$ by Rouch\'e's theorem, since $b_c\cosh(5.001k)<.61$ gives
+\[
+ e_c|M_{a_c}|\le e_c\frac{.61}{1+\sqrt{1-.61^2}}<.001
+\]
+on those circles. Uniqueness patches the inverses and identifies them with the parametrization wherever both apply. Global injectivity is unnecessary.
+
+\subsection{Comparison of the packet costs}
+On either right lip put $u=s-i$, $x=\sech(ks)$, $M_{a_c}=m_1+im_2$. Then
+\[
+ W=S-i(1+v_c),\quad S=s+e_cm_2,\quad v_c=e_cm_1,\quad
+ 0\le m_1\le\min(1,x/a_c).
+\]
+For $x\ge a_c$ the map is real. For $x<a_c$ its modulus is one and $m_1=x/a_c$. Since $s(b_c)>5.32144$ and $s(a_c)>5.3554$, we have $S\ge5.32144$ and $S\ge5.354$ if $s\ge5.354$. With $s'=s(x/c_c)$ the trace formula gives
+\begin{equation}\label{eq:Z}
+ \Re Z=c_c[B(s')-\Le(d(s'))]-f_c x/(2k)
+ -e_c x\tanh(ks)m_2/2 .
+\end{equation}
+Here $\coth(k(s-i))=\tanh(ks)$ and $\Im(M_{a_c}^2)=2m_1m_2$.
+
+We show that $L(d,r)\le\Le(d(s'))$. Direct factorization of $z$ at $W$ gives, for $\theta=\arg z+\pi/2$,
+\begin{align*}
+ \theta&=\arctan((1+v_c)/S)+\arctan((1-v_c)/S)
+ -\arctan(\cos(kv_c)/\sinh(kS)),\\
+ \log r&=\operatorname{arctanh}\frac{2v_c}{S^2+1+v_c^2}
+ -\operatorname{arctanh}\frac{\sin(kv_c)}{\cosh(kS)} .
+\end{align*}
+At $v_c=0$ the angle derivative vanishes and $(\log r)'=2/(1+S^2)-k\sech(kS)$. Differentiating $\log z$ twice bounds the modulus of its second vertical derivative by
+\[
+ 2/S^2+k^2\cosh(kS)/\sinh^2(kS)
+ <\min\{.073,2.15/(1+S^2)\}.
+\]
+Indeed the expression on the left is less than $.071784$ at $5.32144$.
+Both it and its product with $1+S^2$ decrease from there.
+
+On $s(b_c)\le s\le5.354$ we have $S=s$ and $m_1>.7178$. The
+bounds in Appendix~\ref{app:cert} give
+\[
+ 1.00006345<r<1.000093,\qquad -.0000837<d-d(s')<.000001 .
+\]
+Join $(d(s'),1)$ to $(d,r)$ by a line. Turning from the conformal map $z$ above to the deficit parameter $z$ in
+Section~\ref{sec:gram} and the coefficient $F$ in \eqref{eq:divided}
+we have, along the line,
+\[
+ \dot z<0,\qquad 2\dot z F+z\dot F<0\quad(0\le z\le.019).
+\]
+Consequently $z^2F$ decreases until the loss vanishes. Once it
+vanishes, it stays zero. For $s\ge5.354$ the loss is zero on both
+sides of the comparison by the tail estimate in Appendix~\ref{app:cert}.
+This proves $L(d,r)\le\Le(d(s'))$.
+
+\subsection{Paying for the deformation}
+The cost of the vertical displacement is quadratic, since reciprocity
+and conjugation make $\mathcal C$ even about $y=1$. In fact
+$|\mathcal C_{yy}|<.0011$ and $P_\rho\le.0174v_c^2$.
+Scaling the slit costs at most $.0000033$ in units of $x/(2k)$.
+For the horizontal displacement we use
+$B'(s)=-x\tanh(ks)(1-p_g'(x))/2$. The last term of \eqref{eq:Z}
+therefore cancels the principal part of the change in $B$. The
+remaining cost in the same units is at most $.000033|m_2|$.
+We give the estimates in Appendix~\ref{app:cert}.
+
+It is useful to keep the two components together. Put
+$D_v=(.0174+.0011/2)e_c^2(2k)/a_c$. For $x<a_c$ the vertical
+cost is at most $D_v m_1$, since $m_1=x/a_c$. For $x\ge a_c$ it
+is at most $D_v$ and $m_2=0$. Thus on either lip the total is at most
+\[
+ .0000033+\sqrt{D_v^2+.000033^2}<.000233731<f_c .
+\]
+By \eqref{eq:Z} and $c_c>1$ this gives
+$\Re Z\le-\mathcal C-P_\rho-L(d,r)$. The right side is positive,
+since $B(S)\ge.987e^{-ke_c}x/(2k)$ and $L<.000055$ where it is
+nonzero, in which case $x>.00044$. We may therefore multiply the
+left side by $\tau/\nu_c<1$ to obtain
+\begin{equation}\label{eq:paid}
+ \tau\Re\Psi(W(u))\le-\mathcal C(S,1+v_c)-P_\rho-L(d,r).
+\end{equation}
+
+\subsection{The edge derivatives}
+The function
+\[
+ S_b(u)=\frac4\pi\arctan M_b(u)=\frac2\pi\arcsin(ib\sinh(ku))
+\]
+is taken by continuation from zero. Its real part is zero on both edges and one on the lips of its own cuts by the half-disk formula. It is continuous at the finite tips and grows at most linearly at the ends. Set $\gamma=.50062$ and
+\[
+ U(W(u))=Z(u)/\nu_c-\gamma S_{b_c}(u),\qquad
+ A_\pm=b_c/(1\pm\mu_c),\quad K_-=(R_c+h_c)/((1-\mu_c)\nu_c).
+\]
+Then $U(0)=U^*(0)=0$, $U'(0)=i(1-\gamma A_+)$,
+$(U^*)'(0)=i(K_--\gamma A_-)$ by the series at the two centers.
+Both $A_\pm\in[.000468558,.000468560]$, $1\le K_-\le1.000002$.
+
+For $|\Re w|\le5$ use the nearby inverse. The absolute mixture weight including the subtracted term after normalization is below $1.001$. Use $|\Psi_b|\le2|\sinh(ku)|/k$, the arcsine bound $|\arcsin t|\le |t|/\sqrt{1-.61^2}$ for $|t|<.61$, and for the remaining term
+\[
+ e_ca_c^3|\cosh(ku)\sinh(ku)|/(4\tau).
+\]
+These give $|U|<1900,760$ on $|\Re w|\le5,4$, respectively. On $|w|\le1$ use $|\sinh(ku)|\le\sinh(1.001k)$ to get $|U|<2.9385<3$.
+The function $U$ is odd near zero. Before inversion its cubic coefficient is bounded in modulus by
+\[
+ 1.001k^2/6+\gamma b_c k^2/6+
+ e_ca_c^3\cosh(k)\sinh(k)/(4\tau).
+\]
+Indeed the cubic of $\Psi_b$ is $i k^2(1/6-b^2/4)$, and we used Cauchy on the last term. The inverse cubic is $-[u^3]W/(1+\mu_c)^4$, with $|[u^3]W|\le e_ca_c k^3/12$. Its contribution through the linear term is below $.000002$. Thus $|[w^3]U|<.414$.
+
+\begin{remark}
+One might try subtracting the two boundary values before taking
+absolute values. Let $p=1-\mathcal D(A)$ and
+$u'=\operatorname{arcosh}(b_c/x)$. Near the positive tip the two
+values of $M_{b_c}$ are $\sech u'\pm i\tanh u'$, with corresponding
+signs for the arcsine. The subtracted term in $Z$ branches at the
+same tip as the atom. Thus, up to orientation, the phase in the
+jump factor $2i\sin(m\theta)$ is
+\[
+ \theta=\left(\frac{\tau}{\nu_c}\frac{(p-f_c)b_c}{2k}
+                   -\frac{2\tau\gamma}{\pi}\right)u'+o(u').
+\]
+Indeed $W$ and the last term in $Z$ have common traces here, and the
+remaining mixture contributes $o(u')$ since the mass in the shrinking
+interval tends to zero. As $p<.000014<f_c$, the coefficient is
+nonzero. Near the first maximum of the absolute sine it stays above
+$1/2$ on intervals of $s$ of length comparable to $m^{-2}$, by
+$\cosh(ks)=\cosh(u')/b_c$. Thus pointwise subtraction alone gives
+no uniform exponential saving near the tip. Cancellation in the
+integral is a separate question.
+\end{remark}
+\section{A short cut and Laurent cancellation}\label{sec:jouk}
+
+We still have to use the spectral gap. The following construction
+serves two purposes. It makes the real part of the phase small on
+the top edge, and it leaves the derivative at the origin unchanged
+from the value needed on the Fourier side. The second requirement
+will determine one real parameter.
+
+Set $\lambda=\sqrt\tau$ and choose
+\[
+ j=.9995723,\quad q^2=e^{j\tau},\quad q>0,\qquad
+ \alpha=.0000965,\quad a=2.00000001,\quad v=2.2046 .
+\]
+We will find $B_0\in(.49997922,.49997942)$ by a scalar equation. Define
+\begin{align*}
+ C_r&=(K_-+B_0-\gamma A_--7\alpha/2)(a-2)^2,\\
+ Q_r(w)&=U(w)-iB_0w-\alpha w^2+C_r((a-iw)^{-1}-a^{-1}).
+\end{align*}
+The pole at $-ai$ lies below the strip. Put
+\[
+ \beta=1-B_0-\gamma A_++C_r/a^2,\qquad
+ J_r=2B_0-4\alpha-2C_r/(a(a-2)).
+\]
+The edge derivatives and the expansion of the pole give
+\begin{equation}\label{eq:jets}
+ Q_r(0)=0,\quad Q_r'(0)=i\beta,\qquad
+ Q_r^*(0)=-J_r,\quad (Q_r^*)'(0)=-i\alpha/2.
+\end{equation}
+In particular the last derivative divided by $i$ is
+$K_-+B_0-4\alpha-\gamma A_--C_r/(a-2)^2$. This explains the
+choice of the residue at the pole.
+
+\subsection{The exterior inverse}
+At the spectral gap radius the phase before correction is
+\begin{equation}\label{eq:phase}
+ \mathcal A(w)=H_0(w)-q^2z(w)/k+\tau Q_r(w),\qquad
+ \Phi(t)=\lambda^{-3}(\mathcal A(\lambda t)-\mathcal A(0)).
+\end{equation}
+Put $t=v(\xi+\xi^{-1})$. On $\C\setminus[-2v,2v]$ take
+\[
+ \xi(t)=\frac{t+\sqrt{t^2-4v^2}}{2v},\qquad \sqrt{t^2-4v^2}\sim t
+ \quad(t\to\infty).
+\]
+This square root exists by pairing the two branch points with the segment (equivalently multiply the two square roots with leftward cuts, whose jumps cancel to the left of both). The two inverse roots are reciprocal, and only the segment has a preimage on the circle. The exterior root has $|\xi|>1$ and maps the lower half-plane to its lower half since $\Im t=v(1-|\xi|^{-2})\Im\xi$. Use lower boundary values. The continuation through the open segment has $\xi(0)=-i$, $\xi'(0)=1/(2v)$.
+
+In the annulus about the unit circle with $\lambda v(|\xi|+|\xi|^{-1})<1$, reciprocity gives
+\begin{equation}\label{eq:series}
+ \Phi(v(\xi+\xi^{-1}))=F_0+\mathcal N_L(\xi)+\mathcal N_L(1/\xi),
+ \qquad \mathcal N_L(\xi)=\sum_{j'\ge1}F_{j'}\xi^{-j'} .
+\end{equation}
+Since $\Phi(-\bar t)=\overline{\Phi(t)}$, uniqueness gives $F_{j'}\in i^{j'}\R$. Define
+\[
+ G(t)=\mathcal N_L(-i)-\mathcal N_L(\xi(t)),\qquad
+ g(w)=\lambda G(w/\lambda),\qquad Q=Q_r+g .
+\]
+Thus $Q(-\bar w)=\overline{Q(w)}$ on the lower side, and
+\begin{equation}\label{eq:cancel}
+ \Phi(t)+G(t)=F_0+\mathcal N_L(-i)+\mathcal N_L(1/\xi)
+\end{equation}
+extends in the $\xi$ coordinate across the lower semicircle. This identity is what allows us to move the short central contour.
+
+\subsection{Coefficient estimates and matching the derivative}
+Put $b=\pi^2/48$, $c_3=b/6$, $U_0=(q^2-1)/\tau$, $\delta_r=\beta+U_0/2$. We have
+\begin{equation}\label{eq:tay}
+ \Phi(t)=i\delta_r t-ic_3t^3+
+ \lambda\{(U_0b-\alpha-C_r/a^3)t^2-b^2t^4/2\}+\mathcal R(t).
+\end{equation}
+Indeed $z/k=(1-iw/2)\tanh(\kappa w)/(\kappa w)$ and $kr=\kappa w\coth(\kappa w)$. Division of the power series gives
+\[
+ iz'/k=1/2-2ibw-3bw^2/2+O(w^3),\qquad
+ kr=1+bw^2-b^2w^4/5+O(w^6).
+\]
+Multiplying in $(H_0-z/k)'=-i(iz'/k)(kr-1)$ and integrating gives the cubic and quartic terms and fifth coefficient $.32ib^2$. The map $U$ is odd near zero, so the quadratic term of $Q_r$ is $-\alpha-C_r/a^3$.
+
+Keeping one more term is worthwhile. Indeed
+$\tanh(\kappa w)/(\kappa w)=1-bw^2+(6/5)b^2w^4+O(w^6)$.
+The coefficient of $w^5$ in
+$(kr-1)z'/k$ is $(24/5+2/5)b^3$, so the sixth coefficient of
+$H_0-z/k$ is $13b^3/15<.008$.
+
+After substitution, write $E$ for the bound in Appendix~\ref{app:central}
+on the absolute sum of the Laurent coefficients of $\mathcal R$.
+Put $x_*=2v\lambda$. Let $E_e$ denote the corresponding bound for even degrees only.
+The distinction is useful for two reasons. An odd power has no
+constant coefficient. Furthermore, if $l$ is odd and $l\ge3$, the
+negative powers of $(\xi+\xi^{-1})^l$ have derivative zero at $-i$.
+Indeed the positive and negative powers have equal derivatives there
+in reciprocal pairs, while the derivative of the full expression
+vanishes.
+
+Expanding the four powers in \eqref{eq:tay}, write
+\begin{align*}
+ M_L&=\delta_r v-3c_3v^3,\qquad N_L=c_3v^3,\qquad
+ F_4^{(0)}=-\lambda b^2v^4/2,\\
+ F_2^{(0)}&=4F_4^{(0)}+\lambda(U_0 b-\alpha-C_r/a^3)v^2,\qquad
+ F_0^{(0)}=2F_2^{(0)}-2F_4^{(0)} .
+\end{align*}
+Then $\mathcal N_L$ is within $E/2$ in absolute coefficient sum of
+$iM_L\xi^{-1}+F_2^{(0)}\xi^{-2}-iN_L\xi^{-3}+F_4^{(0)}\xi^{-4}$, and $|F_0-F_0^{(0)}|\le E_e$.
+The equation $Q'(0)=0$ reads $\mathcal N_L'(-i)/(2vi)-\beta=0$. Its left side is real by parity, continuous in $B_0$ by the uniform expansion, and differs from
+\begin{equation}\label{eq:root}
+ (U_0/2-\beta)/2+(2F_2^{(0)}-4F_4^{(0)})/(2v)
+\end{equation}
+by at most $2E_e/v$. In fact the negative powers have at most half the
+absolute coefficient sum by symmetry, and differentiation costs a
+factor less than eight in the majorant. Even with this error the
+values at the two endpoints are respectively negative and positive
+by more than $1.33\cdot10^{-8}$. We choose a root, so that
+$Q(0)=Q'(0)=0$ on the continuation from below.
+
+\subsection{Bounds away from the central interval}
+Let $D_L=-M_L-N_L-F_2^{(0)}+F_4^{(0)}$. Then
+$|\mathcal N_L(-i)-D_L|\le E/2$ and the absolute coefficient sum of $\mathcal N_L$ is below $1.5$ by Appendix~\ref{app:cert}. Hence $|G|<3$ on the exterior branch. For real $|t|\ge2v$ the odd terms are imaginary, giving
+\begin{equation}\label{eq:exterior}
+ \Re G(t)\le D_L+|F_2^{(0)}|+|F_4^{(0)}|+E+E_e<-1.4688048 .
+\end{equation}
+We need a slightly better estimate on the entire lower edge.
+Here it matters that $g$ is a constant $\lambda\mathcal N_L(-i)$
+plus the decaying function $-\lambda\mathcal N_L(\xi)$.
+Put $V=v\lambda$. Since $|w|\ge2$ for every $w=s-2i$, we have
+\[
+ r=1/|\xi|\le V(1+r^2)/2,\qquad
+ r\le r_*=x_* /(4-x_*)<x_*/2 ,
+\]
+where $x_*=2V$ and we used $r^2\le r$. Substituting the second
+bound into the first for the linear term gives
+\begin{align*}
+ \Re G(w/\lambda)&\le D_L+\tfrac12 E(1+r_*)+
+ M_L V(1+r_*^2)/2\\
+ &\qquad +|F_2^{(0)}|r_*^2+N_Lr_*^3+|F_4^{(0)}|r_*^4
+ <-1.46887 .
+\end{align*}
+On $|w|>x_*$ the Laurent coefficients of $g-\lambda\mathcal N_L(-i)$ of order $-l$, $l\ge1$, have modulus at most $1.5\lambda x_*^l$ by Cauchy on circles decreasing to $x_*$. Summing their derivatives gives
+\[
+ |g^{(j')}(w)|\le\frac{3j'!\lambda x_*}{(|w|-x_*)^{j'+1}}\quad(j'=1,2).
+\]
+In particular, using $j'=1$ at radius two and $j'=2$ at radius one, $|g'|<.000002$ for $|w|\ge2$ and $|g''|<.000013$ for $|w|\ge1$. The tail at $-2i$ is bounded by $1.5\lambda x_* /(2-x_*)$, smaller than $-\lambda\mathcal N_L(-i)$. On $|t|\le3$ the continued inverse has $|1/\xi|\le(3/v+\sqrt{(3/v)^2+4})/2<2$. Thus $|G|$ there is bounded by
+$1.5+2M_L+8N_L+4|F_2^{(0)}|+16|F_4^{(0)}|+\mathcal E(2x_*)<8$.
+
+It follows from \eqref{eq:jets} that
+\begin{gather}
+ Q^*(0)=-J,\quad (Q^*)'(0)=-iK,\quad J_r\le J<2,\quad
+ .000048<K<.000052,\label{eq:lowerjet}\\
+ \Re Q^*(s)\le-J-.00009s^2.\label{eq:bottom}
+\end{gather}
+
+Indeed $J=J_r-\lambda G(-2i/\lambda)$ and
+$|K-\alpha/2|\le3\lambda x_* /(2-x_*)^2$.
+The pole has its largest real part at the lower origin and
+$\Re U^*=0$ along this edge. Evenness and the second derivative
+bound cost at most $.000013s^2/2$ against $\alpha s^2$.
+
+\subsection{Moving the central contour}\label{sec:chord}
+
+Put
+\[
+ \eta_{\rm raw}=\frac{1.468801}{2}\tau^{3/2},\qquad
+ 8.856084710940<10^{12}\eta_{\rm raw}<8.856084710941 .
+\]
+Consider the integral along $[-x_*,x_*]$ of
+\[
+ q^n e^{m(H_0(w)+\tau Q(w))}\Theta_\mu(q^2e^{2h}z(w))\dd w,
+ \qquad h\ge0 .
+\]
+We claim its modulus is $O(M_n)e^{-\eta_{\rm raw}n}$ uniformly. The segment lifts to the lower unit semicircle from $-1$ to $1$. Retain the two short arcs above height $-\epsilon$, $\epsilon=.000605$, replacing the rest by the chord $\Im\xi=-\epsilon$. This continuation runs on the second sheet. The differential is $\lambda v(1-\xi^{-2})\dd\xi$. On the whole swept cap $\epsilon\le|\xi|\le1$, $\Im w\ge0$ and $|w|\le\lambda v(1+\epsilon^{-1})<.84$. The image can extend well past the original endpoints, since on the chord
+$\Re w=\lambda vx(1+(x^2+\epsilon^2)^{-1})$ for $x=\Re\xi$. The regular terms are analytic throughout the image. The nearest possible nonremovable hyperbolic singularities are at distance at least two, the pole is at $-ai$, and the inverse of $W$ is analytic here. The inverse branch points $\pm x_*$ are resolved in the $\xi$ coordinate, and $\xi=0$ is outside the cap.
+
+The Taylor estimate in Appendix~\ref{app:central} shows that
+$\Re(z/k)>0$ on this cap. Gaussian domination and \eqref{eq:cancel}
+justify Cauchy's theorem there. In particular the two zeros of
+the differential at the endpoints cause no singularities.
+
+Set $Y_q=q^2\Re(z/k)$. Since $\pi kr_0^2=m$, the support gap and \eqref{eq:theta} imply
+\[
+ |\Theta_\mu(q^2e^{2h}z)|\le M_n k^{-m}
+ \begin{cases}Y_q^{-m},&Y_q<1,\\ e^{-m(Y_q-1)},&Y_q\ge1.\end{cases}
+\]
+The second estimate freezes the Gaussian at $k$. Thus the exponent per $m$ after removing $M_n$ is bounded by
+\begin{equation}\label{eq:frozen}
+ 1+j\tau-q^2+\lambda^3\Re(\Phi+G)
+ +\mathbf{1}_{Y_q<1}(Y_q-1-\log Y_q).
+\end{equation}
+
+By \eqref{eq:cancel} the only varying part of the corrected phase
+comes from the positive powers of $\xi$. The leading odd terms have
+small real part along a nearly real chord, while the even terms help
+near its ends. The logarithmic term is largest near those ends, so it
+is useful to estimate these contributions together. Appendix~\ref{app:central}
+bounds their combined cost in units of $\lambda^3$ by $.00069049$,
+apart from the terms of order $\epsilon^2$ and higher displayed below.
+The errors in $\mathcal N_L(-i)$ and $\mathcal N_L(1/\xi)$
+together cost at most $E$, and the error in $F_0$ costs at most $E_e$.
+
+The normalization in \eqref{eq:frozen} contributes
+$+j^2\lambda/2$ to the loss, since $1+j\tau-e^{j\tau}\le-j^2\tau^2/2$.
+Thus the exponent per $m$ is at most $-\lambda^3\mathcal L$, where
+\begin{align*}
+ \mathcal L={}&-D_L-F_0^{(0)}-.00069049-N_L\epsilon^3\\
+ &+(F_2^{(0)}+6F_4^{(0)})\epsilon^2-E-E_e+j^2\lambda/2
+ >1.468801 .
+\end{align*}
+This proves the claim since $m=n/2$.
+
+\section{Fourier positivity and completion}\label{sec:completion}
+Our construction is designed to give a small integral on the physical
+side. We now need a lower bound for the same integral on the Fourier
+side. There is no need to determine the sign of the Fourier transform
+everywhere. What matters is the sign after averaging over dilations,
+and for this purpose we can afford to estimate the tail in absolute
+value.
+
+Define the auxiliary function on the lower edge, oriented from left to right,
+\begin{equation}\label{eq:aux}
+ F(x)=\int_{\R-2i}e^{m(H_0(w)+\tau Q(w))}G_{z(w)}(x)\dd w.
+\end{equation}
+It is real by reflection. It is Schwartz since $\Re z$ is positive and its reciprocal grows at most linearly on this edge. Each Schwartz seminorm of the Gaussian grows at most polynomially in $|\Re w|$, absorbed by \eqref{eq:bottom}. The Gaussian transform and $w\mapsto w^*$ reverse orientation twice, once in the differential and once in the limits. By \eqref{eq:recip},
+\begin{equation}\label{eq:four}
+ \wh F(\xi)=\int_\R e^{m(H_0(s)+\tau Q^*(s))}G_{z(s)}(\xi)\dd s .
+\end{equation}
+No cut is crossed in this identity.
+
+\subsection{Physical estimate}
+We prove uniformly for $h\ge0$ that
+\begin{equation}\label{eq:physical}
+ \left|q^n\int F(qe^h x)\dd T(x)\right|\le C K_n e^{-\eta_{\rm raw} n}.
+\end{equation}
+Since $\Re Q(s-2i)=\Re Q^*(-s)$, the atom contributes at most $O(n^{-1/2})e^{-m(J-j)\tau}$ by \eqref{eq:bottom} and $\Re H_0(s-2i)\le0$.
+This is where the bound $-1.46887$ on the lower edge enters
+\eqref{eq:physical}. Indeed
+\[
+ (J-j)/\lambda\ge(J_r-j)/\lambda+1.46887>1.4694>1.468801.
+\]
+
+For $\mu$ pull the differential back by $w=W(u)$, including $W'(u)$. Truncate at $\Re u=\pm L$ and use Cauchy's theorem in the parameter domain, excising thin neighborhoods of the cuts. The short-cut endpoints have bounded lower boundary values. At the extra tips $\pm s(a_c)-i$ the derivative has at worst inverse square root growth, which is integrable and makes the joining arcs vanish. On compact parts $\Re z>0$ justifies integration against $\mu$ by \eqref{eq:theta}. At the ends $W-u$ and $W'$ are bounded on each side, $\Re U$ is bounded, $\Re H_0=O(1+\log|S|)$ and $(\Re z)^{-1}=O(|S|)$. The term $-\alpha w^2$ supplies Gaussian decay, so the remote sides vanish. On both horizontal edges change back to the original variable.
+
+On either right lip apply \eqref{eq:paid} with $\lambda'=q^2e^{2h}$. Since $y=1+v_c\ge1$, $\Re S_{b_c}=1$ and the pole contributes nonpositively there, the exponent per $m$ after removal of $K_n$ is at most
+\[
+ \tau\{j-B_0-\gamma-\alpha(S^2-y^2)+3\lambda\}.
+\]
+Here $B_0+\gamma-j-3\lambda>1.47816\lambda>1.468801\lambda$. The quadratic supplies integrable decay and conjugation gives the left lip estimate.
+
+On the upper edge $\Re H_0=\log\Re z$. Thus \eqref{eq:theta} cancels the Gaussian normalization including $q^n$, leaving at most $M_n\exp(m(\tau\Re Q-2h))$. Outside the short segment \eqref{eq:exterior} gives
+$\Re Q\le-1.4688048\lambda-\alpha s^2$. On the short segment use Section~\ref{sec:chord}. This proves \eqref{eq:physical}.
+
+\subsection{Horizontal comparison}
+In \eqref{eq:four} write
+\[
+ X=|\xi|^2/r_0^2,\qquad X_0=1+2K\tau,\qquad
+ \phi_X(w)=H_0(w)+\tau Q^*(w)-Xz(w)/k,\quad
+ \psi_X(y)=\phi_X(-iy).
+\]
+The vertical phase is real. We claim that for $0\le X\le X_0$, $0\le y\le2$, $|s|\le4$,
+\begin{equation}\label{eq:horizontal}
+ \Re\phi_X(s-iy)\le\psi_X(y)-.00005\tau s^2 .
+\end{equation}
+At the bottom take interior boundary values. The star on $U$ uses the local inverse throughout this rectangle. First omit $\tau U^*$ and $\tau g^*$, and let $h_r$ be the negative horizontal derivative of the remaining real part for $s\ge0$. It is harmonic in the entire half-strip. On top put
+\[
+ u(s)=\frac{\tanh(\kappa s)}{\kappa s}
+ =\int_0^1\sech^2(\kappa st)\dd t .
+\]
+Then $0<u\le1$ and $0\le-u'\le2\kappa^2s/3=\pi^2s/24$. The contribution from $H_0-Xz/k$ is $(1/u-X)(-u')$. The rational term contributes nonnegatively on both edges by direct differentiation. Thus
+$h_r(s,0)\ge(2\alpha-K\pi^2/12)\tau s>.00015\tau s$ for $s>0$.
+
+On the lower edge $\Re z=A_b(s)=2s\coth(\kappa s)/(s^2+4)$.
+The nonnegative coefficients of $(1+x^2/3)\sinh x-x\cosh x$ (the coefficient of $x^{2l+1}$ is $4l(l-1)/(3(2l+1)!)$) and $\kappa^2/3<1/4$ give $A_b\le2/\pi$. Since $s\coth(\kappa s)$ increases by $\sinh(2x)\ge2x$, $A_b'\ge-2sA_b/(s^2+4)$. Equation \eqref{eq:recip} and $1-8X_0/\pi^2>.1$ give
+$h_r(s,2)\ge.00015\tau s+.1s/(s^2+4)$.
+Consequently
+\[
+ h_r(s,y)\ge .00015\tau s+.9\Im\frac1{w^2+16},\qquad w=s-iy.
+\]
+Indeed the last term is zero at the top and equals $3.6s/((s^2+36)(s^2+4))$ at the bottom. Both sides vanish at $s=0$ by reflection. On a distant right side $h_r=2\alpha\tau s+O(1/s)$ uniformly, so comparison on rectangles proves the inequality.
+
+The integral from $0$ to $s$ of the last term is at least $.9ys^2/(52\cdot32)$ up to $s=4$, and at least $.9ys^2/(37\cdot10)$ when $y\ge1$, $s\le1$. Indeed the imaginary part is
+$2sy/((s^2+(4+y)^2)(s^2+(4-y)^2))$.
+We now restore the omitted terms. The unit-radius Cauchy neighborhoods of the rectangle satisfy $|\Re w|\le5$, so $|U'''|\le6\cdot1900$. Since $U^*$ has zero real part on top, its second real horizontal derivative at height $-y$ has modulus at most $11400y$. Evenness and integration twice give an error $5700\tau ys^2$.
+
+For $y\le1$ the second derivative estimate for $g$ costs at most $.000013\tau s^2/2$. For $y\ge1$, $s\le\lambda$, take circles of radius two in the rescaled variable $t=w^*/\lambda$ centered along the horizontal segment in question. The lower parts use $|G|<3$. Any upper portion lies in $|t|\le3$ because the center has real part of modulus at most one and nonpositive imaginary part. The continuation across the real interval is analytic there and $|G|<8$. On a circle of radius $r$ with harmonic real part bounded in modulus by $M$, extracting the second cosine coefficient gives $|\partial_x^2\Re G|\le4M/r^2$ at the center. Hence the cost in $\tau g^*$ is at most $4\lambda s^2$ by evenness. For $\lambda\le s\le1$ use $6\lambda^3\le6\lambda s^2$. For $s\ge1$ the same $6\lambda^3$ costs at most $6\lambda$, paid from the gain up to one. In fact the certified inequalities
+\[
+ .9/(52\cdot32)>5700\tau,\qquad
+ .9/(37\cdot10)>11400\tau+6\lambda
+\]
+leave a nonnegative balance after the $U$ cost, using $y\ge1$ in the second range. For $s>1$ integrate the first pointwise denominator bound from one onwards. The baseline $.000075\tau s^2$ therefore suffices for \eqref{eq:horizontal}, including the small $y$ error. Reflection gives negative $s$.
+
+\subsection{Uniform saddle estimate}
+By harmonicity \eqref{eq:horizontal} implies $\psi_X''\ge.0001\tau$. The derivatives at the two ends are
+\[
+ \psi_X'(0)=(X-X_0)/2,\qquad \psi_X'(2)=2X/\pi^2.
+\]
+Indeed $z'(0)=-ik/2$, $H_0'(0)=-i/2$, and reciprocity gives $z'(-2i)=-i/(2k)$, $H_0'(-2i)=0$. Use \eqref{eq:lowerjet} and $Q'(0)=0$. Hence there is a unique stationary minimum $y_X\in[0,2]$, continuous by strict convexity. It equals $2$ at $X=0$ and $0$ at $X=X_0$.
+
+Move only $[-4,4]$ to the line of height $-y_X$. For $X=0$ first move to $-2+\epsilon$ in imaginary part at fixed dimension. In the starred variable $g$ continues from below through $(-2v\lambda,2v\lambda)$, with bounded one-sided values at its endpoints. Away from the segment it is analytic across the real axis. Thus bounded convergence gives the limiting horizontal integral and joins as $\epsilon\downarrow0$. In particular the center has a genuine analytic neighborhood. All shifts stay clear of the long cuts.
+
+On the joins $s=\pm4$, integration of $H_0'+1/w$ vertically using $|1-iw/2|\le\sqrt5$ gives
+\[
+ \Re H_0\le\log(1/2)+2\sqrt5\,k/\sinh(4k)<-.66 .
+\]
+The perturbation has modulus below $.001$ by the $760$ bound, $|g|\le3\lambda$, $|w^*|\le5$ and the pole distance $a-2$ (Appendix~\ref{app:cert}). The Gaussian has nonpositive real exponent. Outside the joins on the real axis $\Re H_0\le\log(2/|s|)$ and \eqref{eq:bottom} applies. Meanwhile $z(-iy)>0$ gives
+$\psi_X(y_X)\ge\psi_{X_0}(0)=\log k-J\tau-X_0>-.55$.
+Thus the discarded pieces are exponentially smaller, uniformly.
+
+\begin{lemma}\label{lem:saddle}
+Uniformly for $0\le X\le X_0$, with radial notation,
+\[
+ \wh F(r_0\sqrt X)=
+ \left(\frac{2\pi}{m\psi_X''(y_X)}\right)^{1/2}
+ e^{m\psi_X(y_X)}(1+o(1)).
+\]
+In particular $\wh F$ is eventually positive throughout this range and $\wh F(0)\gg n^{-1/2}$.
+\end{lemma}
+\begin{proof}
+Along the compact vertical axis the analytic continuations just described give a common positive radius and uniform third derivative bound by a finite covering. At the center the complex first derivative vanishes and the horizontal second derivative equals $-\psi_X''(y_X)$. On writing $s=u'/\sqrt m$ the centered exponent is
+$-\psi_X''(y_X)(u')^2/2+O(|u'|^3/\sqrt m)$ uniformly on bounded $u'$ intervals. The tails are bounded by the integrable Gaussian $e^{-.00005\tau(u')^2}$ by \eqref{eq:horizontal}. Truncation followed by uniform convergence gives the full Gaussian integral, also at the endpoint saddles since the horizontal intervals extend both ways. Its leading coefficient is bounded away from zero by compactness. The join estimates prove the formula. Finally $\psi_0(2)=0$ by \eqref{eq:recip} and $Q(0)=0$.
+\end{proof}
+
+\subsection{The tail and the positive window}
+Set $U_F(X)=(2eX/\pi)^m\wh F(r_0\sqrt X)$, $g_0(x)=\log x-x+1$ and $L_0=g_0(X_0)-J\tau$. On the original Fourier line \eqref{eq:bottom} gives
+\[
+ |U_F(X)|\le\int_\R e^{m[g_0(Xu(s))-J\tau-.00009\tau s^2]}\dd s .
+\]
+For $X\ge X_0$ use the tangent at $X_0$ and $1-u(s)\le\pi^2s^2/48$. The bracket is at most
+\[
+ L_0-\tau(.00009-K\pi^2/24)s^2
+       -(2K\tau/X_0)(X-X_0)u(s).
+\]
+The quadratic coefficient is strictly positive. Integrating first in $X$ and using $1/u(s)=O(1+|s|)$ yields
+$\int_{X_0}^\infty|U_F(X)|\dd X/\sqrt X=O(e^{mL_0})$.
+
+For $0<X\le X_0$ let $f_0(X)=\log(2eX/\pi)+\psi_X(y_X)$. Implicit differentiation is valid from the left by the strict curvature and the stationary equation. Thus
+$f_0(X_0)=L_0$ and $f_0'(X_0-)=1/X_0-1<0$.
+Choose a fixed sufficiently small $\delta>0$. On the closed interval $[X_0-2\delta,X_0-\delta]\subset(0,X_0)$ we have $f_0\ge L_0+\epsilon_0$ for some $\epsilon_0>0$. By Lemma~\ref{lem:saddle} its integral dominates the entire absolute tail for large $n$. Since $t^n\dd t$ is a positive multiple of $X^m\dd X/\sqrt X$ under $t=r_0\sqrt X$, we conclude
+\begin{equation}\label{eq:positive}
+ \int_0^r t^n\wh F(t)\dd t\ge0\qquad(r>0).
+\end{equation}
+Indeed shorter integrals ending in the saddle range are positive pointwise in the integrand, and longer ones contain the full window.
+
+\begin{proof}[Proof of Theorem A]
+Fourier scaling in \eqref{eq:pair} gives
+\[
+ q^n\int F(qe^h x)\dd T(x)
+ =\int e^{-nh}\wh F(e^{-h}\xi/q)\dd\Gamma(\xi).
+\]
+Average against $e^{-h}\dd h$ on $[0,\infty)$. For $\xi\ne0$ the resulting multiplier is
+\[
+ \int_0^1 u^n\wh F(u\xi/q)\dd u
+ =(q/|\xi|)^{n+1}\int_0^{|\xi|/q}t^n\wh F(t)\dd t\ge0.
+\]
+With absolute values inside, Schwartz decay bounds it by $O_{n,F,q}((1+|\xi|)^{-n-1})$, integrable because translation boundedness gives shell mass $O_n((1+j')^{n-1})$ on shells of unit width by cube covering. This justifies Fubini. The value at zero is $\wh F(0)/(n+1)$. By positivity of $\Gamma$, \eqref{eq:physical} and Lemma~\ref{lem:saddle},
+$\Gamma(\{0\})\le Cn^{3/2}K_n e^{-\eta_{\rm raw} n}$.
+
+Since $1/\rho\le\diag=c_n^n\Gamma(\{0\})$, taking the supremum gives
+\[
+ W_n\le Cn^{3/2}(2c_n^n+P_n\Delta_{\LP,n})e^{-\eta_{\rm raw}n}.
+\]
+Here $P_n=O(n)$ and all constants are uniform over the processes.
+Lemma~\ref{lem:lp} therefore gives
+$\limsup n^{-1}\log(W_n/\Delta_{\LP,n})\le-\eta_{\rm raw}$,
+which proves Theorem A since $\eta_{\rm raw}>8.8560847\cdot10^{-12}$.
+\end{proof}
+
+We obtain no effective starting dimension. If one also assumes
+$\limsup\Delta_{\LP,n}^{1/n}\le s_*$, then Stirling's formula gives
+$c_n\to s_*$ and the same argument yields
+$\limsup W_n^{1/n}\le s_*e^{-\eta_{\rm raw}}$.
+
+\subsection{A consequence for Parseval sampling}\label{sec:sampling}
+We give the precise correspondence for balls, so that applying Theorem A to exponential frames requires no further equivalence theorem. Compare Huang I \cite[Theorem 1.1 and Propositions 2.2, 3.4]{HI} and Huang II \cite[Section 2]{HII}.
+
+Let $S=B_{R/2}$ have volume $V$. A sampling set consists of distinct locally finite sites $\Lambda$ and positive weights $w_x$ with
+\begin{equation}\label{eq:parseval}
+ \sum_{x\in\Lambda}w_x|\wh f(x)|^2=\|f\|_2^2
+ \quad (f\in L^2(S)),
+\end{equation}
+where $f$ is extended by zero. Write $D_S(1)$ for the infimum over such sets of
+\[
+ D_-(\Lambda)=\liminf_{L\to\infty}\inf_y
+ L^{-n}\#(\Lambda\cap(y+[0,L)^n)).
+\]
+Using open cubes gives the same value by sandwiching between concentric cubes of sides $L-1$ and $L+1$. This class is nonempty by extending to a containing cube and using its Fourier basis.
+
+\begin{proposition}
+The relative redundancy $D_S(1)/V$ equals $1/W_n$. For $V=1$ the corresponding covariogram relaxation equals $1/\Delta_{\LP,n}$. Hence in all sufficiently large dimensions the redundancy exceeds or equals $\exp(8.8560847\cdot10^{-12}n)$ times that relaxation.
+\end{proposition}
+\begin{proof}
+Normalize a process to mass intensity one and gap $R$ by scaling. For smooth $f$ compactly supported in $S$, the Fourier transform of $|\wh f|^2$ is supported in $B_R$. The variance identity gives \eqref{eq:parseval} almost surely by Plancherel. Intersect these events over a countable dense linear family over $\mathbb Q[i]$. The sampling isometry extends to all $L^2(S)$ and agrees coordinatewise with Fourier evaluation since $\|\wh f\|_\infty\le\sqrt V\|f\|_2$. By Fatou the expected lower limit of normalized counts in the cubes $[0,j')^n$ along positive integers is at most $\rho$. Some such realization has $D_-\le\rho$, proving $W_n\le V/D_S(1)$.
+
+For the reverse direction take a sampling measure $\sigma$ of finite lower density $d_\Lambda$. There is a deterministic mass bound on every unit cube. Indeed a smooth bump supported in $S$ with nonzero integral has transform bounded below in modulus near zero. Modulating the bump and using \eqref{eq:parseval} bounds the mass of every translate of this neighborhood. Finitely many cover a cube. In particular local second moments will be bounded as well.
+
+Take cubes of sides $L_j\to\infty$ whose counts divided by volume approach $d_\Lambda$, and choose a uniform translation center in each concentric cube of side $L_j-2\sqrt{L_j}$. Translate $\sigma$ by the negative center. These laws have a weakly converging subsequence in the vague topology. Indeed bounds on all open unit cubes are closed under vague limits by lower semicontinuity, and give compactness by diagonal extraction on countably many dense continuous tests on compact cubes and positive measure representation. This compact space is metrizable by the same tests, so the extraction applies also to probability laws on it. The limiting random measure is stationary because any fixed translation changes the averaging cube by a vanishing relative symmetric difference.
+
+For bounded open $U$ the support count in $U$ is lower semicontinuous, since any finite selection of support points has disjoint open neighborhoods in $U$ of positive mass which persist under vague convergence. Its expectation in the limit is thus at most the lower limit of the averaged counts. Each original site contributes at most $|U|$ to their unnormalized integral over centers, and for large $j$ only sites in the original cube contribute. Dividing by the inner volume gives expected count at most $d_\Lambda|U|$ in the limit. An exhaustion gives locally finite support almost surely, hence atomicity.
+
+The uniform cube bound makes Schwartz evaluation continuous by summing tails over cubes. Thus \eqref{eq:parseval} passes to the limit for smooth compactly supported functions, then for all functions by the countable argument above. Expectation and Plancherel force mass intensity one. Every site weight is at most $1/V$ by testing the normalized exponential at that site. Thus the site intensity belongs to $[V,d_\Lambda]$.
+Finally polarization gives zero variance for $\psi=\wh f\,\overline{\wh g}$ with smooth $f,g$ supported in $S$. For each $\xi_0\in B_R$ choose $f(t)=h(t+\xi_0/2)$ and $g(t)=h(t-\xi_0/2)$ using a sufficiently small nonzero smooth bump centered at zero. Then
+$\wh\psi(\xi_0)=\int f(t)\overline{g(t+\xi_0)}\dd t=\|h\|_2^2$.
+Positivity of the centered spectrum forces it to vanish near $\xi_0$, including when $\xi_0=0$. This proves $W_n\ge V/d_\Lambda$ and hence the equality.
+
+For $V=1$ the relaxation is the supremum of $\wh P(0)/P(0)$ over real even Schwartz $P$ with $\wh P\ge0$, $\wh P(0)>0$ and $P(x)\le|S\cap(S+x)|$. Replacing the last condition by $P\le0$ outside $B_R$ leaves the same supremum. Indeed for $0<\theta<1$ the positive part of $P(x/\theta)$ is supported on $\overline B_{\theta R}$ where the continuous covariogram has positive minimum. A small positive multiple is feasible, and the ratio changes by $\theta^n\to1$. Scaling $f(x)=R^nP(Rx)/\wh P(0)$ identifies the relaxed sign problem in both directions with the defining problem for $I_n$. Since $v_nR^n=2^n$, this gives the asserted reciprocal. Apply Theorem A.
+\end{proof}
+
+\section{The midpoint problem}\label{sec:mid}
+We return to the unit circle. In this section $M=\sup_{\operatorname{supp}\sigma}G_1*\sigma$ unless an ambient bound is specified, and $N$ is the mass of $\sigma$. The distinction is important.
+\subsection{A conditional trace estimate at \texorpdfstring{$d=2.4$}{d=2.4}}
+\begin{proposition}
+For finite positive $\sigma$ of mass $N$ and $d\ge12/5$,
+\[
+ A_0^{n/4}|E_{z_0}(\sigma)|\le N\sup_{\R^n}(G_1*\sigma).
+\]
+Thus a prescribed ambient bound $M$ gives the right hand side $MN$. For lattices this gives a lossless theta comparison.
+\end{proposition}
+\begin{proof}
+For $a,b>0$, $c'>a+b$ we first show
+\begin{align*}
+ \int G_a(U)G_b(P)G_{c'}(V)\dd\sigma^4
+ &\le\iint G_{c'/4}(x-z)
+ (G_a*\sigma)(m_0)(G_b*\sigma)(m_0)\dd\sigma(x)\dd\sigma(z),
+\end{align*}
+where $m_0=(x+z)/2$. Put $C'=c'-a$ and use the Hilbert--Schmidt kernels
+$F(x,y)=G_{a/2}(x-y)$, $A_T(x,y)=G_{C'/2}(x-y-T)$ on $L^2(\sigma)$. The left integral equals the integral of $\tr(FA_TFA_T^*)$ against
+$(C'^2/(C'-b))^mG_{bC'/(C'-b)}(T)\dd T$. Indeed the two $F$ factors give $G_a(U)G_a(V)$ and the two translated factors give $G_{C'}(P-T)G_{C'}(V)$, whose first factor integrates to $G_b(P)$ with this weight.
+Cauchy--Schwarz bounds the trace by the mean of the squared Hilbert--Schmidt norms of $FA_T$ and $A_TF$, equal after integration by $T\mapsto-T$. In the former square the middle variables $y,z$ give by the parallelogram law
+$G_{c'/4}(y-z)G_a(x-(y+z)/2)G_{C'}((y+z)/2-v-T)$ with outer variables $x,v$. Integrating $T,x,v$ gives the claimed right side.
+
+Now let $M$ denote the ambient supremum. For $0<r\le1$ the normalized $r^mG_r$ is $G_1$ convolved with a probability measure by addition of Gaussian variances. Hence $r^mG_r*\sigma\le M$. If $a,b\le1$, $c'\ge4$, the trace bound is at most $(ab)^{-m}M^3N$. In \eqref{eq:walsh} take $t=1$ and include the outer factors. After absolute values we obtain exactly the left integral with $a=\ell$, $b=1$, $c'=2d-1+\ell\ge4$, the last condition equivalent to $d+\sqrt{1+d^2}\ge5$. This bounds $\|\mathcal H\|_2^2$ by $\ell^{-m}M^3N$. Use \eqref{eq:mixedid} as in the proof of Proposition~\ref{prop:gram}, with both measures $\sigma$.
+For lattice boxes the full lattice potential bounds the ambient supremum and is maximal at zero since its Fourier series has nonnegative Gaussian coefficients by periodization. The energy per point tends to that same maximum by the box limit of Section~\ref{sec:packets}.
+\end{proof}
+For a nonzero finite measure equality $M=E_1(\sigma)/N$ with the ambient supremum forces a single atom. The continuous potential equals its maximum on the support by averaging. The support is compact since the potential vanishes at infinity. Integrating its zero gradient there against $x\dd\sigma(x)$ and symmetrizing gives
+$0=-\pi\iint |x-y|^2G_1(x-y)\dd\sigma(x)\dd\sigma(y)$.
+Even two equal unit masses with $G_1(x-y)=1/2$ have potential $3/2$ on their support and $2^{3/4}$ at the midpoint. The trace argument therefore does not yield a universal threshold of $2.4$.
+
+Call the two sides of the trace inequality $I,J$ and write $c=c'$ locally. Return to the support bound $M$. The question is whether
+\begin{equation}\label{eq:mid}
+ J\le(ab)^{-m}M^3N\qquad(a=\ell,\ b=1,\ c=2d-1+a).
+\end{equation}
+Even the same estimate for $I$ alone would imply zero cost by the preceding $t=1$ calculation on every localized piece. Neither estimate is used above.
+
+Writing $d\lambda(T)$ for the translation weight, cyclicity and expansion give
+\[
+ I=\int\|F^{1/2}A_TF^{1/2}\|_{\rm HS}^2\dd\lambda(T),\qquad
+ J-I=\tfrac12\int\|FA_T-A_TF\|_{\rm HS}^2\dd\lambda(T).
+\]
+Here $F$ is positive by Fourier transformation. For finite atomic support with two or more sites the difference is strict. Equality would give commutation for every $T$ by continuity. The translates at distinct difference vectors are linearly independent by division by the common Gaussian and restriction to a generic line. The difference of the two extreme sites for a generic linear functional occurs only once. Thus $F$ would commute with the corresponding matrix unit in the normalized site basis, impossible since its entries are positive. For $a,b,c>0$, on expanding Lebesgue cubes both $I/(M^3N)$ and $J/(M^3N)$ tend to $(4/(abc))^m$. Indeed $M\to1$ and the normalized intersection of fixed translates tends to one. Fix one site and integrate the other three by dominated convergence. For $I$ the map to $(U,P,V)$ has determinant of absolute value $1/2$ per coordinate, and for $J$ the factor comes from $c/4$. Thus no uniform fractional gain follows. Both bounds fail for $c<4$, equivalently $0<d<2.4$ in \eqref{eq:mid}.
+
+The narrow factor cannot be estimated separately. For two unit atoms with $G_1(x-z)=g$ at their separation, the ratio
+\[
+ \frac{\iint G_{c/4}(x-z)(G_1*\sigma)((x+z)/2)\dd\sigma(x)\dd\sigma(z)}{M^2N}
+ =\frac{1+g+2g^{(c+1)/4}}{(1+g)^2}
+\]
+exceeds one at $g=1/4$ whenever
+$c<4\log(5/32)/\log(1/4)-1=4.35614381022527\ldots$.
+This includes $s=5.10$ and leaves the full product in \eqref{eq:mid} open.
+
+\subsection{Discarding the Fourier phases}
+In the range $2.476\le d\le2.586$, $(c-a)/2>1$ allows the translated operator estimate $\|A_T\|\le M$ by Fourier Cauchy--Schwarz and the unshifted row bound. Bounding the squared norm by $\|A_T\|^2\|F\|_{\rm HS}^2$ then costs the total translation mass $((c-a)/b)^m$, where $m=n/2$. The resulting bound is too large. To see a related obstruction let $B$ have the three rows taking the four sites to $U,P,V$ in Section~\ref{sec:packets}, namely
+\[
+ B=\tfrac12\begin{pmatrix}1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1\end{pmatrix},
+ \qquad Q_0=\operatorname{diag}(a,b,c).
+\]
+Fourier inversion gives, with spatial identity factors implicit,
+\[
+ I=(abc)^{-m}\int e^{-\pi\xi^\top Q_0^{-1}\xi}
+ \prod_{j=1}^4\wh\sigma((B^\top\xi)_j)\dd\xi .
+\]
+\begin{proposition}
+For fixed positive $a,b,c$ even in dimension one the integral with absolute values on all four Fourier inputs has no uniform $O(M^3N)$ bound.
+\end{proposition}
+\begin{proof}
+Put masses $1+\epsilon_j$ on $1,\ldots,J_0$ for independent symmetric random signs. Then $N\le2J_0$ and $M\le2\sum_{j\in\mathbb Z}e^{-\pi j^2}$. For almost every triple $\xi$ none of $2t_j,t_i\pm t_j$ is integral, where $t_j=(B^\top\xi)_j$ and the pair indices are distinct. The excluded set is a countable union of planes. The four Fourier values divided by $\sqrt{J_0}$ converge jointly in law to independent standard complex normals. Indeed the deterministic geometric sums are bounded at this triple, while the covariance matrix of the eight centered components tends to $I_8/2$ by geometric summation. Each real projection is a sum of independent centered variables bounded by $C/\sqrt{J_0}$, so the triangular array central limit theorem applies. The expected product of the four normalized moduli truncated at one tends to a strictly positive limit. Tonelli and Fatou on any fixed frequency ball give a positive lower limit for the expected absolute integral divided by $J_0^2$. Some realizations therefore violate every proposed uniform constant.
+\end{proof}
+\begin{remark}[Brascamp--Lieb heuristic]
+With common input exponent $p$ and Gaussian exponent $q$, scaling suggests $4/p+3/q=3$. Every three columns are independent, so H\"older over the four triples suggests the endpoint $p=4/3$, $q=\infty$. For energy control at $p=2$, putting $G_{1/2}$ into each input leaves $Q_0^{-1}-I_3/2$, with a negative eigenvalue in our range. Four energy norms would also give $(MN)^2$. This heuristic and the absolute-value obstruction leave the oscillatory integral unresolved.
+\end{remark}
+
+\section{Entropic transport and its second variation}\label{sec:transport}
+We now give an equivalent formulation of the midpoint problem in
+terms of entropy. The advantage is that the underlying measure no
+longer appears in the inequality. In this section $V$ denotes a site
+variable, independent of our earlier notation for differences. Let $\mathbb P$ be a joint law of $(X,Z,Y,V)$ on a common finite alphabet of sites in $\R^n$. Write $p_j$ for its marginals, $H$ for entropy and $D_{\rm KL}$ for relative entropy. Put
+\[
+ Q=\tfrac c4|X-Z|^2+a|Y-m_0|^2+b|V-m_0|^2,\qquad m_0=(X+Z)/2 ,
+\]
+\[
+ C_{ij}=\min_{\gamma\in\Pi(p_i,p_j)}
+ \{D_{\rm KL}(\gamma\Vert p_i\otimes p_j)+\pi\E_\gamma|x-y|^2\},\quad
+ h_j=\min_i C_{ij},\quad
+ {\rm TC}=\sum_j H(p_j)-H(\mathbb P),
+\]
+where $\Pi$ denotes couplings and the minimum defining $h_j$ includes $i=j$.
+\begin{proposition}
+For fixed parameters, \eqref{eq:mid} in all dimensions is equivalent to requiring, for every finite alphabet in every dimension,
+\begin{equation}\label{eq:transport}
+ \sum_j h_j-\max_j h_j-{\rm TC}-\pi\E Q\le -m\log(ab).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Normalize $M=1$ and first take finite support. For any coupling, log sum in each row of the Gaussian matrix gives
+\[
+ H_\sigma(p_j):=\sum_y p_j(y)\log(\sigma(\{y\})/p_j(y))
+ \le D_{\rm KL}(\gamma\Vert p_i\otimes p_j)+\pi\E_\gamma|x-y|^2.
+\]
+Omit zero entries throughout. Thus $H_\sigma(p_j)\le h_j$, and also $H_\sigma(p_j)\le\log N$. The Gibbs variational formula writes $\log J$ as the supremum of $\sum H_\sigma(p_j)-{\rm TC}-\pi\E Q$. Use $\log N$ at an index maximizing $h_j$ and apply \eqref{eq:transport}. For general measures restrict to compact sets and approximate by atoms chosen in $\operatorname{supp}\sigma$ in each occupied cell. Uniform continuity enlarges the row bound by $o(1)$ and the integrals converge.
+
+Conversely let $\mathbb P$ be rational. For multiples $k'$ of a common denominator take all words of each of the four marginal types, giving each class total mass $e^{k'h_j}$ uniformly. Coincident classes may be combined. At a word of type $p_i$ the row contribution of class $j$ has exponential rate at most $h_j-C_{ij}\le0$. Indeed a joint type $\gamma$ occurs in proportion $\exp(-k'D_{\rm KL}(\gamma\Vert p_i\otimes p_j)+O(\log k'))$ by multinomial counting, and there are polynomially many types. Thus $M\le e^{o(k')}$, $\log N=k'\max h_j+O(1)$. Keeping just joint type $\mathbb P$ in $J$ gives rate at least $\sum h_j-{\rm TC}-\pi\E Q$ by the same count. Apply \eqref{eq:mid} in dimension $k'n$ and divide logarithms by $k'$. The costs are continuous in the marginals since the entropy expression is continuous, limits of couplings are feasible and any fixed coupling can be approximated by coupling each coordinate to its perturbed marginal with vanishing mismatch probability. Rational approximation finishes the proof.
+\end{proof}
+
+We do not know how to prove \eqref{eq:transport} in general. However,
+when $c\ge4$ one can allow the number of sites to grow exponentially
+with dimension. In fact, in dimensions greater than one it suffices
+to restrict just one conditional distribution.
+\begin{theorem}\label{thm:alphabet}
+Suppose $2.4\le d\le2.586$, $a=\ell$, $b=1$, and $c=1/a-1$.
+In every dimension $D$, \eqref{eq:transport} holds if the conditional
+support of $Y$ given $(X,Z)$ has at most $K\le5.21809^{D/2}$ sites
+for every pair of positive probability. In dimensions two through
+nine the following larger bounds on $K$ suffice.
+\begin{center}
+\begin{tabular}{crrrrrrrr}
+\toprule
+$D$&2&3&4&5&6&7&8&9\\
+\midrule
+$K$&7&18&45&110&268&632&1526&3518\\
+\bottomrule
+\end{tabular}
+\end{center}
+On the line, \eqref{eq:transport} holds whenever each of $X,Z,Y$ has marginal
+support of size at most four. These three supports may differ.
+In every case the support of $V$ is unrestricted.
+\end{theorem}
+
+\begin{proof}
+Write $m=D/2$. We have $.186<a\le.2$ and $c\ge4$. For a marginal
+$p$ write $C(p)$ for its self cost, and let $K_1$ be the matrix
+$(G_1(x_i-x_j))_{ij}$ on its positive support. The optimal coupling
+has the form $\operatorname{diag}(u)K_1\operatorname{diag}(u)$ with
+$p_i=u_i(K_1u)_i$. Indeed, mixing with the product measure rules
+out a zero entry by the entropy derivative. Lagrange multipliers
+give a row and a column factor, which can be taken equal by symmetry
+and strict convexity. Put $w_i=u_i/(K_1u)_i$. Then
+\begin{equation}\label{eq:self}
+ C(p)-H(p)=\sum_i p_i\log w_i,\qquad
+ E_1(z):=z^\top K_1z\le\sum_i z_i^2/w_i .
+\end{equation}
+The first identity follows by substitution. For the second, average
+$2(z_i/u_i)(z_j/u_j)\le(z_i/u_i)^2+(z_j/u_j)^2$ against the coupling.
+
+Fix a center $M$ and let $g_q(x)=G_{q/2}(x-M)$. For $0<q<4$ put
+\[
+ R_q=\sup_{z\ge0,\ z\ne0}\frac{(z^\top g_q)^2}{E_1(z)}
+ \le [q(1-q/4)]^{-m}.
+\]
+The bound follows by Fourier Cauchy--Schwarz, integrating
+$|\wh g_q|^2/\wh G_1$. Since $E_1(u)=1$, Jensen's inequality gives
+\[
+ C(p)-\pi q\E_p|x-M|^2
+ =2\sum_i p_i\log\frac{u_i g_q(x_i)}{p_i}\le\log R_q.
+\]
+Also $\sum_i w_i g_q(x_i)^2\le R_q$ by taking $z_i=w_i g_q(x_i)$
+in \eqref{eq:self}.
+
+First omit $X$ from the sum of costs and use the actual coupling
+for $X,Z$. Set $S=(X,Z)$ and $M=(X+Z)/2$. Coupling two copies of
+$Y$ optimally conditional on $S$ gives
+\[
+ h_Y\le C(p_Y)\le I(Y;S)+\E C(p_{Y\mid S}),
+\]
+since adjoining $S$ to the second copy can only increase mutual
+information. Use the same argument for $V$. The chain rule leaves
+$I(Y;V\mid S)$ and $\pi(c/4-1)\E|X-Z|^2$ to spare. Since
+$R_1\le(4/3)^m$, it suffices to show for each conditional law of $Y$
+that
+\begin{equation}\label{eq:radialgoal}
+ (5a)^m R_a\le3.75^m .
+\end{equation}
+No conditional independence has been assumed.
+
+For $t=.258$ and $\theta=a/(2t)$, apply H\"older's inequality to
+$g_a=G_t(\,\cdot-M)^\theta$. Using
+$(\sum z_i)^2\le K E_1(z)$ and the Fourier bound for $R_{2t}$ yields
+\[
+ R_a\le K^{1-\theta}[t(2-t)]^{-m\theta}.
+\]
+At $K=B^m$ with $B=5.21809$, the logarithm of the resulting bound on
+$(5a)^m R_a$, divided by $m$, has derivative $1/a-\log(Bt(2-t))/(2t)>0$. At $a=.2$ it is
+less than $\log 3.75$ by more than $2.26\cdot10^{-7}$.
+For the eight finite improvements we replace the Gaussian Fourier
+comparison by a polynomial times a Gaussian, keeping part of the
+diagonal separately. Appendix~\ref{app:profiles} proves
+\eqref{eq:radialgoal} for the indicated counts.
+
+On the line we use the freedom to choose which marginal to omit.
+For $q>0$ write $E_q$ for the quadratic form with entries
+$G_q(x_i-x_j)$. Suppose $E_a(z)\le R E_1(z)$ for nonnegative $z$
+on each of the three supports of $X,Z,Y$. Put $t=\min(1,(c-a)/4)$.
+We claim that it suffices to have
+\[
+ a^m(4/3)^m t^{-m}R\le1 .
+\]
+Omit $X,Z,Y$ with probabilities $1/4,1/4,1/2$, respectively,
+and use self costs for the retained marginals. Write $\mathcal R$
+for the left side of \eqref{eq:transport} minus the right side.
+By \eqref{eq:self} and the Gibbs variational inequality,
+\[
+ e^{\mathcal R}\le a^m\sum_{x,z,y,v} e^{-\pi Q}
+ (p_X w_X^3)^{1/4}(p_Z w_Z^3)^{1/4}(p_Y w_Y)^{1/2} w_V,
+\]
+where the marginal factors are evaluated at $x,z,y,v$, respectively.
+Summing over $V$ costs at most $(4/3)^m$. At fixed $y$ the remaining
+kernel is at most $G_t(x-z)g_a(x)g_a(z)$ with center $y$, by the
+parallelogram identity.
+
+Apply Cauchy--Schwarz to the positive definite kernel $G_t$ on
+the two endpoints and use $E_t\le t^{-m}E_1$ by Fourier comparison.
+By \eqref{eq:self} the result is at most
+\[
+ t^{-m}\sqrt{B_X(y)B_Z(y)},\qquad
+ B_X(y)=\sum_x\sqrt{p_X(x)w_X(x)}G_a(x-y),
+\]
+with $B_Z$ defined similarly. Summing against $\sqrt{p_Yw_Y}$ and
+applying Cauchy--Schwarz once more leaves two bilinear forms for
+$G_a$. Each is at most $R$ by positive definiteness, the assumed
+comparison, and $E_1(\sqrt{pw})\le1$. This proves the claim.
+
+Appendix~\ref{app:profiles} proves the comparison with $R=1.885$
+at $a=.2$. For smaller $a$, H\"older gives
+$R=1.885^{5a}4^{1-5a}$. Now $t\ge.95+3(.2-a)$ by differentiation
+before truncation, since the right side stays below one. As $.2-a$
+increases, $\log R$ has slope less than $3.8$, while
+$\log\sqrt{.75(.95+3(.2-a))/a}$ has slope at least four.
+The strict inequality at $.2$ thus suffices.
+\end{proof}
+
+For a common alphabet of the indicated size this proves the
+corresponding bound on $J$ by the forward implication above. It
+does not reduce the general problem to finite supports of bounded size.
+
+\subsection{Large boxes and Fourier modes}
+Keep the parameters of Theorem~\ref{thm:alphabet}. To understand
+what happens for large supports, we examine the case of a continuous
+distribution. Take the joint density
+proportional to $\exp(-\pi Q+\sum b_i)$, where $b_i$ is a function
+of the $i$th variable only. Write $Z_b$ for its normalizing integral.
+The residual in \eqref{eq:transport}, with the right side subtracted,
+becomes
+\begin{equation}\label{eq:gibbs}
+ \log Z_b-\sum_i\int p_i b_i+\sum_i\int p_i\log p_i+
+ m\log a+\min_{\mathcal E}\sum_{(i,j)\in\mathcal E} C_{ij}.
+\end{equation}
+Here $\mathcal E$ chooses three distinct targets $j$ and one source
+$i$ for each, possibly $j$ itself. We use relative entropy in the
+definition of each cost also for continuous distributions.
+
+\begin{proposition}\label{prop:bulk}
+For zero tilts in a cube of side $L$ in $\R^D$, the residual tends
+to $(D/2)\log(4/c)$ as $L\to\infty$. In the translation invariant
+periodic model at $d=2.40$, every nonzero finite combination of
+nonconstant Fourier modes of the four tilts has strictly negative
+second variation at uniformity.
+\end{proposition}
+
+\begin{proof}
+Fix one endpoint and integrate the three differences. Dominated
+convergence gives $Z_0/L^D\to(4/(ac))^m$. After rescaling to the unit
+cube the marginals are uniformly bounded and tend to one uniformly
+on compact subsets of the interior. Their differential entropies
+are therefore $D\log L+o(1)$. Every cross cost is at least the
+entropy of either marginal, by conditional relative entropy against
+the translated probability density $G_1$. Each self cost is at most
+$D\log L+o(1)$, as we show in Appendix~\ref{app:profiles}. Substitution
+in \eqref{eq:gibbs} proves the limit.
+
+To study a fixed frequency, take a flat torus and sum the Gaussian
+kernels over relative lifts, fixing one endpoint for the joint
+kernel. In each cost use minus the logarithm of the periodized pair
+kernel in place of the quadratic cost. We use Lebesgue measure on
+a fundamental domain. At zero tilt the marginals are uniform, and
+every choice of edges has zero first variation. Normalize a real
+nonconstant Fourier mode to have mean square one. Put
+$k=e^{-\pi|\omega|^2}$ for its pair multiplier, let $b$ be the vector
+of its four amplitudes, and let $S$ be the correlation matrix of
+the four copies of the mode. The independent differences
+$X-Z,Y-M,V-M$ give diagonal entries one and
+\[
+ S_{XZ}=k^{4/c},\quad S_{XV}=S_{ZV}=k^{1+1/c},\quad
+ S_{XY}=S_{ZY}=k^{1/a+1/c},\quad S_{VY}=k^{1+1/a}.
+\]
+The joint density is positive everywhere, so $S$ is positive definite.
+
+In units of uniform density the marginal increment is $u=Sb$.
+Differentiation of \eqref{eq:gibbs} for fixed edges gives
+\[
+ -b^\top Sb+\|u\|^2+
+ \sum_{(i,j)\in\mathcal E}
+ \frac{k^2(u_i^2+u_j^2)-2ku_i u_j}{1-k^2}.
+\]
+Indeed the normalizing integral and linear tilt terms together give
+$-b^\top Sb$, and the entropy terms give $\|u\|^2$. For an edge,
+differentiate the two marginal equations for the scaling factors.
+The increments of their logarithms solve the system with diagonal
+entries one and off-diagonal entries $k$. Inverting and subtracting
+the two marginal entropy forms gives the displayed summand, with
+both arguments included for a self edge. Differentiation is justified
+by the implicit function theorem on continuous functions modulo the
+constant scaling ambiguity. The normalized convolution contracts
+mean-zero functions in the supremum norm since its kernel has a
+positive minimum on the torus.
+
+For several modes we sum before minimizing over edges, by orthogonality
+and equality of all first derivatives. An upper bound is obtained by
+averaging the four omissions with self edges. Its eigenvalues are
+\[
+ s\left[\left(1-\frac{3k}{2(1+k)}\right)s-1\right]
+\]
+for eigenvalues $s$ of $S$. At $d=2.40$ we have $a=1/5$ and $c=4$.
+The endpoint difference has eigenvalue $1-k$. On the remaining
+subspace, in the basis $(e_X+e_Z,e_V,e_Y)$ and with $t=k^{1/4}$,
+the matrix of the quadratic form $2(1+k)I-(2-k)S$ is
+\[
+ \begin{pmatrix}
+ 2t^4+2t^8 & -2(2-t^4)t^5 & -2(2-t^4)t^{21}\\
+ -2(2-t^4)t^5 &3t^4 &-(2-t^4)t^{24}\\
+ -2(2-t^4)t^{21} &-(2-t^4)t^{24}&3t^4
+ \end{pmatrix}.
+\]
+The factors of two in the first row and column come from adding
+the two endpoints. Each leading minor is positive for $0<t<1$
+by the integer calculation in Appendix~\ref{app:profiles}. Thus
+the averaged form is negative definite on each mode, which proves
+the assertion for the minimum.
+\end{proof}
+
+This is a statement about fixed Fourier directions. It gives neither
+a uniform spectral gap nor a sign for every finite box. Indeed if
+$c>4$, tilting both endpoints equally gives a positive second variation
+at sufficiently high frequency. The first two terms then sum to
+$2k^{4/c}+O(k^{8/c}+k^{2+2/c})$, while each edge contributes $O(k)$.
+The limiting residual at zero tilt is already strictly negative in
+this case.
+
+\section{Limitations of Gaussian comparisons}\label{sec:limits}
+We return to the choices made in Section~\ref{sec:gram}. The loss
+there is small, and one might wonder whether a better choice of
+widths could eliminate it. We first study this question for scalar
+widths and then allow matrices.
+\subsection{How much can the scalar comparison save?}
+Here $r=1$. Suppress the subscripts on $w_p,j_p,R_p,e_p,H_p,\alpha_p,\beta_p$.
+We allow $x,R,e,p$ to vary freely subject to
+\begin{gather*}
+ p\ge0,\quad 0<f=\ell-jx-p\le1,\quad 0<\ell+x\le1,\quad R>0,\\
+ 0<t<w,\qquad (w-t)p\ge wt(R-j)^2,\qquad \beta>|\alpha|.
+\end{gather*}
+The matched widths are $t_m=1-e+1/(4H)$ and $D'=2H/R^2+t/2$ with $t=t_m$. We even allow $t\ge t_m$, $D'\ge2H/R^2+t/2$ at the same charge \eqref{eq:cost}, evaluated by its logarithmic formula.
+
+\begin{proposition}\label{prop:scalar}
+For $2.40\le d<d_*$ the charge of every such comparison exceeds $\Lfix(d)/2$. At $d_*$ the minimum is zero. The minimum active curvature at $d_*$, interpreted as $\liminf_{d\uparrow d_*}2L/(d-d_*)^2$, is $.22690075555182480$ to the precision shown.
+\end{proposition}
+\begin{proof}
+We first give the finite estimate. Suppose $L\le\Lfix/2$ and write $q=\sqrt{4L}$. By \eqref{eq:divided} and the interval calculation, $4\Lfix\le .49z^2$, $0<z<.184$, so $q<.092$. Set
+\[
+ u_1=|x|/\ell,\quad u_2=\sqrt{(\ell+x)p}/\ell,\quad
+ u_3=\sqrt{\log(1+h(f)e^2)},\quad u_4=|\gamma|,\qquad \gamma=\alpha/\beta.
+\]
+The deficit $\ell^2-(\ell+x)f=j(1+\ell/d)x^2+(\ell+x)p$ has first coefficient $(d+\ell)/(d-x)>1$. Hence $\sum u_i^2\le q^2$ by $-\log(1-v)\ge v$. Since $\ell\le.2$, we have $w>2.38$, $j=1+x/w<1.01$, $f<.22$, $h(f)>.97$. Thus $H=h(f)e^{-u_3^2}>.96$ and $|e|\le1.04u_3$ by $e^{q^2}<1.01$, giving $1.15<t_m<1.36$.
+Put
+\[
+ P_0=.2/(1-.092),\qquad B_0=\sqrt{P_0/1.15},\qquad
+ R_+=1+.092(B_0+.2/2.38).
+\]
+The definition of $u_2$ gives $p\le P_0u_2^2$. The determinant gives $p\ge t_m(R-j)^2$, so $|1-R|\le B_0u_2+.2u_1/2.38$ and $2-R_+\le R\le R_+$.
+
+Since $1\pm\gamma>0$,
+\[
+ dj+p=R^2[D'(1-\gamma)+t\gamma]
+ \ge2H(1-\gamma)+t_m R^2(1+\gamma)/2.
+\]
+Use $dj=d+jx$ and write $\phi(H)=2H+1/(8H)$. Subtraction gives
+\begin{align*}
+ z\le{}&jx+p+\phi(h(\ell))-\phi(h(f))+\phi(h(f))-\phi(H)\\
+ &+e/2+t_m(1-R^2)/2+\gamma(2H-t_mR^2/2).
+\end{align*}
+The first terms through $-\phi(h(f))$ total at most $|jx+p|$, since $\ell-f=jx+p$ and $-1<(\phi\circ h)'<0$ between $f$ and $\ell$. The next difference is at most $2u_3^2$. The multiplier of $\gamma$ is positive by $2(.96)>1.36R_+^2/2$. Thus $z\le\sum k_i u_i$ with
+\begin{align*}
+ k_1&=.2(1.01+1.36(1+R_+)/(2\cdot2.38)),&
+ k_2&=.092P_0+1.36B_0(1+R_+)/2,\\
+ k_3&=.52+2.02(.092),& k_4&=2-1.15(2-R_+)^2/2.
+\end{align*}
+Their Euclidean norm is $1.78427119655\ldots<1.785$. Hence $z\le1.785\sqrt{.245}\,z<z$. At the endpoint $x=e=p=0$, $R=1$ gives equality with zero.
+
+For the local calculation evaluate $\ell,h=h(\ell),T=T(\ell),d=d_*$ at the join and write
+\begin{align*}
+ v&=d-T,\quad g=(2-1/(8h^2))(1-2/(2-\ell)^2)/4,\quad
+ \mu=1-g\ell/\sqrt{1+d^2},\\
+ A&=(1+\ell/d)/\ell^2,\quad B_u=ud/((d-u)\ell),\quad X=1-g-T/d .
+\end{align*}
+Here $\mu=-z_d$. Write $a,b,c$ for the limiting values of $x/z,(1-R)/z,e/z$, and $y=b+a/d$. For matched widths and tight displacement $p=t_0w(R-j)^2/(w-t_0)$, $t_0\to u\in[T,d)$, one has $p/z^2\to\ell B_u y^2$. Also $\alpha R^2/z\to1-Xa-Ty-c/2$ and $\beta R^2\to v$. Expanding the three logarithms therefore gives curvature
+\[
+ \frac{\mu^2}{2}\left(Aa^2+B_u y^2+hc^2+
+ \frac{(1-Xa-Ty-c/2)^2}{v^2}\right).
+\]
+For free $p$ the determinant gives at least the displacement term with $B=B_T$. Completing the square with $D_c=v^2+X^2/A+T^2/B+1/(4h)$ gives the exact minimum
+\[
+ \frac{\mu^2}{2D_c},\qquad
+ (a,y,c)=D_c^{-1}(X/A,T/B,1/(2h)).
+\]
+Indeed the residual is $v^2/D_c$ and the Hessian is positive definite. The directions are feasible near the join using $t_0=T(f_0)-e+e^2/4$.
+
+For completeness, bounded $L/z^2$ gives $x,e,\gamma=O(z)$, $p=O(z^2)$ and $R-j=O(z)$ by the small-$q$ estimates above. Extract limits along a sequence realizing the lower limit. Put $J_0=(dj+p)/R^2>t$, where the strict inequality follows from $\beta>\alpha$. Minimize $\gamma=1-(J_0-t)/(D'-t)$ first in $D'$. At the lower endpoint the denominator is positive near the join since $t<J_0\to d_*$. There the derivative in $t$ is
+$(4H/R^2-J_0)/(2(2H/R^2-t/2)^2)>0$.
+Thus the positive part of the linear residual still gives a lower bound when squared. Convexity and the strictly positive residual at the minimizer leave the minimum unchanged.
+\end{proof}
+
+The fixed curvature is $.22690248717290766$ to the displayed precision. The removable fraction is $7.631565\ldots$ parts per million, below $7.632$. The variable curvature $.2269007555518959\ldots$ exceeds the minimum by about $3.13\cdot10^{-13}$ in relative terms. These statements concern a scalar comparison. They give no lower bound on the best possible cost of \eqref{eq:pack}.
+
+\begin{remark}
+Even if one grants the same triangular charge in each eigendirection, a matched symmetric quadratic phase on the majorizing feature cannot help in this family. For eigenvalue $l$ the phase $\exp(i\pi l A^2/2)$ shears $P$ by $K(p_1-q_1)$ with $K=lR/2$. Matching the cross covariance leaves $t=t_*-K^2/H$, where a star denotes removal of the phase. With $u=K^2/(2H)$ the changes in $(\alpha,\beta)$ are $(-u,u)$. The two real precisions in the coefficient integral, scaled by $\beta$, have off-diagonal magnitude $|l|$. Thus
+\[
+ \beta^2-\alpha^2-l^2=\beta_*^2-\alpha_*^2-2J_0u .
+\]
+The determinant decreases and the linear penalty has unchanged numerator $B_p^2(\beta+\alpha)$. Removing the phase restores a positive precision since $\alpha_*+\beta_*>0$ and the determinant increases. This conditional comparison leaves joint estimates for mixtures open.
+\end{remark}
+
+\subsection{Mixing two or three coordinates}
+What if the Gaussian comparisons mix coordinates? We describe a
+necessary test that allows noncommuting matrices and even some
+unused precision. Let $k=2$ or $3$ be the block size, and let
+$L_{\rm old}=\Lfix$ denote the scalar loss for the fixed parameters
+of Section~\ref{sec:gram}. In this subsection all matrices are real
+of order $k$. For symmetric $X$ and $P\succeq0$ put
+\[
+ W=dI-X\succ0,\quad J=dW^{-1},\quad
+ F=\ell I-JX-P\succ0,\qquad \ell I+X\succ0 .
+\]
+For arbitrary $R,E$ put
+\[
+ h=h(F),\qquad H^{-1}=h^{-1}+EE^\top,\qquad
+ T=I-(E+E^\top)/2+H^{-1}/4 .
+\]
+We use functional calculus for $h$. The eigenvalues of $F$ are below
+$2\ell$ since $X\succ-\ell I$. For symmetric widths $D,t$ require
+\begin{gather*}
+ t\succeq T,\qquad R^\top(D-t/2)R\succeq2H,\qquad
+ P\succeq(R-J)^\top T(R-J),\\
+ B=R^\top(D-t)R\succ0,\qquad A=R^\top DR-dJ-P,\qquad
+ -I\prec\Gamma=B^{-1/2}AB^{-1/2}\prec I.
+\end{gather*}
+We measure loss per coordinate by
+\[
+ 4L=\frac1k\log\frac{\ell^{2k}\det h}
+ {\det(\ell I+X)\det F\det H\det(I-\Gamma^2)} .
+\]
+
+To explain the test, take independent vectors $p$ and $u$ with
+covariance parameters $I$ and $h^{-1}$, respectively. For the pair
+$p,(I-E)p+u$, the half-sum and difference have covariances $T$ and
+$H^{-1}$. Interchanging the pair reverses the mixed covariance.
+We grant the determinant factor $\det h/\det H$ even with spare
+precision. At frequency zero, whitening by $B$ and diagonalizing
+$\Gamma$ gives the product of the scalar feature costs, since
+$JWJ=dJ$. Testing the diagonal comparison at frequency $Ju$ along
+multiples of $u$ forces $P\succeq(R-J)^\top t(R-J)$, which implies
+the weaker test above. We need no assertion that these conditions
+suffice for a Gaussian comparison.
+
+\begin{proposition}
+For $2.4\le d<d_*$ every such block has $L>.56L_{\rm old}$.
+\end{proposition}
+\begin{proof}
+Use normalized trace and the corresponding Frobenius norm. Suppose
+$L\le.56L_{\rm old}$ and set
+\[
+ (u_1,u_2,u_3,u_4)=
+ \left(\frac{\|X\|}{\ell},
+ \frac{\sqrt{\tr((\ell I+X)P)}}{\ell},
+ \sqrt{\frac1k\log\frac{\det h}{\det H}},\|\Gamma\|\right).
+\]
+Writing $C=(\ell I+X)^{1/2}$, we have
+$\ell^2I-CFC=(1+\ell/d)JX^2+CPC$. The coefficient of $X^2$
+dominates $I$. Thus $-\log(1-x)\ge x$ gives
+\[
+ \sum u_i^2\le4L\le.56(.49)z^2<q^2,\qquad q=.097,
+ \qquad \sqrt k q<s=.169 ,
+\]
+where $z=D_0(d)-d$ and we used the bound on the fixed loss in the
+proof of Proposition~\ref{prop:scalar}.
+
+Put $\ell_0=.2$, $w=2.4-\ell_0s$, $j=2.4/w$, and $p=\ell_0/(1-s)$.
+Then $\|J\|_{\rm op}\le j$, $\tr P\le p u_2^2$, and
+$F\preceq\ell_0(1+sj)I\prec.24I$. Hence $.97I\prec h\preceq I$.
+The eigenvalues of $Y=I+h^{1/2}EE^\top h^{1/2}$ have logarithms
+at most $ku_3^2<s^2$. It follows that $H\succeq e^{-s^2}h\succ.94I$
+and $\|E\|\le1.03u_3$, by monotonicity of $(e^x-1)/x$. Thus
+$t_-I\preceq T\preceq t_+I$ for
+\[
+ t_-=1.25-1.03s,\qquad t_+=1+1.03s+1/(4\cdot.94).
+\]
+Taking traces in the diagonal test and using $J-I=W^{-1}X$ gives
+\[
+ \|R-I\|\le\sqrt{p/t_-}\,u_2+\ell_0u_1/w,\qquad
+ \|R-I\|_{\rm op}\le r-1=s\sqrt{p/t_-+(\ell_0/w)^2}<.09 .
+\]
+
+Let $B_0=2H-R^\top TR/2$. Cyclicity gives
+\[
+ \tr(dJ+P)\ge\tr(2H+R^\top TR/2)-\tr(\Gamma B_0).
+\]
+Indeed for $U=R^\top(t-T)R$ and $V=R^\top(D-t/2)R-2H$ the
+discarded trace is $\tr((I+\Gamma)U/2+(I-\Gamma)V)\ge0$.
+The eigenvalues of $B_0$ lie between $2(.94)-r^2t_+/2>0$ and
+$2-t_-(2-r)^2/2$ by the bounds on the singular values of $R$.
+
+Subtract this inequality from $z+d=\phi(h(\ell))+1/2$ with
+$\phi(x)=2x+1/(8x)$. Since $dJ=dI+JX$, the terms involving $F$
+are bounded using
+\[
+ \tr(\ell I-F+\phi(h(\ell))I-\phi(h(F)))\le j\ell_0 u_1+p u_2^2.
+\]
+Indeed $x+\phi(h(x))$ is $1$-Lipschitz on $[0,.24]$, so we may use
+the normalized trace norm of $JX+P$. Also
+$\tr(\phi(h)-\phi(H))\le2\tr(h-H)\le2u_3^2$ since
+$I-Y^{-1}\preceq\log Y$.
+Expanding $R^\top TR-T$ in two differences bounds its normalized
+trace in modulus by $t_+(1+r)\|R-I\|$. Trace Cauchy--Schwarz now
+gives $z\le K\cdot u$, where
+\begin{align*}
+ K_1&=\ell_0j+t_+(1+r)\ell_0/(2w),&
+ K_2&=qp+t_+(1+r)\sqrt{p/t_-}/2,\\
+ K_3&=1.03/2+2q,& K_4&=2-t_-(2-r)^2/2 .
+\end{align*}
+But $.56(.49)|K|^2<1$ by the scalar checks in
+Appendix~\ref{app:cert}, a contradiction since $z>0$.
+\end{proof}
+The strict inequality ends at $d_*$, where the scalar loss vanishes.
+The test concerns repetitions of blocks in this model. It leaves
+open more general couplings of copies of the measure.
+
+\subsection{What the phase permits}
+At fixed frequency put $A=\xi-u$, $A'=\xi-u'$. Any positive semidefinite majorant of $G_{d/2}(A)G_{d/2}(A')$ normalized to one at $(0,0)$ has the same column at zero, by the two-by-two minors of the difference. The phase-preserving pair $G_1(P\pm V)G_{4h}(V)e^{2\pi i P\cdot U}$ has Fourier columns $G_{h+1/4}(A)e^{\pm i\pi|A|^2/2}$ by translation. At $|A|=1$ even an unequal convex mixture with total weight one and varying $h$ has zero real part. This only excludes normalized pointwise majorization.
+
+For a Gaussian exponential of degree at most two, the column fixes the pure terms. Hermitian symmetry leaves a factor $e^{\pi A^\top S A'}$ with $S$ Hermitian. Testing the difference on $\eps e_j$ and dividing by $\pi\eps^2$ gives $S\succeq0$ in the limit, also sufficient by the tensor series. Write $S=dI-T_p+iJ_p$ with $J_p$ real skew, requiring $T_p\succ0$ for Gaussian inversion. Completing the square as in \eqref{eq:walsh} gives
+\[
+ (\det T_p)^{-1/2}G_{T_p^{-1}}(P+J_p V)G_{2dI-T_p}(V)e^{2\pi iP\cdot U},
+ \qquad G_L(x)=e^{-\pi x^\top Lx}.
+\]
+Writing $H=(2dI-T_p)/4$, the covariance (we display inverse precisions, omitting the common factor $1/(2\pi)$) of the modulus in $(P,2V)$ is
+\[
+ \begin{pmatrix}T_p+J_p H^{-1}J_p^\top/4&-J_p H^{-1}/2\\
+ -H^{-1}J_p^\top/2&H^{-1}\end{pmatrix}.
+\]
+Consider specifically Fourier geometric averaging with weights $w_i>0$, $\sum w_i=1$, of triangles $G_{C_i}(p_1)G_{H_i}(q_1-R_i p_1)$ or their swaps obtained by interchanging $p_1,q_1$, $C_i\succ0$, $H_i\succeq h_{\min}I$, $h_{\min}=h_0=h(\ell)$. Require the displayed covariance to dominate the averaged covariances and charge the row estimate $\det(C_i\wedge I)^{-1/2}$ (truncate eigenvalues at one, then compare multipliers). The determinant condition for zero loss is then
+$\log\det H\ge\sum w_i(\log\det H_i+\log\det(C_i\vee I))$ by the Gaussian Fourier prefactors.
+The lower block requires $H^{-1}\succeq\sum w_i(H_i^{-1}+(I-R_i)C_i^{-1}(I-R_i)^\top)$ since $q_1-R_i p_1$ is independent of $p_1$ for the unswapped triangle and swapping reverses the difference. Concavity of $\log\det$ gives $-\log\det H\ge-\sum w_i\log\det H_i$, forcing equality throughout, $H_i=H$, $R_i=I$, $C_i\preceq I$. The zero lower difference block forces the off-diagonal difference to vanish. The triangle blocks are now $\pm H^{-1}/2$, so $J_p$ is scalar and hence zero. The upper block gives $T_p\succeq I+H^{-1}/4$. Since $4x+1+1/(4x)$ increases for $x\ge h_0$, $2dI=4H+T_p$ implies $d\ge D_0(d)$ within this scheme.
+
+\subsection{A harmonic comparison}
+For $\nu\ne0$, let $\zeta=X+iY$, $X>0$, $z=i+1/\zeta$. The function
+\[
+ U_\nu(\zeta)=m^{-1}\log |E_z(\nu)/E_1(\nu)|-\log|\zeta|
+\]
+is subharmonic by local Gaussian domination. If $X^2+Y^2\ge X$ and $X^2+(1-Y)^2\ge X$, then $\Re z,\Re(1/z)\le1$. Taking absolute values in physical space gives $|E_z|\le(\Re z)^{-m}E_1$ by multiplier comparison. In Fourier space it gives $|E_z|\le |z|^{-m}\int G_{\Re(1/z)}|\wh\nu|^2$. This integral equals $(\Re(1/z))^{-m}E_{1/\Re(1/z)}(\nu)\le(\Re(1/z))^{-m}E_1(\nu)$. Thus for $0\le Y\le1$,
+\[
+ U_\nu\le\tfrac12\log(1+(y/X)^2),\qquad y=\min(Y,1-Y).
+\]
+Call the upper bound $g$ and the closed region given by the two disk inequalities, $X\ge1/2$ and $0\le Y\le1$, $\Omega$. Put $q_1=e^{\pi(1-X+iY)}$, $R=|q_1|$, $T=.16$, $X_c=(1+T^2)^{-1}$ and $\gamma=T e^{\pi(X_c-1)}/X_c$. In the lower half take as left and lower boundaries
+\[
+ (X,Y)=(1,t)/(1+t^2)\quad(T\le t\le1),\qquad
+ Y=\gamma X^2 R\quad(X\ge X_c),
+\]
+and reflect in $Y=1/2$. The curves meet exactly. On $[X_c,1]$ the derivative of $Y^2-X(1-X)$ along the second is $2Y^2(2/X-\pi)+2X-1>0$, so the domain stays in $\Omega$. Define
+\begin{align*}
+ H_+&=\sum_{j=1}^3\left[c_j\Im\frac{q_1}{1-\alpha_jq_1^2}
+ +d_j\Re\frac{q_1^2}{1-\alpha_jq_1^2}\right],\\
+ \alpha&=(.01,.1,.3),\qquad c=(-.00172,.03294921,.0084848),\\
+ d&=(-.01284696,-.02281249,.01829318).
+\end{align*}
+The poles are outside the domain. The interval test of Appendix~\ref{app:cert} proves $H_+\ge g$ on these arcs through $X=3$ by subdivision, bounding the variation from the midpoint by the derivative times half the cell length. For $X\ge3$, $R<.0019$ and $Y<.0026$. Use $\sin(\pi Y)\ge.9999\pi Y$ and bracket the squared denominators by $(1\pm\alpha_jR^2)^2$. This gives
+\[
+ H_+/(R^2X^2)\ge.0395(.9999)\pi\gamma-.0541/9
+ >\gamma^2/2\ge g/(R^2X^2).
+\]
+The maximum principle on truncations gives $U_\nu\le H_+$ since $g,H_+$ tend uniformly to zero at infinity. At $Y=1/2$, $X=1/(2\ell)$ we have $z=z_0$, $|\zeta|^{-2}=A_0$. The harmonic cost there is $\sum(c_jR-d_jR^2)/(1+\alpha_j R^2)$.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$s$ & $B(s)$ & Harmonic cost\\\midrule
+5.10 & .000209724674 & .000301625764\\
+5.12 & .000203272469 & .000292365275\\
+5.14 & .000197018017 & .000283387825\\
+5.322 & .000148226170 & .000213324415\\\bottomrule
+\end{tabular}
+\end{center}
+At $5.10$ the achieved coefficient $A_0e^{-2H_+}\simeq.147503538548$ falls short of $A_0e^{-2B}\simeq.147530652512$ by about $.0183819\%$ relative to the achieved coefficient, or $.0183785\%$ relative to the required coefficient.
+
+\begin{proposition}\label{prop:harmonic}
+On any interpolation domain inside $\Omega$ suppose a superharmonic function has interior lower limits at least $g$ at all finite boundary points and lower limit at least zero at infinity. On the unit-circle midline at $s\ge4.9$ wherever defined, it exceeds $B(s)$.
+\end{proposition}
+\begin{proof}
+Let $\xi=X+i(1/2-Y)$. The harmonic function
+\[
+ H_-=.06\Im q_1-.027\Im\frac{q_1}{1-.3q_1^2}-.01\Re(\xi^2 q_1^2)
+\]
+satisfies $H_-\le g$ throughout $\Omega$. Both complex variables in the expression are antiholomorphic. Reflect to $Y\le1/2$. Up to $X=13/8$ the interval test certifies the sign on 1990 retained rectangles, discarding only cells excluded by $X^2+Y^2<X$ at the upper right corner, since $X\ge1/2$. Beyond that point put $p=.3R^2$. Using $\sin(\pi Y)\le\pi Y$, $\cos(2\pi Y)\ge1-2\pi^2Y^2$ and $\log(1+t)/2\ge t/(2+t)$ gives
+\begin{align*}
+ g-H_-\ge{}&[(2X^2+.25)^{-1}-.02\pi^2X^2R^2]Y^2\\
+ &-\pi R[.06-.027/(1+p)+.02XR]Y+.01R^2(X^2-.25).
+\end{align*}
+After division by $R^2$ the squared linear coefficient is below $.0141$, and four times the product of the other coefficients exceeds $.016$. For the latter use the lower bound $.04[(X^2-.25)/(2X^2+.25)-.02\pi^2X^4R^2]$. The tests at $13/8$ suffice since $XR,p,X^4R^2$ decrease thereafter. The minimum principle now gives domination of $H_-$ using the stipulated boundary limits. On the midline $H_-\ge.033R$ and
+$0<X-s/2=(1+s^2)u_s/(2(1-su_s))<.0065$. Hence
+$kH_-/u_s\ge.033k e^{\pi(1-.0065)}>1.175$ and \eqref{eq:error} concludes the proof.
+\end{proof}
+This exclusion applies to every number of modes under these obstacle data. Stronger boundary information and domains entering $X<1/2$ are outside its scope.
+
+\section{What the horizontal comparison can prove}\label{sec:model}
+We separate three questions. How much regular slope is available on horizontal cuts? How large is the corresponding cubic objective? How much can the finite Laurent estimate certify? The answers below use the fixed set of packet estimates. The radial construction of Theorem A changes both the packet estimates and the slit geometry.
+
+\subsection{Regular slope}
+Here $D=\log q^2\ge0$ denotes a dilation, independent of dimension. In $w=s-iy$, $0<y<2$, allow cuts entirely at depth one with $|s|\ge4.9$, including unequal or multiple starts. Let $P_r$ be holomorphic in the cut strip and near zero, with $P_r(0)=0$ and a uniform polynomial upper bound on its real part at the two ends. Set $\epsilon_1=C_1\tau^{3/2}$, $C_1\ge0$. On both edges, on both lips and at every finite tip require the interior upper limits to satisfy
+\begin{equation}\label{eq:data}
+ \Re P_r(s)\le0,\quad \Re P_r(s-2i)\le-D+\epsilon_1,\quad
+ \Re P_r(s-i)\le B(|s|)-L_s-D+\epsilon_1 .
+\end{equation}
+At each point permit $\Lfix(d(|s|))$, any harmonic cost from Proposition~\ref{prop:harmonic} with its domain and boundary hypotheses, or
+\[
+ L_{\rm ps}=-\tfrac14\log\left(1-
+ \frac{(D_0(d)-d)_+^2}{(D_0(d)-T_0)^2}\right).
+\]
+For the last cost use the zero branch when possible. Otherwise set $x=p=e_p=0$, $R_p=j_p=1$, $D'=D_0(d)$ and $t=T_0$ in the coefficient estimate. The cross and constant terms vanish, and the norm gives the displayed charge.
+
+\begin{proposition}\label{prop:slope}
+Under \eqref{eq:data}, writing $r_P=\partial_y\Re P_r(-iy)|_{y=0}$,
+\[
+ r_P+D/2\le R_*+\epsilon_1,\qquad
+ r_{\rm exact}:=r_P+(e^D-1)/2\le R_*+\epsilon_1+(e^D-1-D)/2 .
+\]
+The first bound is attained at $D=\epsilon_1=0$.
+\end{proposition}
+\begin{proof}
+Use $\mathcal H$ for the fixed probability at $A_f$. We claim $\Re\mathcal H\ge B-L_s$ on all allowed cuts. For $4.9\le s\le5.277$ Appendix~\ref{app:cert} gives $\Lfix,L_{\rm ps}>u_s/k\ge B$. The harmonic family is excluded throughout by Proposition~\ref{prop:harmonic}. For $5.277\le s\le s_b$ we have
+\[
+ \Lfix\le.030(s_b-s)^2,\qquad
+ L_{\rm ps}\ge.13(D_0-d)^2\ge.13(.5065)^2(s_b-s)^2
+\]
+by \eqref{eq:quad} and $1/(4(D_0-T_0)^2)>.13$. Equality at the join is allowed. Beyond it both vanish. The claim follows from the trace and truncation properties of Section~\ref{sec:profile}.
+
+Each $\Re\Psi_a$ extends superharmonically across its own cut. In the variable $\zeta=1/(ia\sinh(kw))$ the two roots $\zeta\pm\sqrt{\zeta^2-1}$ are reciprocal. Of the two, the root of modulus at most one has smaller real part since both real parts are nonnegative. The smaller harmonic value is superharmonic across the open cut by the mean inequality. Continuity and boundedness remove the isolated tips by a logarithmic barrier. Positive averaging preserves this property.
+
+Consequently
+\[
+ \Re P_r+(D/2-\epsilon_1)y-\Re\mathcal H
+ -\delta\cosh(\alpha' s)\cos(\alpha'(y-1))
+\]
+is subharmonic with nonpositive boundary upper limits for $\delta>0$, $0<\alpha'<\pi/2$. The growth hypothesis handles the remote sides by exhaustion. Let $\delta\downarrow0$ before differentiating at the common zero. This gives the first inequality, and the second follows by addition. At zero dilation and zero error take $P_r=\mathcal H$ and the two cuts starting at $\pm s(A_f)-i$.
+\end{proof}
+
+\subsection{The cubic model at zero dilation and zero error}
+Write $b=\pi^2/48$, $c_3=b/6$ as in Section~\ref{sec:jouk}. Keep just the linear and cubic terms of the Laurent gain. For $D=0$, $\epsilon_1=0$ the supremum over admissible regular parts and widths $V>0$ is
+\[
+ \sup \tfrac12(r_P V-2c_3V^3)
+ =\frac{R_*^{3/2}}{3\sqrt b}
+ <8.861127\cdot10^{-12}.
+\]
+Indeed for positive slope take $V=\sqrt{r_P/(6c_3)}$, and for nonpositive slope the supremum is zero. The rounded value $8.861127\cdot10^{-12}$ refers only to this zero-dilation, zero-error supremum. At $D=j\tau$ with the horizontal choice $\tau=5.25726226\cdot10^{-8}$, the frozen normalization $(e^D-1-D)/2$ alone lifts that model value to about $8.8618\cdot10^{-12}$. Finite assessments require a separate bound.
+
+\subsection{A finite horizontal bound}
+Suppose additionally that $P_r$ is holomorphic on the full open unit disk with $\sup_{|w|<1}|P_r(w)|\le5\tau$. Use the Laurent cancellation of \eqref{eq:cancel} for $H_0-e^Dz/k+P_r$ at width $V=v\sqrt\tau$. Let $N_+(\xi)$ denote the strictly positive powers of this unscaled series under $w=V(\xi+\xi^{-1})$. Require a continuous central contour $\mathcal P$ from $-1$ to $1$ in the closed lower half-plane with $|\xi|\le3$ avoiding zero, with finite physical image and the Gaussian estimate defined along it. Require the pointwise bound up to both endpoints, including limits along the adjoining arcs.
+
+By the exponent assessed by this scheme we mean minus one half the supremum on $\mathcal P$ of the frozen real phase per $m$,
+\begin{equation}\label{eq:assessed}
+ 1+D-e^D+\Re(N_+(\xi)-N_+(-i))+\mathcal E_{\rm disp}(\xi),
+ \qquad \mathcal E_{\rm disp}\ge0 .
+\end{equation}
+The difference follows by evaluation of \eqref{eq:cancel} at $-i$, where $w=0$. The last term includes the logarithmic correction of Section~\ref{sec:chord}. This definition allows no gain from oscillatory cancellation.
+
+\begin{theorem}\label{thm:finite}
+Assume $0<\tau\le T$, $0\le D\le D_{\max}$, $0\le C_1\le3$ and $2V\le y_{\max}<1$. Under the horizontal hypotheses of Proposition~\ref{prop:slope}, the
+assessed exponent satisfies the following bounds for paths of radius
+at most three.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$T$ & $D_{\max}$ & $y_{\max}$ & Upper bound\\\midrule
+$10^{-7}$ & $2\cdot10^{-7}$ & .0014 & $<9.032\cdot10^{-12}$\\
+$5.26\cdot10^{-8}$ & $5.26\cdot10^{-8}$ & .00102 & $<8.91\cdot10^{-12}$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{proof}
+Put $r=r_{\rm exact}$ and $A_2=b(e^D-1)+\Re[w^2]P_r$.
+The sign on the upper edge forces $\Re P_r'(0)=0$. At either endpoint the gain
+relative to $-i$, through the retained orders, is
+\[
+ rV-2c_3V^3-2A_2V^2+4b^2V^4 .
+\]
+This follows by evaluating the positive powers in \eqref{eq:cancel}.
+The fourth mode cancels because $(\pm1)^4=(-i)^4$. Endpoint continuity suffices even where the
+differential vanishes. If $r\le0$, dropping the first two terms gives
+an upper bound below $.4\cdot10^{-12}$ including the errors below.
+
+For $r>0$ the path meets $-i\rho$ for some $0<\rho\le3$.
+First suppose $\rho\le1$. The linear and base cubic gain is
+\[
+ (1-\rho)r_{\rm exact} V-c_3V^3(1-\rho)^2(2+\rho)
+ \le\frac{2(r_{\rm exact})_+^{3/2}}{3\sqrt b}
+ \sqrt{\frac{2(1-\rho)}{2+\rho}}
+\]
+by optimization in $V$. The quadratic coefficient $b(e^D-1)+[w^2]P_r$ can help by at most $5TV^2$. The quartic contributes $b^2V^4(3-4\rho^2+\rho^4)/2$. With $y=y_{\max}$, the remaining absolute coefficient sum is at most
+\[
+ E_{\max}=.32b^2y^5+\frac{20y^6}{(1-y)^2}
+ +\left(5T+\frac{4D_{\max}e^{D_{\max}}}{k}\right)\frac{y^3}{1-y}
+\]
+by the expansion in Section~\ref{sec:jouk} and Appendix~\ref{app:central}. The two evaluations cost at most twice this sum even when the physical image is large, since only positive powers remain. Discard the nonnegative expense and set
+$r_{\max}=R_*+3T^{3/2}/.9+D_{\max}^2e^{D_{\max}}/4$.
+The factor $1/.9$ also allows for the change of depth considered below. Including the frozen constant gives
+\begin{equation}\label{eq:finitecap}
+ \eta\le\frac{r_{\max}^{3/2}}{3\sqrt b}+
+ \frac12\left[\frac{D_{\max}^2e^{D_{\max}}}2+
+ \frac{3b^2}2(y/2)^4+5T(y/2)^2+2E_{\max}\right].
+\end{equation}
+
+The inner bounds in table order are below $9.030904$ and $8.908795$ in units of $10^{-12}$. For $1<\rho\le3$ the odd gain is nonpositive. Write $E(u)$ for
+$E_{\max}$ with $y$ replaced by $u$. Each degree contributes
+only positive powers after subtraction of the constant, with at
+most half the original absolute coefficient sum by symmetry.
+Consequently the exponent is at most
+\[
+ \frac12\left(\frac{D_{\max}^2 e^{D_{\max}}}{2}
+ +(5T+bD_{\max}e^{D_{\max}})(3y)^2+b^2(3y)^4/2+2E(3y)\right).
+\]
+Here $3y\le.0042$ suffices for the coefficient estimates. The two
+values are below $8.276$ and $2.241$ in units of $10^{-12}$, in
+table order. In the endpoint estimate for $r\le0$ use $2E(y)$
+together with $10TV^2+4b^2V^4$ and the same normalization.
+\end{proof}
+
+In particular the derivative bound used for each row is
+$r\le5.257263\cdot10^{-8}+3T^{3/2}/.9+D_{\max}^2e^{D_{\max}}/4$,
+with that row's values of $T$ and $D_{\max}$. The sizes of the
+parameters in Theorem A fit the smaller row, but its displaced
+slits use a different derivative estimate. Neither bound is a
+ceiling for that construction.
+
+\subsection{Two conventions for displaced cuts}
+Here we detail the change if one moves the cuts to $.9\le y\le1.1$, $|s|\ge4.9$, while retaining the unit-circle estimates. Keep the regularity, growth and boundary-limit conditions of \eqref{eq:data}. On the right put
+\[
+ X-iY=1/(z+i),\qquad \rho=|z|,\quad p=\log\rho,\qquad
+ \sigma=|y-1|,\quad f_s=e^{-k(s-5.38)_+}.
+\]
+Use the reflected definitions on the left. Replace the lip bound by
+$\Re P_r\le-\mathcal C-L(d,1)-\frac12\log(|z+i|^2/A_0)-D_{\rm lip}+\epsilon_1$
+where $d=-\Im z/\Re z$, and $L$ denotes a permitted unit-circle charge. The two choices are $D_{\rm lip}=D+(-p)_+$ and $D_{\rm lip}=\max(D,-p)$. They correspond to charging dilation separately or retaining it in the crossing factor. Neither uses the radial estimate of Section~\ref{sec:curve}.
+
+We give the variation estimates to specify the scope of this extension. With $q_1=e^{-kw}$,
+\[
+ X-iY=w/2+\frac{w(2-iw)q_1}{2(1-(1-iw)q_1)} .
+\]
+For $s\ge4$ the correction and its $y$ derivative have moduli below $.02,.05$ by $|w(2-iw)|\le s^2+2$, $|1-iw|\le1.04s$ and geometric summation. Thus $Y\in[.445,.555]$, since $Y=1/2$ at depth one. Direct substitution gives
+\[
+ d=X-Y(1-Y)/X,\quad |d_y|<.078,\quad
+ \rho^2=\frac{X^2+(1-Y)^2}{X^2+Y^2},\quad
+ |p|/2\ge\frac{.225\sigma}{1+(s/2+.02)^2}\ge.0269 f_s\sigma .
+\]
+The log bound uses $Y_y\ge.45$. The last comparison is tightest at $5.38$. By \eqref{eq:residual} on radius-$.25$ disks,
+$|\mathcal C_y|\le u_s+8(.58)(s-.25)^2u_s^2e^{k/2}<.0006 f_s$.
+The active derivatives in $d$ of $\Lfix,L_{\rm ps}$ are below $.055,.077$ in modulus on $[2.32,d_*]$ by the certificate. Both vanish for the entire band at $s\ge5.38$. Thus the unpenalized budget varies by at most $.007 f_s\sigma$. For harmonic costs the normalized midline abscissa differs from $X$ by at most $.003025/X$ by the formula for $d$. The bound $.033R$ there gives a charge above $.66u_s$, greater than $-\mathcal C$.
+
+For $s\ge5.277$ put $\zeta=1/(i\sinh kw)$ and $r=|\zeta|\le.000503e^{-k(s-5.277)}$. Each fixed mixture kernel is the real part of $(\zeta-\sqrt{\zeta^2-a^2})/(2k)$ on its chosen branch. We have $|\zeta_y|\le1.002kr$. From $p_g''\le3s^2\le2/\sqrt x$ and \eqref{eq:pp}, differentiation of the angular mean gives densities bounded by $2/\sqrt a$ and $95000$ respectively. For the second use the support $[.000446,.000475]$ after truncation and $(860000/\pi)\sqrt{1-(446/475)^2}<95000$. Therefore off the cuts
+\begin{align*}
+ |\partial_y\Re\mathcal H|
+ &\le.501\left(r+r^2\int\frac{\dd\mathcal D(a)}{\sqrt{|r^2-a^2|}}\right)\\
+ &\le.501\left(r+r^{3/2}(4\pi+190000\sqrt{.000058})\right)<.009 f_s.
+\end{align*}
+For the geometric integral scale by $r$ and invert the part above one, bounding both parts by the beta integral $\pi$. For the other use $a+r\ge r$ and $\int_I|a-r|^{-1/2}\dd a\le2\sqrt{2|I|}$. Continuity extends the variation estimate to the lips. Below $5.277$ the horizontal budget is nonpositive and the comparator nonnegative. Hence the possible excess over the comparator before charging scale is at most $.016 f_s\sigma$.
+
+Since $|z+i|^2\ge\rho A_0$, the log term costs at least $p/2$. With separate dilation, after adding $Dy/2$ there remains a penalty of at least $|p|/2$, sufficient by the preceding estimates. For dilation inside the crossing factor the penalty is at least $(|D+p|+(1-y)D)/2$. This suffices for $y\le1$ where $p\ge0$. For $y>1$ put $l=-p\ge.0538f_s\sigma$. The excess is at most
+$.298l-|D-l|/2+.05D\le.348D$. Subtract the additional harmonic barrier
+\[
+ .348D\cosh(ks)\sin(ky)/(.98\cosh(4.9k)).
+\]
+It covers the excess and its inward derivative is below $.00051D$. In both cases absorb the boundary error by $\epsilon_1 y/.9$. The proof of Proposition~\ref{prop:slope} gives in the inside convention
+\[
+ r_{\rm exact}\le R_*+.00051D+\epsilon_1/.9+(e^D-1-D)/2 .
+\]
+Thus \eqref{eq:finitecap} with $r_{\max}$ increased by $.00051D_{\max}$ gives about $9.05673$ and $8.91558$ in units of $10^{-12}$. The smaller numbers of Theorem~\ref{thm:finite} apply horizontally and with separate dilation under these assumptions.
+
+\subsection{Comparison with the lossless model}
+Set $D=\epsilon_1=0$, drop the packet loss altogether and prescribe a minimum start $s_0\ge4.9$. With $a=\sech(ks_0)$ the optimal slope is
+\[
+ R_0(s_0)=a\int_0^{\pi/2} B(s(a\cos\theta))\cos\theta\dd\theta .
+\]
+Indeed $p_g'<.02$ makes the geometric mass less than one, so add the missing atom at $a$. The trace equality and superharmonic comparison prove optimality. Substitution in \eqref{eq:objective} gives the formula and its derivative in $a^2$ is positive. The leading rate $R_0^{3/2}/(3\sqrt b)$ therefore decreases strictly with $s_0$. The certified brackets below are exclusively for this leading cubic model.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Target in units of $10^{-11}$ & Lower start & Upper start\\\midrule
+1 & 5.30802048 & 5.30802064\\
+1.2 & 5.26925655 & 5.26925671\\
+1.5 & 5.22180863 & 5.22180879\\
+2.15 & 5.14524824 & 5.14524840\\\bottomrule
+\end{tabular}
+\end{center}
+For the indicative benchmark the crossing lies in $[5.14,5.15]$, with
+\[
+ 2.47985897<d<2.47985906.
+\]
+The model gives $2.65967\cdot10^{-11}$ at $s=5.10$ and between $4.460$ and $4.503$ in units of $10^{-11}$ at $d=2.40$, using $4.988<s_0<4.990$.
+
+The calculation concerns only the cubic model with no packet loss.
+Its values do not give bounds for $W_n$.
+
+\appendix
+\section{Numerical estimates for the contour}\label{app:cert}
+The accompanying program \texttt{appendixA\_cert.py} verifies the
+finite inequalities used in the paper. It needs only the Python
+standard library. All decimal inputs are rational numbers, and
+interval endpoints are signed integers times $2^{-192}$. Division
+rounds outward, and square roots use integer square roots.
+The receipt gives the results with endpoints rounded outward for
+display. The tests compare the full intervals.
+
+For clarity, $\pi$ is computed by Machin's formula and the alternating
+arctangent series through degree 89. For the exponential we reduce
+the argument to absolute value at most $1/8$, use degree 32, and
+square back. The remainder is at most $2/(8^{33}33!)$. For sine
+and cosine at arguments of absolute value below four, the degree
+81 and 80 errors are bounded by $2\cdot4^{82}/82!$. For logarithms
+we reduce to $1\le x<2$ and use $2\operatorname{arctanh}((x-1)/(x+1))$.
+The 64-term series for arctangent and inverse hyperbolic tangent
+have errors at most $2(.333334)^{129}/129$ on the arguments used.
+Each of these series errors is below one grid unit before rescaling.
+
+\subsection{Gaussian comparisons and Abel integrals}
+The lattice calculation in Section~\ref{sec:packets} uses pairs of
+intervals for complex numbers, reducing the imaginary argument modulo
+$2\pi$ before evaluating the trigonometric functions. For the radial
+comparison we propagate values and two derivatives by the chain rule.
+Equation~\eqref{eq:divided} removes the zero of the loss before the
+comparison of the two profiles. On 200 equal cells of $[2.4,2.586]$
+we bound the difference of the coefficients by its midpoint value
+and derivative and an interval second derivative. This also gives
+$4\Lfix\le.49z^2$ on the active range. The checks for the block
+comparison use exactly the constants in Section~\ref{sec:limits}.
+
+For the variable profile \eqref{eq:quad} uses 128 equal cells of
+$[5.277,5.35163022]$. We evaluate the two integrals defining
+$\mathcal D$ and $\mathcal J$ with 256 equal angular cells for
+$p_g$ and 128 for the active part of $p_p$. On a cell with midpoint
+$\theta_0$, expand at $x=A\cos\theta_0$. The integrals of
+$\cos^j\theta$ for $1\le j\le3$ give the moments for the value
+integral. For the derivative integral apply the mean value theorem
+on each half, since $\cos\theta-\cos\theta_0$ changes sign.
+The final geometric cell uses monotonicity. In \eqref{eq:budget}
+the integrated geometric series stops at $u^{13}$, with error in
+$p_g$ less than $10^{-45}$ by summing from $u^{15}$.
+
+The angular cutoff uses the lower endpoint of the enclosure of
+$s_b$. The angular speed $kx\tanh(ks)/\sqrt{A^2-x^2}$ there is
+less than six. The omitted angle is below $6\cdot10^{-14}$,
+$|p_p'|<20$ there by \eqref{eq:quad}, and
+$L_s\le.030(10^{-14})^2$. Thus the mass and slope errors lie
+in $[0,10^{-10}]$ and $[-10^{-22},0]$, respectively. The fixed
+profile calculation uses the same quadrature with its own cutoff.
+
+\subsection{Estimates on the lips}
+Through $5.354$ the vertical derivative of $\log r$ lies between
+$.066$ and $.069$ by the two derivative bounds of Section~\ref{sec:curve}.
+The change of angle costs less than $6\cdot10^{-7}$ in $d=\cot\theta$,
+using $1+2.61^2$ for the derivative bound until that value of $d$,
+which the estimate itself excludes. Moreover
+$0<s'-s<.0001567$ and $0<d'<.53$ along this shift.
+The program subdivides $[2.568,2.594]$ into 120 equal cells,
+with $1\le r\le1.000093$. It checks feasibility, $z<.019$ and
+$0<F<.6$ and combines the two partial derivatives with the full
+direction rectangle
+$[-.0000837,.000001]\times[.00006345,.000093]$.
+In particular $L<.019^2(.6)/4<.000055$.
+
+For $s\ge5.354$ we have $S\ge5.354$. The scaled angle bound gives
+$d\ge d(S)-.000002>2.58703$ using $d(S)<S$. Also
+$1\le r\le1.000093$. Until $d=2.60$ we have $.185<r\ell<.20$,
+so $T(r\ell)<1.256$ and
+\[
+ 2h(r\ell)/r+rT(r\ell)/2
+ \le 2h(.185)+1.000093(1.256)/2<2.586523 .
+\]
+Thereafter the derivative of the threshold at fixed $r$ is at most
+$2|h'(r\ell)\ell'|<1$. Throughout, $d/r>1.256$ and both widths
+on the inactive branch are below one.
+
+For the vertical cost, remove the first harmonic in \eqref{eq:residual}.
+On disks of radius $.4$ the second derivative is bounded by four
+times the supremum of the residual divided by $.4^2$, by the second
+circular Fourier coefficient. Restoring the harmonic gives
+$|\mathcal C_{yy}|<.0011$. Moreover
+\[
+ |\log r|\le 2.003v_c/(1+S^2),\qquad A_0\ge3.97/(1+S^2).
+\]
+The first inequality uses $2+2.15e_c<2.003$ and the second uses
+$|\partial_\theta A_0|\le2$. Hence $P_\rho\le.0174v_c^2$ by
+$2(\cosh t-1)\le1.001t^2$ here. Also $\rho A_0<1$ as required
+in \eqref{eq:slitinput}.
+
+Equation~\eqref{eq:geoder} gives $0\le p_g'<.013$ from $5.32144$
+onwards, so scaling costs at most $(c_c-1).013<.0000033$.
+For the horizontal shift use
+$e^{-ke_c}\le\sech(kS)/x\le e^{ke_c}$ and
+$1-\tanh(ks)<10^{-6}$ along the shift. The mean value theorem gives
+\[
+ |B(S)-B(s)+e_c x\tanh(ks)m_2/2|
+ \le .000033|m_2|x/(2k).
+\]
+The factor $|m_2|$ is needed in the joint estimate.
+For the inverse near the edges we bound the absolute normalized
+mixture weight by $1.001$. This gives the unit disk majorant
+$2.93849987$ rounded upward. The bounds for $A_\pm$ and $K_-$
+are used independently when enclosing the root.
+
+\subsection{Taylor series and the short chord}\label{app:central}
+We give absolute series bounds, since pointwise error on the segment would give insufficient control after continuation. On the unit disk,
+\[
+ |z|\le3\sinh\kappa/(2-\cosh\kappa)<4,\quad
+ |kr|\le\kappa\cosh\kappa/(2\kappa-\sinh\kappa)<1.6.
+\]
+These follow by bounding the denominator series below by the constant term minus the absolute tail after removal of the zero. Also
+$|Q_r|\le 2.9385+B_0+\alpha+C_r((a-1)^{-1}+a^{-1})<5$.
+By Cauchy's estimates the degree $l\ge6$ coefficient of $H_0-z/k$ is bounded by
+$(4/k)1.6\sum_{i=2}^{l-1}(l-i)/l\le20(l-5)$ using the differentiated product. Substituting $w=\lambda v(\xi+\xi^{-1})$ costs $(2v\lambda)^l$ in absolute coefficient sum on the circle. Thus with $x_*=2v\lambda$ this sum for $\mathcal R$ is at most $E=\mathcal E(x_*)$, where
+\[
+ \lambda^3\mathcal E(y)=
+ .32b^2 y^5+.008y^6+\frac{40y^7}{(1-y)^2}
+ +\tau\left(.6y^3+\frac{(5+4U_0/k)y^4}{1-y}\right).
+\]
+Indeed $20(l-5)\le40(l-6)$ for $l\ge7$ and
+$.414+U_0 b/2+C_r/a^4<.6$. Deleting the explicit cubic and
+quintic terms gives $E_e$ at $x_*$. We have
+$E<3.929\cdot10^{-6}$ and $E_e<3.873\cdot10^{-8}$.
+Applying $y\partial_y$ increases each summand by a factor at most
+$7+2x_* /(1-x_*)<8$. The sign tests at the two endpoints for
+$B_0$ subtract $2E_e/v$ before comparison.
+
+On $|w|\le r$, the modulus of $z(w)/k-(1-iw/2)$ is bounded by $|w|^2$ times
+\[
+ \frac{(\cosh(\kappa r)-\sinh(\kappa r)/(\kappa r))(1+r/2)}
+ {r^2(2-\cosh(\kappa r))}.
+\]
+
+The bound follows by subtracting the numerator series before
+division. Its coefficients in the resulting majorant are nonnegative.
+For $\rho=|\xi|$ use $|w|\le V(\rho+\rho^{-1})$.
+On $[\epsilon,.05]$, $[.05,.45]$, and $[.45,1]$ this gives
+radii $.84,.011,.0014$ and respective multipliers $.40,.21,.20585$.
+In particular $\Re(z/k)\ge1-.40(.84)^2>0$ on the swept cap.
+
+On the chord $\Im w=V\epsilon(\rho^{-2}-1)$.
+At the first two upper endpoints $r=.05,.45$, with corresponding
+multipliers $H=.40,.21$, we have
+$\epsilon(1-r^2)/2>HV(1+r^2)^2$. Hence $Y_q\ge1$ through $.45$.
+Thereafter $(\rho+\rho^{-1})^2\le3+\rho^{-2}$ gives
+\[
+ Y_q\ge q^2\{1-4(.20585)v^2\tau+
+ (v\lambda\epsilon/2-.20585v^2\tau)(\rho^{-2}-1)\}.
+\]
+The same holds on the arcs with $\rho=1$. The coefficient of $\rho^{-2}-1$ is positive. On a radial cell $[l,h']$ of length $.0001$ between $.45$ and $1$ denote this lower bound evaluated at $h'$ by $Y_{h'}$. Then $Y_{h'}>1-3.10\tau$ and the extra logarithmic cost divided by $\lambda^3$ is bounded by $(1-Y_{h'})_+^2/(2\min(1,Y_{h'})\lambda^3)$ by the logarithm series.
+
+On both arcs and chord put $\xi=x-iy$, $0\le y\le\epsilon$. Then
+$\Re(iM_L\xi-iN_L\xi^3)=(M_L-3N_Lx^2)y+N_L y^3$.
+Here $M_L>3N_L$ and both $F_2^{(0)},F_4^{(0)}$ are negative. The even terms contribute at most
+$F_2^{(0)}x^2+F_4^{(0)}x^4+(|F_2^{(0)}|+6|F_4^{(0)}|)\epsilon^2$.
+In each cell $x^2\ge u_l=l^2-\epsilon^2$. Include both short arcs in the last cell. For the main penalty $\mathcal M$ take the larger of $M_L\epsilon$ and the maximum over the 5500 cells of
+\[
+ (M_L-3N_Lu_l)\epsilon+F_2^{(0)}u_l+F_4^{(0)}u_l^2+
+ \frac{(1-Y_{h'})_+^2}{2\min(1,Y_{h'})\lambda^3}.
+\]
+
+The maximum is below $.00069049$ and the last cell has the largest
+upper bound. This calculation includes the logarithmic term in
+\eqref{eq:frozen}. All estimates are uniform in the extra dilation.
+
+\subsection{Scope of verification}
+The arithmetic for \eqref{eq:physical} uses the two lip estimates,
+the exterior estimate \eqref{eq:exterior}, the lower-edge constant
+and its decaying remainder, and the chord estimate. For the Fourier
+argument the program checks the numerical inequalities in the
+horizontal comparison, at the joins, and in the tail. The passage
+to stationary measures, the contour deformation, the uniform saddle
+argument and the averaging step are analytic arguments.
+
+An accompanying verification in Lean 4.24.0 (included in the reproducibility
+archive) covers algebraic, rational, and certificate calculations, including
+Gaussian identities, the displaced Gram comparison and scalar inequalities.
+The 11 modules specific to this paper comprise 343 compiled theorems and
+lemmas, with zero warnings. The only axioms used are
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+This is a partial formalization. It does not include the full analytic
+proof of Theorem A.
+
+\section{Certificates for transport and variation}\label{app:profiles}
+\subsection{Four sites on the line}
+In the energy comparison of Theorem~\ref{thm:alphabet} multiply
+distances by $\sqrt\pi$. Order the sites, repeating sites if necessary.
+We test a matrix with diagonal $.885$ and off-diagonal entries
+$f(r)=1.885e^{-r^2}-e^{-r^2/5}$ at sums of consecutive gaps $r$.
+It suffices to decrease entries until we obtain a positive definite
+matrix, since the vectors are nonnegative.
+
+Subdivide the three gaps dyadically from $[0,8]^3$, extending the
+last cell in each coordinate to infinity. The sole positive critical
+point of $f$ is a minimum between $428/256$ and $430/256$. Its
+value is greater than $-.457$. On monotone intervals round the
+smaller endpoint value down at scale $10^{10}$, using $-e^{-64/5}$
+at 8 and beyond. On cells meeting the critical range use $-.457$.
+Cap positive entries at $.6$ times the diagonal. By reversal of
+the order we may suppose the first gap is at most the last.
+The integer test uses two steps of elimination without division
+to check the leading principal minors. All 1982 terminal boxes
+pass at or before mesh $1/256$.
+
+\subsection{Radial profiles}
+For the rest of this comparison use the same rescaling, so that
+$G_q(x)=e^{-q|x|^2}$, and move the center to zero. Each row of
+\texttt{PROFILES} in the accompanying program gives the dimension,
+the certified count, $b,t$, six coefficients $p_i$, five coefficients
+$h_i$, and $j$. With indices beginning at zero subtract $.000015$
+from $p_1$ and add $.00004$ to $j$. Set
+$P(u)=\sum p_i u^i/i!$ and $H(u)=\sum h_i u^i/i!$.
+For $s=|x|^2$ the inequalities we check are
+\[
+ F(x)=e^{-bs}P(bs)\le G_1(x),\qquad
+ \Lambda(x)=e^{-ts}H(ts)\ge(5a)^{m/2}e^{-as/2}-j .
+\]
+Use the Fourier character $e^{2ix\cdot\xi}$ with inverse measure
+$d\xi/\pi^D$. For $y=|\xi|^2/b$ we obtain
+\[
+ \wh F(\xi)=(\pi/b)^m e^{-y}T(y),\qquad
+ T(y)=\sum_i p_i L_i^{m-1}(y),
+\]
+where the polynomials on the right are generalized Laguerre
+polynomials. This follows by taking coefficients in the transform
+of $e^{-(1-z)bs}$. Write $U$ for the corresponding polynomial
+for $H$. We check $T>10^{-6}$.
+
+For nonnegative $z$ the energy satisfies
+$E_1(z)\ge E_F(z)+(1-p_0)\|z\|_2^2$. Apply Fourier
+Cauchy--Schwarz to $\sum z_i \Lambda(x_i)$ and ordinary Cauchy--Schwarz
+to $j\sum z_i$, and combine these estimates in two dimensions.
+This gives
+\[
+ (5a)^mR_a\le
+ \int\frac{|\wh\Lambda|^2}{\wh F}\frac{\dd\xi}{\pi^D}
+ +\frac{Kj^2}{1-p_0}.
+\]
+For $A=2b/t-1$ the integral equals
+\[
+ \frac{2(b^2/(t^2A))^m}{\Gamma(m)}
+ \int_0^\infty r^{D-1}e^{-r^2}\frac{U(br^2/(tA))^2}{T(r^2/A)}\dd r.
+\]
+
+The scalar comparisons use midpoint values and interval first
+derivatives. We check $P(u)\le e^{(b-1)u/b}$ up to 30, positivity
+of $T-10^{-6}$ up to 80, and the bound for $\Lambda$ up to $s=40$.
+Beyond those endpoints the shifted coefficients of $P,T,H$ have
+signs $-,+,+$, respectively, with $H$ shifted at $40t$, and
+$e^{-.093(40)}<j$. For the envelope maximize over $a$ by clipping
+$m/s$ to $[.186,.2]$, using $.2$ at zero. The derivatives agree
+at both transitions. On cells of half-width $h$ the midpoint
+integration error is enclosed by $h^3/3$ times the interval second
+derivative. From $r=10$ onwards we bound the numerator by
+$r^{16}(\sum_i |[u^i]U(bu/(tA))|)^2$. The remaining weight has logarithmic derivative
+at most $(D+15)/10-20$. In each dimension the resulting upper
+bound is smaller than $3.75^m$ by more than $.015$.
+
+\subsection{Self transport on a large box}
+The law on a cube in Proposition~\ref{prop:bulk} is a product across
+coordinates, so it suffices to construct a coupling on $[0,L]$.
+For uniform measure on $[0,R]$, add an independent step with density
+$G_1$ in the original coordinates and fold back by reflection.
+The symmetric transition preserves uniform measure and can only
+shorten the step. The cost is at most $\log R+H(J)$, where $J$ is
+the integer interval index before folding. Indeed the conditional
+entropy before folding equals the mean quadratic cost of the
+step, and folding loses at most $H(J)$ by the chain rule and the
+unit absolute Jacobian. By uniformity $\E|J|=\E|\text{step}|/R$.
+Comparing with a two-sided geometric distribution shows that
+$H(J)\to0$.
+
+Partition $[0,L]$ into equal intervals with lengths tending to a
+fixed $R$. Couple within each interval and pay the entropy of the
+interval index, at most $\log(L/R)+o(1)$. On compact subsets of
+the rescaled interior, the conditional densities approach uniform
+in ratio, by truncating the relative Gaussian displacements first.
+Increasing quantile maps from uniform then move points by $o(1)$
+and preserve mutual information. On the remaining intervals use
+independent copies at cost at most $\pi(R+1)^2$. Their mass becomes
+arbitrarily small as the compact subsets exhaust the interior, by
+the uniform density bound after rescaling. Taking the limits first
+in $L$, then in the compact exhaustion, and finally in $R$ proves
+the required upper bound.
+
+\subsection{The three leading minors}
+For a leading determinant $p(t)=\sum_l a_l t^l$ of order one,
+two, or three, take $N=8,18,64$, respectively. The coefficient of
+$u^i$ in $(1+u)^N p(u/(1+u))$ is
+$\sum_{l\le i}a_l\binom{N-l}{i-l}$. The program expands the determinants
+over the integers, using the pairs $(-4,2)$ at powers $5,9$ and
+$21,25$ and $(-2,1)$ at powers $24,28$. All coefficients are
+nonnegative. The least positive coefficients are $2,6,18$ in order.
+The third determinant vanishes at $t=1$, but all three are strictly
+positive for $0<t<1$.
+\section*{Acknowledgments}
+The author thanks Henry Cohn for a helpful discussion suggesting the study of
+weighted stealthiness in connection with~\cite{CCV}.
+
+\paragraph{Use of computational assistance.}
+OpenAI Codex, Google Gemini, and Anthropic Claude assisted with mathematical
+arguments, proof checking, adversarial audits, Lean~4.24.0 formalizations,
+verification scripts, and exposition. These AI-assisted checks do not
+constitute independent human peer review. The author retains responsibility
+for the arguments and conclusions.
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\urlstyle{same}
+\bibitem{CCV} A. Cohen, H. Cohn and M. Viazovska,
+\emph{The stealthiest particle configurations in 8 and 24 dimensions},
+arXiv:2609.03121v1 (2026).
+\bibitem{CE} H. Cohn and N. Elkies,
+\emph{New upper bounds on sphere packings I}, Ann. of Math. (2) \textbf{157} (2003), 689--714.
+\bibitem{HI} X. Huang,
+\emph{A Linear Programming Characterization of the Density--Stability Trade-off for Exponential Frames},
+arXiv:2612.22017v1 (2026).
+\bibitem{HII} X. Huang,
+\emph{Redundancy in Exponential Sampling on Nonspectral Sets},
+arXiv:2612.28816v1 (2026).
+\bibitem{HIII} X. Huang,
+\emph{Polynomial spaces are locally Paley--Wiener: spectral geometry and sampling redundancy},
+arXiv:2611.25844v4 (2026).
+\bibitem{KMF} T. Koch, A. Martinez and A. Guill\'en i F\`abregas,
+\emph{The Capacity Loss of Dense Constellations}, 2012 IEEE International Symposium on Information Theory Proceedings, Boston, MA (2012), pp.~135--139,
+doi:10.1109/ISIT.2012.6284423, arXiv:1205.5522.
+\bibitem{Ten} OpenAI,
+\emph{Ten Advances in Mathematics and Theoretical Computer Science},
+Chapter 1, High-dimensional sphere packing. Updated August 6, 2026.
+\url{https://cdn.openai.com/pdf/ten-proofs-oai.pdf}.
+\bibitem{planar} OpenAI,
+\emph{A sharp Fourier certificate for planar circle packing},
+September 23, 2026. \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026/paper.pdf}{Archived preprint}.
+\bibitem{Tanaka} T. Tanaka,
+\emph{A Strict Asymptotic Upper Bound for Unrestricted Sphere Packing},
+Hexagon 2612.05232v1 (December 2026).
+\bibitem{Zub} N. Zubrilina, \emph{Beyond Cohn--Elkies},
+arXiv:2612.31342v1 (2026).
+\bibitem{SchwartzB} M. Schwartz,
+\emph{Weighted Stealthiness and the Capacity of Finite Gaussian Constellations},
+companion preprint (24 December 2026).
+\bibitem{record} \texttt{AstroNinja389/cohn-elkies-plus},
+\href{https://github.com/AstroNinja389/cohn-elkies-plus}{README}, quantitative companion to \cite{Zub}.
+\end{thebibliography}
+\end{document}
+
