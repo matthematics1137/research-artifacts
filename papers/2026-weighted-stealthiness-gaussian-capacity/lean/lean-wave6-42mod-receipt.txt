@@ -1,0 +1,8 @@
+[PASS] Complex22Lean/MacroStaggeredFixedP.lean (12.9s) rc=0
+[PASS] Complex22Lean/MarkedQuadraticDualV2.lean (7.2s) rc=0
+[PASS] PaperALean/ContourOptV3.lean (4.2s) rc=0
+FORBIDDEN_HITS=0
+AXIOM_AUDIT: 841/841 checked, bad=0, missing=0, rc=0
+TRACK_COUNTS: {'PaperA': 343, 'PaperB': 497, 'TrackC': 1}
+CAL_CTRL_RC=0 NEG_CTRL_RC=1
+WAVE6_42MOD_RC=0
