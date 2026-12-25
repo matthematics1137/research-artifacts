@@ -1,0 +1,439 @@
+rejected data nine E 0
+rejected data sharp E 0
+rejected data sharp v 0
+rejected data sharp Z
+rejected data sharp T 7
+rejected claim sharp cap
+rejected claim new_nine lower
+rejected claim layers t2_threshold
+rejected claim layers margins 2
+rejected claim layers two_translate_min
+rejected data nine absH
+rejected data nine Z
+rejected data nine E 7
+rejected data park old 0
+rejected data park cubic 0
+rejected data park quartic 0
+rejected data park qknots 0
+rejected data gap star lengths 0
+rejected claim ratios cubic 2
+rejected data park grid 0
+rejected data park cubic 33
+rejected data orbits base 0 0
+rejected data orbits alternate 0 0
+rejected data orbits third 0 0
+rejected data orbits roots 6 0
+rejected claim vardy lift triangles
+rejected claim vardy lift cube 2
+rejected claim vardy lift slack 4
+rejected claim vardy lift margin
+rejected claim vardy previous
+rejected data gap raw 0 1
+rejected data seven None
+rejected claim mass cap
+rejected claim vardy excluded_rank
+rejected claim vardy lower
+rejected claim vardy upper
+rejected claim vardy historical
+rejected claim vardy boundary_sites
+rejected claim vardy last_improving_count
+rejected claim gap weighted
+rejected claim gap equal
+rejected claim gap gap
+rejected claim gap first_dimension
+rejected claim arrays small
+rejected claim arrays nine_sites
+rejected claim arrays doubled
+rejected claim ratios continuous 2
+rejected claim ratios grid 2
+rejected claim ratios historical 2
+rejected claim pair exclusion separation
+rejected claim nine lower
+rejected seven direct trailing null
+rejected seven direct extra row
+rejected Park hull substitution 0
+rejected Park hull substitution 1
+rejected Park hull substitution 2
+rejected Park hull substitution 3
+rejected Park hull substitution 4
+rejected Park hull substitution 5
+rejected Park hull substitution 6
+rejected Park hull substitution 7
+rejected Park hull substitution 8
+rejected Park hull substitution 9
+rejected Park hull substitution 10
+rejected Park hull substitution 11
+rejected Park quartic substitution 0
+rejected Park quartic substitution 1
+rejected Park quartic substitution 2
+rejected Park quartic substitution 3
+rejected Park quartic substitution 4
+rejected Park quartic substitution 5
+rejected Park quartic substitution 6
+rejected Park quartic substitution 7
+rejected Park quartic substitution 8
+rejected Park quartic substitution 9
+rejected Park quartic substitution 10
+rejected Park quartic substitution 11
+rejected Park quartic substitution 12
+rejected Park quartic substitution 13
+rejected data six gram8 1 2
+rejected data six exponents 0
+rejected data six lines 0
+rejected claim six first_dimension
+rejected claim six tests
+rejected claim six saturated_rows
+rejected claim six weighted
+rejected claim six equal
+rejected data extension fourth 0 0
+rejected data extension x 0
+rejected data extension mult 1
+rejected data extension actions 0 0 0 0
+rejected claim fourth copies
+rejected claim fourth margin
+rejected claim fourth excluded_rank
+rejected claim fourth lower
+rejected data tight E 0
+rejected data tight Z
+rejected claim tight refined
+rejected data align eta 0
+rejected data align energy 0
+rejected claim alignment threshold
+rejected claim alignment middle_margin
+rejected claim alignment tiny_margins 2
+rejected data spline b 0
+rejected data spline b 207
+rejected data spline knots 7
+rejected claim spline threshold
+rejected claim spline total
+rejected claim spline lower
+rejected claim headline counts 0
+rejected Park spline substitution 0
+rejected Park spline substitution 1
+rejected Park spline substitution 2
+rejected Park spline substitution 3
+rejected Park spline substitution 4
+rejected Park spline substitution 5
+rejected Park spline substitution 6
+rejected Park spline substitution 7
+rejected Park spline substitution 8
+rejected Park spline substitution 9
+rejected Park spline substitution 10
+rejected Park spline substitution 11
+rejected Park spline substitution 12
+rejected Park spline substitution 13
+rejected Park spline substitution 14
+rejected Park spline substitution 15
+rejected Park spline substitution 16
+rejected Park spline substitution 17
+rejected Park spline substitution 18
+rejected Park spline substitution 19
+rejected Park spline substitution 20
+rejected Park spline substitution 21
+rejected Park spline substitution 22
+rejected Park spline substitution 23
+rejected Park contract.c final loop endpoint skipped
+rejected data fifth points 0 0
+rejected data fifth aux 1 0 0
+rejected data fifth clique 2 3
+rejected data fifth maps 0 1 0
+rejected data fifth coeff 115
+rejected data fifth mult 2
+rejected claim fifth triangles
+rejected claim fifth groups
+rejected claim fifth error
+rejected claim fifth slack 5
+rejected claim fifth rank
+rejected data tilted cross 1
+rejected data tilted block 2 1
+rejected data tilted phases 3
+rejected data tilted padding 1
+rejected claim tilted modes
+rejected claim tilted mixed 0 0
+rejected claim tilted cases 1 2
+rejected data raised b 0
+rejected data raised b 12
+rejected data raised b 581
+rejected data raised knots 20
+rejected claim raised diagonal
+rejected claim raised threshold
+rejected claim raised peak
+rejected claim raised total
+rejected data lower E 0
+rejected data lower absH
+rejected claim lower diagonal
+rejected claim lower refined
+rejected data wide eta 0
+rejected data wide floor 0
+rejected data wide budget 0
+rejected data wide cuts 0 0
+rejected data wide blend 0
+rejected claim wide threshold
+rejected claim wide ranks 1
+rejected claim wide regions 2 3 0
+rejected claim wide extra
+rejected claim v6 vardy 0
+rejected claim v6 gap 0
+rejected claim v6 park 0
+rejected claim v6 threshold
+rejected claim v6 mass
+rejected data radial shells 0
+rejected data radial shells 8
+rejected data radial centers 2
+rejected claim radial certificates 1 1
+rejected claim radial floor_milli
+rejected claim radial lower
+rejected data frame points 1 3
+rejected data frame extra 0 0
+rejected data frame words 0 1
+rejected data frame maps 0 1 0
+rejected data frame images 2 1 0
+rejected data frame stabilizers 0 0 0 0
+rejected data frame tests 0 1 4
+rejected data frame squares 0 2 0
+rejected data frame rows 1
+rejected data twelve den
+rejected data twelve block 2 1
+rejected data twelve phases 2
+rejected data twelve cross 0
+rejected data twelve padding 1
+rejected data twelve poles 1
+rejected data twelve survivors 0 4
+rejected data twelve sqrt 0
+rejected data twelve compression relation 0
+rejected data twelve compression projection 1
+rejected data twelve compression form 0
+rejected data twelve compression form 1
+rejected data twelve compression form 2
+rejected data twelve compression form 3
+rejected data twelve compression form 4
+rejected data parity coeff 0 0
+rejected data parity coeff 0 39
+rejected data parity coeff 1 0
+rejected data parity coeff 1 26
+rejected data parity end
+rejected data cell eta 0
+rejected data cell loss 0
+rejected data cell floor 0
+rejected data cell mean 0
+rejected data cell energy 0
+rejected data cell blend 0
+rejected data cell small 0
+rejected data cell bins
+rejected data cell cuts 0
+rejected data cell cuts 1
+rejected data cell cuts 2
+rejected data cell bills 0 0
+rejected data cell bills 0 1
+rejected data cell bills 1 0
+rejected data cell bills 1 1
+rejected data cell bills 2 0
+rejected data cell bills 2 1
+rejected data cell bills 3 0
+rejected data cell bills 3 1
+rejected data cell bills 4 0
+rejected data cell bills 4 1
+rejected claim frame vertices
+rejected claim frame edges
+rejected claim frame triangles
+rejected claim frame cross_triangles
+rejected claim frame groups
+rejected claim frame anchors
+rejected claim frame constant
+rejected claim frame cycle_error
+rejected claim frame linear 6
+rejected claim frame cost
+rejected claim frame rank
+rejected claim frame lower
+rejected claim twelve first_dimension
+rejected claim twelve coordinate
+rejected claim twelve schur
+rejected claim twelve modes
+rejected claim twelve representatives
+rejected claim twelve tests 3 2
+rejected claim twelve mixed 0 0
+rejected claim twelve cases 1 3
+rejected claim twelve margin
+rejected claim twelve weighted
+rejected claim twelve equal
+rejected claim twelve compression pairs
+rejected claim twelve compression spectral
+rejected claim twelve compression residual
+rejected claim parity origin
+rejected claim parity dual
+rejected claim parity tails
+rejected claim parity certificates 0 0
+rejected claim parity certificates 1 1
+rejected claim parity shells
+rejected claim parity floor_milli
+rejected claim parity lower
+rejected claim cell balanced
+rejected claim cell extra
+rejected claim cell plain
+rejected claim cell ranks 0
+rejected claim cell ranks 1
+rejected claim cell degrees 5
+rejected claim cell envelope 0
+rejected claim cell envelope 1
+rejected claim cell envelope 2
+rejected claim cell rows 0 5
+rejected claim cell rows 1 5
+rejected claim cell rows 2 5
+rejected claim cell rows 3 5
+rejected claim cell rows 4 5
+rejected claim v7 vardy 0
+rejected claim v7 gap 0
+rejected claim v7 park 0
+rejected claim v7 threshold
+rejected data eleven lines 0
+rejected data eleven lines 1
+rejected data eleven lines 2
+rejected data eleven support 3
+rejected data eleven polynomial 1
+rejected data eleven polynomial 2
+rejected data eleven range 0 0
+rejected data eleven range 1 0
+rejected data eleven range 2 0
+rejected data eleven cyclic 0
+rejected data eleven cyclic 1
+rejected data eleven cyclic 2
+rejected data eleven cyclic 3
+rejected data eleven split 0
+rejected data eleven weighted 1
+rejected data eleven ranks 2 0
+rejected data higher end
+rejected data higher coeff 0 0
+rejected data higher coeff 0 1
+rejected data higher coeff 0 29
+rejected data higher coeff 0 51
+rejected data higher coeff 1 0
+rejected data higher coeff 1 1
+rejected data higher coeff 1 29
+rejected data higher coeff 1 51
+rejected data distance eta 0
+rejected data distance loss 0
+rejected data distance floor 0
+rejected data distance energy 0
+rejected data distance mean 0
+rejected data distance blend 0
+rejected data distance small 0
+rejected data distance radius 0
+rejected data distance split 0
+rejected data distance bins
+rejected data distance cuts 0
+rejected data distance cuts 1
+rejected data distance cuts 2
+rejected data distance bills 0 0
+rejected data distance bills 0 1
+rejected data distance bills 1 0
+rejected data distance bills 1 1
+rejected data distance bills 2 0
+rejected data distance bills 2 1
+rejected data distance bills 3 0
+rejected data distance bills 3 1
+rejected data distance close 0
+rejected data distance close 1
+rejected data distance close 2
+rejected data distance close 3
+rejected data distance far 0
+rejected data distance far 1
+rejected data distance far 2
+rejected data distance far 3
+rejected claim eleven first_dimension
+rejected claim eleven dimension
+rejected claim eleven weighted
+rejected claim eleven equal
+rejected claim eleven modes
+rejected claim eleven quartic 1
+rejected claim eleven phases 3
+rejected claim eleven ranks 0 2
+rejected claim eleven classes 0
+rejected claim eleven classes 1
+rejected claim eleven classes 2
+rejected claim eleven chamber 0
+rejected claim higher degree
+rejected claim higher end
+rejected claim higher shells
+rejected claim higher tails
+rejected claim higher origin
+rejected claim higher dual
+rejected claim higher floor_milli
+rejected claim higher lower
+rejected claim higher shell_margin
+rejected claim higher tail_min 0
+rejected claim higher tail_min 1
+rejected claim higher tail_min 2
+rejected claim higher tail_min 3
+rejected claim higher certificates 0 0
+rejected claim higher certificates 0 1
+rejected claim higher certificates 1 0
+rejected claim higher certificates 1 1
+rejected claim distance minimum
+rejected claim distance threshold
+rejected claim distance energy
+rejected claim distance balanced
+rejected claim distance plain
+rejected claim distance extra
+rejected claim distance bins
+rejected claim distance near
+rejected claim distance distant
+rejected claim distance spectral_slack
+rejected claim distance ranks 0
+rejected claim distance ranks 1
+rejected claim distance envelope 0
+rejected claim distance envelope 1
+rejected claim distance envelope 2
+rejected claim distance rows 0 5
+rejected claim distance rows 1 5
+rejected claim distance rows 2 5
+rejected claim distance rows 3 5
+rejected claim distance relative 8
+rejected claim distance final_degrees 0
+rejected claim distance final_degrees 1
+rejected claim distance final_degrees 2
+rejected claim distance final_degrees 3
+rejected claim distance final_degrees 4
+rejected claim strings signs 0
+rejected claim strings near
+rejected claim strings far
+rejected claim strings checks
+rejected claim v8 vardy 1
+rejected claim v8 threshold
+rejected claim v8 gap 0
+rejected claim v8 dimension11 1
+rejected claim v8 separation 0
+rejected claim v8 park 0
+rejected claim v8 nine 0
+rejected claim v8 chamber 0
+rejected eleven uniform_sum
+rejected eleven recurrence
+rejected cell branch 0
+rejected cell branch 1
+rejected cell branch 2
+rejected C point order
+rejected C row order
+rejected C negative shift guard
+rejected C small negative guard
+rejected C actual shift
+rejected Python scale
+rejected Python point type
+rejected Python row type
+rejected Python point array
+rejected Python row array
+rejected unused keyword
+rejected caller keyword
+rejected sanitizer recovery
+rejected dropped compiler flags
+rejected Python mismatched layout
+rejected duplicated guide sentence
+rejected wrong subsection
+rejected ambiguous coupling
+rejected missing slope hypothesis
+rejected lost label
+rejected duplicate label
+rejected extra label
+rejected completion marker
+rejected strings.cpp (l+r)%2
+rejected strings.cpp distance(x,t)<=1
+rejected strings.cpp z<size
+rejected 438 of 438
