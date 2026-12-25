@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Cite the preprint for the theorems and this tagged release for the reproducibility artifact and Lean 4 formalization."
+title: "Fixed-SNR Converse Bounds for Finite Gaussian Constellations - Reproducibility Artifact"
+type: software
+authors:
+  - family-names: Schwartz
+    given-names: Matthew
+    orcid: "https://orcid.org/0009-0009-4171-7247"
+version: "1.0.0"
+date-released: 2026-12-25
+repository-code: "https://github.com/matthematics1137/research-artifacts/tree/fixed-snr-gaussian-constellation-capacity-converse-v1.0.0/papers/2026-fixed-snr-gaussian-constellation-capacity-converse"
+url: "https://github.com/matthematics1137/research-artifacts/releases/tag/fixed-snr-gaussian-constellation-capacity-converse-v1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - Gaussian channel
+  - finite constellations
+  - converse bounds
+  - interval arithmetic
+  - sphere packing
+  - Lean 4
+preferred-citation:
+  type: report
+  status: preprint
+  title: "Fixed-SNR Converse Bounds for Finite Gaussian Constellations"
+  authors:
+    - family-names: Schwartz
+      given-names: Matthew
+      orcid: "https://orcid.org/0009-0009-4171-7247"
+  year: 2026
+  doi: "10.5281/zenodo.25640041"
+  url: "https://doi.org/10.5281/zenodo.25640041"
