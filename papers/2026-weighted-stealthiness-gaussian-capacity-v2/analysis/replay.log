@@ -1,0 +1,476 @@
+SHA256 audit.py 6b6a8b5391b7cda63070de25c4ff4a47a0f4702138134704be5ccb01f08e32b6
+SHA256 boxes.py d93f5c2e8aa9c04abc140308c7e11ad512560beafcfc8788bb0a0b5375c86f3b
+SHA256 boxes_high.py a2ffb443a5b930dd29ce38587a8a52aadd22967e0c28e7d1fb2d2b63fa4d6b79
+SHA256 cert3.txt 4d47ed97f4ecfba9b3ed4ed6699035fa68c499539c704b3454e4efce42ea88f2
+SHA256 cert4.txt 58808c56495c1aaee6f8f3721d75586872ae1f1fe0ccab2404289f5a0e0cc82a
+SHA256 cert43.txt e7fb8985df604b3bedc9eb10f86e080c7c9b74056daa0e2a9a2f724c1f56f9e5
+SHA256 cert44.txt a6bd111a766937b6ff49e394c29bb2e77b561b54433c4f8d2194f89dc44a79b6
+SHA256 cert45.txt 7291255ef5e7458ee3e9bb49243383fbb0f359d839a91b24ce10c8abe4ab8134
+SHA256 cert46.txt 1dd55edd4b7f0169e90a721d6bf1a0bdecfd68a679aa986dc7e5c3f504e72a76
+SHA256 cert47.txt 6cb1ac6bb7fc51bd5cfc1fa025acdca5713603fe735b45d3a0a5d9b2cd3f1301
+SHA256 cert48.txt 112dce23e612fd1aa1ee7d99e06cebe4fb3d67c6e3ecbd372fe03a00134eaa00
+SHA256 cert49.txt 5ebb9db16760d0b98caa80cdaa483d960b231a331c4061fb749ccb5957d1fd35
+SHA256 cert5.txt 27da9af15ba7d86751a6c7391d0c22d6233fca4a120462c626a3d925819052ae
+SHA256 cert50.txt 0d340725319b5d2604d144ed684db9cbb4e483d7d90966eff58181ecf2ce8d08
+SHA256 cert51.txt 15fba99b8ba7a6287a8ca06c671fd30ef10d92486f65f05d591eb515a8f31512
+SHA256 cert52.txt 2396dbe2744c0d20efea221dbf0640395fc097ce8cf9a0501e628eb6c235ba6a
+SHA256 cert53.txt bae8093cbefb497de071039c54e8e0a576f3731b06f20b034c151edddbb3e3da
+SHA256 cert54.txt 087d9238443abe34e7bf961032e6a9bacc8f9cb68e6cc5d04ad8f90c75d26b65
+SHA256 cert6.txt 3975a170da1775a25387ccc229bc0b549a0ec6f26251ab9e231a8425a6a5e03d
+SHA256 cert7.txt f83a657f2eac88a4ab5b8bbf2e9467d6d76ce6bf3a51fd9d258ae9db20f24507
+SHA256 cover.cpp 94b1ec91cb65c7855cae1e64ce7f0a2286f6fafb4b42a07b508296a39ab7e4f7
+SHA256 cube.py 9155c030c77e40d3ed0abba9c09e8d838ab0ad9038ceb661a9b0905ed67af49a
+SHA256 dual.py 387a122bc9400e18bc1ef93f83d3af966527021ebc8483089db6da83a9cc263f
+SHA256 dual3.py 89ec9e2d897bde0d7bd2bac1170894832d46b6e1c0d37618b1dc480a0a27fd03
+SHA256 dual3.txt 5308d4465b4e3823f250c8d0963a1f52ba25cded63b3f44d0c2ac7a73c7ef140
+SHA256 dual4.txt d5e526712c4ba2fbd8efeaa332f2cc66a4e0dd40aa324712795ea1d09f3d6520
+SHA256 dual43.txt 2bc080edd885f201a1106fac9fc275a0d3738c58279e7b03b1e75fd092b14758
+SHA256 dual44.txt 73464a195288635ea569757b58a9b5da198bdb622afa820b116f50fa528fef6d
+SHA256 dual45.txt c4cffc4d0c5c4006e006cc22e37aefcf84dc35574036857032b4f2534bdebed0
+SHA256 dual46.txt 4c725cbe8b9674234955a0c7c4d82717fab8bb545d423cc2e9c019c181836d34
+SHA256 dual47.txt bb42808a47cc3135fdf1082d1a145a6f51814ea9b561edaed176856b88a588fc
+SHA256 dual48.txt a1d386c7ded0227c91d0c32cbace6d86f61070970f0b3a000024258184e0ec11
+SHA256 dual49.txt 787d2d4af0d3ae7f3a2dff76b50f4c5d6d70defe748da80f83f43e6ce7c00c40
+SHA256 dual5.txt 41a3e4504a4089cf9cfac4603ecafe1f3871a6abffd578d3ece2f4b3af659021
+SHA256 dual50.txt 85803a84780d8033df574f013c16e42373718f45c3e85d63f4c89ec3e4815267
+SHA256 dual51.txt 0d3b27299c70933725fc6d24ba0e900abd1985875407a93b4a737a1932d08b57
+SHA256 dual52.txt aaf1967194f5f776c51e105443a358a72edf4aaeffb1b345c7c59c58398c820b
+SHA256 dual53.txt 1bd9ce671e8123c893e5f3db2d847474a246ec2a7db6f9bf8eddce6f296f9292
+SHA256 dual54.txt 0f87e73fa936eac80047766711b71cd35ea135f190fbd0a4b5ae60072fc61f4a
+SHA256 dual6.txt 937bdf6e303a62e7977e0ac825ced5e2b878e7d2e6abab1d95939a99f97948bc
+SHA256 dual7.txt 1c0ce93b9b6cc0cf4b2b84d5ac0e9c362a688434ef800665bd20cb7f082f4e63
+SHA256 dual_high.py 7a93cb4f5ee232fdd9d0c88734c4adf031a861f642ae5ece50a8adc05386728b
+SHA256 endpoints.py be1af73e84f0b732d95de11c0974450e5c9e68a3d42de4fbc86356b039c31b43
+SHA256 expected.txt 52e091f36bb27e651d9fdcbbefe850827c7d15f6b0012f3fa3260e6a039478f7
+SHA256 fixed.py 2f0292d6523c6631f777a5ebcb10eb44925014aaa0aa3148115bba7ce56ff54e
+SHA256 fixed_high.py 82ac97806700cd203b10a7a4317df52bf22b5c5623f1b209e948d4663433140e
+SHA256 levels.txt b4bebc7ff3ed5882434242890ba53c713f72048a52dc2eefcaf0da004735b4bc
+SHA256 mutation.py e87f56a7c3aa539cac98faf32df11dad458f6496fa993c68b8b221cd004b0b48
+SHA256 native.py 3a8ab4dfc4756ac1e5e2b0008b6e961fb16d0255d33c257c208aec1a30d1a2c6
+SHA256 radial.py 6fb077049846c5ebb2076eddb14d258d89b77cd4caa55f6ffdc0b008228f22de
+SHA256 radial_high.py b1454c5c4a7538cae48d9d63f49bc1e3a83514ae7d7399f3dd3c980e212aa993
+SHA256 replay.py e206362cd07eaff1276630bba8c288ee88624fbb1bb83b55b414c1ad3e48cda8
+SHA256 timing.py 117ef87fc84ed7a6eb8a36bae2fe962d84948b48b336726b0e3945b12663d45a
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 BLIS_NUM_THREADS=1
+cover.cpp -O3 -DNDEBUG -std=c++20 -fsanitize=signed-integer-overflow -fno-sanitize-recover=all
+d D shells 4 64770484400 15 19
+leaves 96 49
+dual 4 RC 0 stderr_bytes 0
+center determinant sign -1
+tails 51 58
+endpoint 63901409178 charge floor /10^6 625255
+radial 4 12800 61440 max 23614461372273
+width 512 tested 33405 split_or_open 12903
+width 256 tested 98923 split_or_open 52615
+width 128 tested 410025 split_or_open 42669
+width 64 tested 326726 split_or_open 49765
+width 32 tested 376725 split_or_open 35623
+width 16 tested 261719 split_or_open 40686
+width 8 tested 306794 split_or_open 2381
+width 4 tested 14494 split_or_open 0
+width 2 tested 0 split_or_open 0
+width 1 tested 0 split_or_open 0
+unresolved 0 total 1828811
+PASS 4 63901409178 64770484400 869075222 1828811 0
+boxes 4 RC 0 stderr_bytes 0
+scale 100000000000 gains 4 upper reduction 0 LP increase 0
+d D shells 5 52497990000 14 14
+leaves 99 28
+dual 5 RC 0 stderr_bytes 0
+center determinant sign -1
+tails 65 63
+endpoint 51555751044 charge floor /10^6 630314
+radial 5 12800 63744 max 42217001728878
+width 512 tested 34126 split_or_open 10951
+width 256 tested 84213 split_or_open 38210
+width 128 tested 298850 split_or_open 34938
+width 64 tested 268260 split_or_open 41855
+width 32 tested 319253 split_or_open 29189
+width 16 tested 221140 split_or_open 53320
+width 8 tested 415518 split_or_open 145585
+width 4 tested 1143728 split_or_open 319267
+width 2 tested 2512894 split_or_open 161243
+width 1 tested 1266114 split_or_open 0
+unresolved 0 total 6564096
+PASS 5 51555751044 52497990000 942238956 6564096 0
+boxes 5 RC 0 stderr_bytes 0
+scale 100000000000 gains 5 upper reduction 0 LP increase 0
+d D shells 6 41767333300 18 18
+leaves 95 35
+dual 6 RC 0 stderr_bytes 0
+center determinant sign -1
+tails 61 61
+endpoint 41337513143 charge floor /10^6 573553
+radial 6 12800 58624 max 60298274615847
+width 512 tested 19527 split_or_open 7249
+width 256 tested 55427 split_or_open 25755
+width 128 tested 200606 split_or_open 13866
+width 64 tested 103135 split_or_open 13631
+width 32 tested 99624 split_or_open 10305
+width 16 tested 74889 split_or_open 1899
+width 8 tested 11418 split_or_open 1472
+width 4 tested 8782 split_or_open 1546
+width 2 tested 8987 split_or_open 1565
+width 1 tested 8092 split_or_open 0
+unresolved 0 total 590487
+PASS 6 41337513143 41767333300 429820157 590487 0
+boxes 6 RC 0 stderr_bytes 0
+scale 100000000000 gains 6 upper reduction 0 LP increase 0
+d D shells 7 32745541500 20 14
+leaves 93 32
+dual 7 RC 0 stderr_bytes 0
+center determinant sign -1
+tails 68 58
+endpoint 32410599272 charge floor /10^6 494697
+radial 7 12800 61440 max 146105700089831
+width 512 tested 21183 split_or_open 6384
+width 256 tested 48526 split_or_open 20185
+width 128 tested 155779 split_or_open 14578
+width 64 tested 108707 split_or_open 13952
+width 32 tested 98494 split_or_open 18633
+width 16 tested 130769 split_or_open 18001
+width 8 tested 127183 split_or_open 3931
+width 4 tested 21530 split_or_open 0
+width 2 tested 0 split_or_open 0
+width 1 tested 0 split_or_open 0
+unresolved 0 total 712171
+PASS 7 32410599272 32745541500 334942228 712171 0
+boxes 7 RC 0 stderr_bytes 0
+scale 100000000000 gains 7 upper reduction 0 LP increase 0
+dual 43 cost 14722631/40 lower 2716905694
+tail 43 14722631/40 93 118 185087098 26
+spatial leaves 18
+spectral leaves 250
+dual_high 43 RC 0 stderr_bytes 0
+tails 293 287
+guards 43 angle -32767999999999/32768000000000 pad 4 1 1 6 P3 96408711 displacement 1/32768000000000 MVT 96408711/335544320000000 increment 296
+radial 43 12800 169472
+cube 1000 P2 5715068 1216 M 103 3009 61787 parts 104 228
+scalar endgrid 169472 max_y_tri_index 388485
+width 1024 tested 8273 split_or_open 109
+width 512 tested 776 split_or_open 224
+width 256 tested 1632 split_or_open 795
+width 128 tested 6008 split_or_open 3093
+width 64 tested 23938 split_or_open 12779
+width 32 tested 100338 split_or_open 12575
+width 16 tested 99142 split_or_open 7131
+width 8 tested 56062 split_or_open 5109
+width 4 tested 40066 split_or_open 4215
+width 2 tested 33010 split_or_open 1492
+width 1 tested 11596 split_or_open 0
+unresolved 0 total 380841
+PASS 43 2716903404 2716905694 2290 380841 0
+boxes_high 43 RC 0 stderr_bytes 0
+scale 1000000000000000 gains 43 upper reduction 0 LP increase 0
+dual 44 cost 525825947/1000 lower 1901769978
+tail 44 525825947/1000 93 120 281063747 355
+spatial leaves 16
+spectral leaves 251
+dual_high 44 RC 0 stderr_bytes 0
+tails 295 317
+guards 44 angle -32767999999999/32768000000000 pad 4 1 1 6 P3 91491986 displacement 1/32768000000000 MVT 45745993/167772160000000 increment 281
+radial 44 12800 172288
+cube 690 P2 5583892 892 M 83 2343 46820 parts 72 157
+scalar endgrid 172288 max_y_tri_index 401602
+width 1024 tested 8383 split_or_open 109
+width 512 tested 758 split_or_open 228
+width 256 tested 1660 split_or_open 780
+width 128 tested 5892 split_or_open 3010
+width 64 tested 23282 split_or_open 12410
+width 32 tested 97398 split_or_open 12044
+width 16 tested 94914 split_or_open 8088
+width 8 tested 63650 split_or_open 6422
+width 4 tested 50468 split_or_open 4752
+width 2 tested 37278 split_or_open 620
+width 1 tested 4864 split_or_open 0
+unresolved 0 total 388547
+PASS 44 1901767865 1901769978 2113 388547 0
+boxes_high 44 RC 0 stderr_bytes 0
+scale 1000000000000000 gains 44 upper reduction 0 LP increase 0
+dual 45 cost 30073167/40 lower 1330089378
+tail 45 30073167/40 121 139 750987457 438
+spatial leaves 18
+spectral leaves 288
+dual_high 45 RC 0 stderr_bytes 0
+tails 309 324
+guards 45 angle -32767999999999/32768000000000 pad 4 1 1 6 P3 85178947 displacement 1/32768000000000 MVT 85178947/335544320000000 increment 261
+radial 45 12800 175360
+cube 573 P2 5384475 785 M 68 2020 41944 parts 58 132
+scalar endgrid 175360 max_y_tri_index 416160
+width 1024 tested 7038 split_or_open 115
+width 512 tested 822 split_or_open 229
+width 256 tested 1664 split_or_open 809
+width 128 tested 6110 split_or_open 3143
+width 64 tested 24324 split_or_open 13034
+width 32 tested 102370 split_or_open 11302
+width 16 tested 89054 split_or_open 5232
+width 8 tested 41028 split_or_open 1086
+width 4 tested 8300 split_or_open 25
+width 2 tested 168 split_or_open 0
+width 1 tested 0 split_or_open 0
+unresolved 0 total 280878
+PASS 45 1330088916 1330089378 462 280878 0
+boxes_high 45 RC 0 stderr_bytes 0
+scale 1000000000000000 gains 45 upper reduction 0 LP increase 0
+dual 46 cost 1075829861/1000 lower 929515006
+tail 46 1075829861/1000 136 164 1067881991 185
+spatial leaves 21
+spectral leaves 343
+dual_high 46 RC 0 stderr_bytes 0
+tails 311 321
+guards 46 angle -32767999999999/32768000000000 pad 4 1 1 6 P3 78653904 displacement 1/32768000000000 MVT 4915869/20971520000000 increment 242
+radial 46 12800 178176
+cube 449 P2 5180104 647 M 62 1789 36223 parts 46 103
+scalar endgrid 178176 max_y_tri_index 429733
+width 1024 tested 8713 split_or_open 111
+width 512 tested 778 split_or_open 229
+width 256 tested 1666 split_or_open 797
+width 128 tested 6028 split_or_open 3061
+width 64 tested 23702 split_or_open 12683
+width 32 tested 99578 split_or_open 11705
+width 16 tested 92230 split_or_open 3886
+width 8 tested 30336 split_or_open 1387
+width 4 tested 10658 split_or_open 65
+width 2 tested 460 split_or_open 0
+width 1 tested 0 split_or_open 0
+unresolved 0 total 274149
+PASS 46 929513887 929515006 1119 274149 0
+boxes_high 46 RC 0 stderr_bytes 0
+scale 1000000000000000 gains 46 upper reduction 0 LP increase 0
+dual 47 cost 77032619/50 lower 649075685
+tail 47 77032619/50 137 162 1524384860 149
+spatial leaves 18
+spectral leaves 365
+dual_high 47 RC 0 stderr_bytes 0
+tails 310 307
+guards 47 angle -32767999999999/32768000000000 pad 4 1 1 6 P3 82947786 displacement 1/32768000000000 MVT 41473893/167772160000000 increment 255
+radial 47 12800 181248
+cube 398 P2 5344891 601 M 55 1647 34758 parts 39 93
+scalar endgrid 181248 max_y_tri_index 444789
+width 1024 tested 7308 split_or_open 119
+width 512 tested 846 split_or_open 232
+width 256 tested 1686 split_or_open 822
+width 128 tested 6220 split_or_open 3193
+width 64 tested 24734 split_or_open 13329
+width 32 tested 104720 split_or_open 8743
+width 16 tested 68824 split_or_open 6781
+width 8 tested 53374 split_or_open 1059
+width 4 tested 8100 split_or_open 201
+width 2 tested 1478 split_or_open 0
+width 1 tested 0 split_or_open 0
+unresolved 0 total 277290
+PASS 47 649074934 649075685 751 277290 0
+boxes_high 47 RC 0 stderr_bytes 0
+scale 1000000000000000 gains 47 upper reduction 0 LP increase 0
+dual 48 cost 2207960403/1000 lower 452906672
+tail 48 2207960403/1000 140 155 2185642449 520
+spatial leaves 18
+spectral leaves 369
+dual_high 48 RC 0 stderr_bytes 0
+tails 317 322
+guards 48 angle -32767999999999/32768000000000 pad 4 1 1 6 P3 86510827 displacement 1/32768000000000 MVT 86510827/335544320000000 increment 266
+radial 48 12800 184064
+cube 373 P2 5480733 570 M 61 1770 36457 parts 37 86
+scalar endgrid 184064 max_y_tri_index 458817
+width 1024 tested 9043 split_or_open 109
+width 512 tested 776 split_or_open 233
+width 256 tested 1692 split_or_open 803
+width 128 tested 6064 split_or_open 3121
+width 64 tested 24160 split_or_open 12951
+width 32 tested 101702 split_or_open 12629
+width 16 tested 99556 split_or_open 3895
+width 8 tested 30370 split_or_open 1506
+width 4 tested 11536 split_or_open 681
+width 2 tested 5114 split_or_open 16
+width 1 tested 110 split_or_open 0
+unresolved 0 total 290123
+PASS 48 452906358 452906672 314 290123 0
+boxes_high 48 RC 0 stderr_bytes 0
+scale 1000000000000000 gains 48 upper reduction 0 LP increase 0
+dual 49 cost 1583298723/500 lower 315796376
+tail 49 1583298723/500 146 186 3133523404 673
+spatial leaves 34
+spectral leaves 597
+dual_high 49 RC 0 stderr_bytes 0
+tails 401 411
+guards 49 angle -32767999999999/32768000000000 pad 4 1 1 6 P3 87100976 displacement 1/32768000000000 MVT 5443811/20971520000000 increment 267
+radial 49 12800 186880
+cube 374 P2 5502015 570 M 72 2044 41200 parts 39 85
+scalar endgrid 186880 max_y_tri_index 473063
+width 1024 tested 9155 split_or_open 111
+width 512 tested 790 split_or_open 218
+width 256 tested 1596 split_or_open 777
+width 128 tested 5872 split_or_open 3006
+width 64 tested 23262 split_or_open 12463
+width 32 tested 97828 split_or_open 12936
+width 16 tested 101996 split_or_open 15885
+width 8 tested 125716 split_or_open 4376
+width 4 tested 34396 split_or_open 0
+width 2 tested 0 split_or_open 0
+width 1 tested 0 split_or_open 0
+unresolved 0 total 400611
+PASS 49 315796275 315796376 101 400611 0
+boxes_high 49 RC 0 stderr_bytes 0
+scale 1000000000000000 gains 49 upper reduction 0 LP increase 0
+dual 50 cost 2272321697/500 lower 220039266
+tail 50 2272321697/500 146 181 4477760491 689
+spatial leaves 34
+spectral leaves 640
+dual_high 50 RC 0 stderr_bytes 0
+tails 325 332
+guards 50 angle -32767999999999/32768000000000 pad 3 1 1 5 P3 110267754 displacement 1/32768000000000 MVT 55133877/167772160000000 increment 338
+radial 50 12800 189952
+cube 281 P2 6329906 444 M 56 1683 35412 parts 29 63
+scalar endgrid 189952 max_y_tri_index 488853
+width 1024 tested 9373 split_or_open 105
+width 512 tested 750 split_or_open 210
+width 256 tested 1532 split_or_open 674
+width 128 tested 5086 split_or_open 2376
+width 64 tested 18342 split_or_open 7823
+width 32 tested 61216 split_or_open 582
+width 16 tested 4366 split_or_open 493
+width 8 tested 3694 split_or_open 267
+width 4 tested 1962 split_or_open 0
+width 2 tested 0 split_or_open 0
+width 1 tested 0 split_or_open 0
+unresolved 0 total 106321
+PASS 50 220039198 220039266 68 106321 0
+boxes_high 50 RC 0 stderr_bytes 0
+scale 1000000000000000 gains 50 upper reduction 64 LP increase 0
+dual 51 cost 1305366989/200 lower 153213618
+tail 51 1305366989/200 154 193 6513435061 842
+spatial leaves 67
+spectral leaves 747
+dual_high 51 RC 0 stderr_bytes 0
+tails 340 344
+guards 51 angle -32767999999999/32768000000000 pad 3 1 1 5 P3 116906466 displacement 1/32768000000000 MVT 58453233/167772160000000 increment 358
+radial 51 12800 192768
+cube 245 P2 6572148 381 M 62 1805 37185 parts 28 52
+scalar endgrid 192768 max_y_tri_index 503554
+width 1024 tested 9483 split_or_open 102
+width 512 tested 706 split_or_open 175
+width 256 tested 1268 split_or_open 525
+width 128 tested 3938 split_or_open 1422
+width 64 tested 10894 split_or_open 2786
+width 32 tested 21532 split_or_open 335
+width 16 tested 2468 split_or_open 300
+width 8 tested 2200 split_or_open 172
+width 4 tested 1240 split_or_open 0
+width 2 tested 0 split_or_open 0
+width 1 tested 0 split_or_open 0
+unresolved 0 total 53729
+PASS 51 153213575 153213618 43 53729 0
+boxes_high 51 RC 0 stderr_bytes 0
+dual 52 cost 1875955517/200 lower 106612336
+tail 52 1875955517/200 157 196 9354826712 864
+spatial leaves 64
+spectral leaves 762
+dual_high 52 RC 0 stderr_bytes 0
+tails 357 353
+guards 52 angle -32767999999999/32768000000000 pad 3 1 1 5 P3 113808723 displacement 1/32768000000000 MVT 113808723/335544320000000 increment 349
+radial 52 12800 195840
+cube 206 P2 6468933 353 M 46 1433 30944 parts 21 47
+scalar endgrid 195840 max_y_tri_index 519840
+width 1024 tested 7938 split_or_open 112
+width 512 tested 802 split_or_open 211
+width 256 tested 1532 split_or_open 695
+width 128 tested 5244 split_or_open 2370
+width 64 tested 18314 split_or_open 7590
+width 32 tested 59394 split_or_open 496
+width 16 tested 3706 split_or_open 423
+width 8 tested 3152 split_or_open 229
+width 4 tested 1678 split_or_open 0
+width 2 tested 0 split_or_open 0
+width 1 tested 0 split_or_open 0
+unresolved 0 total 101760
+PASS 52 106612314 106612336 22 101760 0
+boxes_high 52 RC 0 stderr_bytes 0
+dual 53 cost 3372104869/250 lower 74137670
+tail 53 3372104869/250 159 200 13431039209 838
+spatial leaves 67
+spectral leaves 790
+dual_high 53 RC 0 stderr_bytes 0
+tails 352 362
+guards 53 angle -32767999999999/32768000000000 pad 3 1 1 5 P3 128835635 displacement 1/32768000000000 MVT 25767127/67108864000000 increment 395
+radial 53 12800 198656
+cube 177 P2 6988973 312 M 46 1377 29127 parts 18 40
+scalar endgrid 198656 max_y_tri_index 534997
+width 1024 tested 9813 split_or_open 108
+width 512 tested 756 split_or_open 209
+width 256 tested 1518 split_or_open 706
+width 128 tested 5328 split_or_open 2537
+width 64 tested 19608 split_or_open 9010
+width 32 tested 70604 split_or_open 683
+width 16 tested 5152 split_or_open 569
+width 8 tested 4282 split_or_open 298
+width 4 tested 2206 split_or_open 0
+width 2 tested 0 split_or_open 0
+width 1 tested 0 split_or_open 0
+unresolved 0 total 119267
+PASS 53 74137664 74137670 6 119267 0
+boxes_high 53 RC 0 stderr_bytes 0
+dual 54 cost 19408863693/1000 lower 51522851
+tail 54 19408863693/1000 161 203 19292385221 846
+spatial leaves 64
+spectral leaves 1027
+dual_high 54 RC 0 stderr_bytes 0
+tails 359 373
+guards 54 angle -32767999999999/32768000000000 pad 3 1 1 5 P3 134717596 displacement 1/32768000000000 MVT 33679399/8388608000000 increment 4113
+radial 54 12800 201472
+cube 136 P2 7223651 232 M 46 1359 28223 parts 16 28
+scalar endgrid 201472 max_y_tri_index 550372
+width 1024 tested 8208 split_or_open 101
+width 512 tested 722 split_or_open 168
+width 256 tested 1214 split_or_open 456
+width 128 tested 3410 split_or_open 1058
+width 64 tested 8060 split_or_open 1679
+width 32 tested 12858 split_or_open 280
+width 16 tested 2050 split_or_open 247
+width 8 tested 1798 split_or_open 143
+width 4 tested 1028 split_or_open 0
+width 2 tested 0 split_or_open 0
+width 1 tested 0 split_or_open 0
+unresolved 0 total 39348
+PASS 54 51522850 51522851 1 39348 0
+boxes_high 54 RC 0 stderr_bytes 0
+dual dimension 3
+S,G leaves 350 354
+PASSED = True
+dual3 3 RC 0 stderr_bytes 0
+center determinant sign 1
+tails 66 55
+endpoint 75899727375 charge floor /10^6 42345
+radial 3 12800 60928 max 1638482915268
+width 512 tested 34698 split_or_open 26512
+width 256 tested 196941 split_or_open 133324
+width 128 tested 1038307 split_or_open 266539
+width 64 tested 2092430 split_or_open 635166
+width 32 tested 4978033 split_or_open 1074102
+width 16 tested 8261391 split_or_open 1480715
+width 8 tested 11425947 split_or_open 551156
+width 4 tested 4293665 split_or_open 178292
+width 2 tested 1396213 split_or_open 21167
+width 1 tested 169294 split_or_open 0
+unresolved 0 total 33886919
+PASS 3 75899727375 77974663800 2074936425 33886919 0
+boxes 3 RC 0 stderr_bytes 0
+scale 100000000000 gains 3 upper reduction 94417668 LP increase 0
+d U L gap triangle_nodes unresolved scale
+3 75899727375 77974663800 2074936425 33886919 0 100000000000
+4 63901409178 64770484400 869075222 1828811 0 100000000000
+5 51555751044 52497990000 942238956 6564096 0 100000000000
+6 41337513143 41767333300 429820157 590487 0 100000000000
+7 32410599272 32745541500 334942228 712171 0 100000000000
+43 2716903404 2716905694 2290 380841 0 1000000000000000
+44 1901767865 1901769978 2113 388547 0 1000000000000000
+45 1330088916 1330089378 462 280878 0 1000000000000000
+46 929513887 929515006 1119 274149 0 1000000000000000
+47 649074934 649075685 751 277290 0 1000000000000000
+48 452906358 452906672 314 290123 0 1000000000000000
+49 315796275 315796376 101 400611 0 1000000000000000
+50 220039198 220039266 68 106321 0 1000000000000000
+51 153213575 153213618 43 53729 0 1000000000000000
+52 106612314 106612336 22 101760 0 1000000000000000
+53 74137664 74137670 6 119267 0 1000000000000000
+54 51522850 51522851 1 39348 0 1000000000000000
+PASS total triangle nodes 46295348 unresolved 0 RC=0 stderr_bytes=0
