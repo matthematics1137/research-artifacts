@@ -1,0 +1,1 @@
+# Python 3.10+ stdlib for check_claims.py; NumPy 1.24+, SymPy, C11/C++20 with UBSan for full analysis/replay.py.

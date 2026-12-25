@@ -1,0 +1,86 @@
+T157 checks
+Vardy classes [[0, 1], [4, 24], [8, 12], [12, 24], [16, 3]], boundary sites 16, survivors [[0, 1], [4, 12]]
+Vardy words 1707, rows [[1, 2, 13, 1, 0, 0, 0, 0], [0, 0, 15, 3, 1, 3, 0, 0], [3, 0, 16, 4, 1, 0, 0, 0]], cross [[24, 24, 96, 24, 0, 0, 0, 0], [0, 0, 144, 24, 24, 24, 0, 0]], internal [0, 0, 64, 0, 0, 0, 0, 0]
+Vardy previous trace 48/5, slopes ['0', '0', '472/5', '16/5', '0', '0', '0', '0'], squared losses ['0', '0', '4096/25', '0', '0', '0', '0', '0']
+Vardy base 40, extra 24, active 16, previous exclusion 9
+Vardy third set 48, rows [[0, 0, 15, 3, 1, 3, 3, 7], [3, 0, 15, 3, 1, 0, 3, 7], [3, 0, 0, 24, 1, 0, 0, 0], [3, 0, 16, 4, 1, 0, 6, 0], [1, 0, 24, 0, 1, 0, 0, 0]], cross [72, 0, 336, 48, 24, 0, 48, 96]
+Vardy quadratic [0, 0, 240, 144, 0, 0, 72, 0], triangles 12, cubic [0, 0, 72, 0, 0, 0, 0, 0]
+Vardy blend 17/20, weights ['6/5', '21/2', '4/5', '8', '18/5'], slack ['3/10', '0', '11/10', '11/10', '1/10', '0', '219/10', '3/10']
+Vardy residual rank >= 14208/941, excluded 15, margin 31/240
+Vardy R^2 > 7/2 lower 48 -> 50 -> 56, upper at 4 is 64
+Vardy score comparison 17179869184/282475249, last possible improving count 60
+Blocks [[19, 110, 110, 22], [18, 110, 146, 24]], Newton cases [[8, 0, 1], [8, 1, 1], [9, 0, 1], [9, 1, 1]]
+Special block [17, 74, 24], counts [['49/100', 1, 2], ['109/100', 1, 14], ['29/25', 2, 14], ['503/300', 3, 42], ['49/25', 2, 2]]
+Exclusions at 7 sites, marginal 1142, coupled 5790
+D >= 17, weighted 8, equal 10, gap 2
+Park base 24, doubled upper 98304, even and remaining modes [2048, 18510968]
+Park historical, multisets 646646, diagonal 5014121619501581047, ratio 5014121619501581047/100000100000000, lower 50142
+Park cubic, multisets 1352078, diagonal 6012876427298546439, ratio 6012876427298546439/100000010000000, lower 60129
+Park continuous, multisets 5200300, diagonal 61653982866929097695, ratio 12330796573385819539/200000002000000, lower 61654
+Park grid, multisets 91, diagonal 9115496754166106935, ratio 1823099350833221387/20000000200000, lower 91155
+Nine modes 1346, patterns 207, leaves 8496, depth 33
+Nine new patterns 207, leaves 7822, depth 24
+Nine mass cap 23221/1000000 -> 4643/200000, reciprocal 200000/4643, interval [44, 48]
+Nine sign minimum 24, two translates 48, cases 10
+Nine t2 threshold 6999999/7000000, margins ['771/22000', '2027/110000', '199/110000']
+Pair masses ['74047/3500000', '1331/100000', '7/20000', '542193/3500000', '1909/25000', '3523/20000', '1165531/7000000', '907/43750', '209619/7000000', '15409/50000', '81/2500']
+Pair origin 111897/7000000 + 15409/3200000 sqrt(2) > 1/44
+Pair E Z = -5567279261/40500000000, E f = 397382947425749872939/283500000000 + (-963062500) sqrt(2)
+Pair new E Z = -9669445427484089/70391081250000000, E f coefficients ['25701186618324158538111629/183310107421875', '-96306250000']
+Tensor exclusion 70741/125000 > 784411/1562500, margin 199703/3125000
+Vardy fourth set 54, words 1226, triangles 24, copies 96
+Vardy weighted slack ['11/100', '0', '513/1400', '639/1400', '3/100', '0', '27/400', '3/50'], residual rank >= 22559/1320, margin 187/1200 at 17
+Vardy interval [58, 64], remaining comparison counts [58, 59, 60]
+Park spline controls 24, products 834451800, threshold 135234461080, peak bound 196705169638274945
+Park spline diagonal 650852879963827816, ratio 1378925593143703/21212500000, interval [65006, 98304]
+Nine tight patterns 207, leaves 8963, depth 28, cap 46429/2000000
+Nine diagonal correction 39643444066843609/3910615625, refined cap 1815659728531250000000/78212352143444066843609, lower 44
+Nine t2 >= 999/1000, minimum 48, balanced margin 537347/2400000000
+Nine middle bins 230, margin 206974181/11000000000, small layer margins ['3680562733/79200000000', '3464888857/132000000000', '2386519477/396000000000']
+Six generators, rank 5, modes 60, exponent tests 25, equal classes 6
+D >= 15, weighted 8, equal 10, gap 2
+T170 checks
+Vardy fifth set 66, words 2100, edges [924, 782], corrections 613
+Vardy triangles 1194, groups 39, auxiliary sites 303
+Vardy scale 10000 squared, constant 4444408613, error 3699360, slack [6006383, 519654, 21846932, 20288106, 1892544, 0, 7253264, 7003620]
+Vardy residual rank >= 2029709253/100000000, interval [61, 64], improving counts []
+Tilted representatives 96, modes 428, minimum 292/505, exponent tests 11
+Tilted mixed costs [[10884, 20], [12110, 20]], ninth-root cases [[2, 4, 8, 1], [-2, -4, 8, 0]]
+D >= 13, weighted 8, equal 10, gap 2
+Park raised products 834451800, threshold 135234461080, peak bound 196705332746416983
+Park raised diagonal 650853730197733480, ratio 162713432549433370/2500682632957, lower 65068
+Park radial degree 55, factors 27, double roots 14
+Park radial leaves and depths [[3, 2], [3, 2]], ratio x1000 floor 65413047, interval [65414, 98304]
+Nine patterns 207, leaves 9225, depth 29, cap 14509/625000
+Nine diagonal 31822212816843609/3910615625, refined cap 1815651907300000000000/78212344322212816843609, interval [44, 48]
+Nine t2 >= 99/100, minimum 48, budget 29/2500, balanced margin 41/2500
+Nine rank margins ['61/50000', '105116/3515625'], two-string margin 49201659/1000000000, extra margin 1284863469/12500000000
+Nine small-layer cases [['1/40', 0, 5, ['46730639/1250000000', '93788917/6250000000']], ['3/20', 9, 4, ['999420411/50000000000', '23601919/2000000000']], ['3/10', 16, 3, ['499489167/100000000000']]]
+T186 checks
+Vardy vertices 152, edges 3049, words 6098, triangles 7906 including 5033 at the base, groups 124
+Vardy tests 7, squares 126 at 63 anchors, scale 1000000000, total numerator 1000000001
+Vardy constant 23454854762115683781361920154, cycle error 2477187814917757797914, total loss 3763397232580297970204
+Vardy residual rank >= 67013859996338432003039857/2857142860000000000000000, interval [64, 64] on 7/2 < R^2 <= 4
+Twelve representatives 86, modes 322, minimum 1/2, mixed [[118, 16]], ninth-root cases [[2, 4, 8, 45], [-2, -4, 8, 45]]
+Twelve seventh degree derivative squares ['50 - 10*sqrt(5)', '5*sqrt(5)/2 + 15/2', '50 - 10*sqrt(5)', '10*sqrt(5) + 30'], margin 821/5000
+Compression pairs 28, residual rank 3, spectral coefficient 61/800
+D >= 12, weighted 8, equal 10, gap 2
+Park parity degree 39, integer tests 218, tail tests 4, leaves and depths [[49, 15], [44, 14]]
+Park parity ratio x1000 floor 65646162, interval [65647, 98304]
+Nine unrestricted [44, 48], t2 >= 197/200 minimum 48, energy 11/625
+Nine balanced margin 41/31250, all triples 26943/100000, extra 16777/100000, ranks ['1/2000', '31403/36000000']
+Nine bins 4350, envelope margins ['882446558863/17417962500000', '123428767835081/870898125000000', '145698272282245978957/4172209034743125000000'], cell cases [['37/1000', 0, 5, 0, 5, '20571/500000'], ['37/1000', 0, 5, 1, 3, '773/100000'], ['17/100', 9, 4, 0, 4, '609/50000'], ['17/100', 9, 4, 1, 2, '81/50000'], ['323/1000', 16, 3, 0, 3, '387/200000']]
+T194 checks
+Vardy [64, 64] on 7/2 < R^2 <= 4, two-site gap [dimension, weighted, equal] [12, 8, 10]
+Dimension eleven 114 modes, weighted and equal [4, 5], valid from D = 9
+Projected exponents [0, 5, 2, 8], unweighted second sum X**3 - X**2 + 1, quartic factors [1, -1, 0, 1, -1]
+Axis family [8, 8], mode classes [14, 100, 270], small ranks [[2, 2, 1], [2, 2, 2], [3, 2, 1]]
+Park degree 51, shell tests 279, tails 4, leaves and depths [[83, 14], [92, 14]]
+Park ratio x1000 floor 65656331, interval [65657, 98304]
+Nine unrestricted [44, 48], t2 >= 1967/2000 minimum 48, energy 1939/100000
+Nine rank margins ['1/2000', '147949/25000000'], balanced 13/62500, plain 4371/20000, extra 49829/500000
+Nine bins 4370, cell cases [['41/1000', 0, 5, 0, 5, '3559/100000'], ['41/1000', 0, 5, 1, 3, '1337/500000'], ['19/100', 9, 4, 0, 4, '601/250000'], ['19/100', 9, 4, 1, 2, '1973/2000000']]
+C++20 relative signs [24576, 61440, 81920], near triples 40704, distant 960, outside 245760
+Nine relative signs 14, close margin 43387/10000000, distant margin 3859/20000000
+C11 UBSan and signed overflow checks on both complete traversals
+All exact checks passed
