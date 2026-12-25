@@ -1,0 +1,25 @@
+Lean 4.24.0 Wave 8 Curated Receipt (2026-12-25)
+compiler: Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+flags: -j1 -M 640 -DwarningAsError=true -DElab.async=false
+allowed_axioms: [propext, Classical.choice, Quot.sound]
+BAD_AXIOMS=0 BAD_MARKERS_IN_CODE=0
+CAL_CTRL_RC=0 NEG_CTRL_RC=1
+total_modules=88
+total_theorem_lemma_declarations=1127
+groups:
+  Complex22Lean: modules=28, theorem_lemma=408
+  PaperALean: modules=17, theorem_lemma=382
+  PaperCLean: modules=8, theorem_lemma=49
+  PaperDLean: modules=8, theorem_lemma=55
+  PaperELean: modules=11, theorem_lemma=61
+  PaperFLean: modules=4, theorem_lemma=28
+  TrackCLean: modules=1, theorem_lemma=1
+  root: modules=11, theorem_lemma=143
+scope: Algebraic, combinatorial, rational, and certificate-step checks inside Lean 4.24.0.
+Analytic contours, full Python/C++/GMP replays, and external literature citations remain outside Lean.
+Paper A v8 uses PaperALean/ (17 modules).
+Paper B v3.9 uses root (11 modules) + Complex22Lean/ (28 modules) = 39 modules.
+Paper C v8 uses PaperCLean/ (8 modules) + TrackCLean/ (1 module) = 9 modules.
+Paper D v7.1 uses PaperDLean/ (8 modules).
+Paper E v11 uses PaperELean/ (11 modules).
+Paper F v5 uses PaperFLean/ (4 modules).
