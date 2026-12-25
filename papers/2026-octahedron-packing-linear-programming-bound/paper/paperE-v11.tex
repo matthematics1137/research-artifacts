@@ -1,0 +1,1867 @@
+\documentclass[11pt,leqno]{amsart}
+\usepackage[letterpaper,hmargin=1in,vmargin=1.08in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,tikz}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=black,bookmarksnumbered]{hyperref}
+\hypersetup{pdfauthor={Matthew Schwartz},
+  pdftitle={Improved Linear Programming Bounds and Periodic Uniqueness for the Regular Octahedron},
+  pdfsubject={Version 1, December 25, 2026}}
+\newtheorem*{mainthm}{Theorem A}
+\newtheorem*{periodthm}{Theorem B}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\LP}{\mathrm{LP}}
+\newcommand{\wh}{\widehat}
+\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathcal F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathcal A}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Lag}[1]{L_{#1}^{(3/2)}}
+\newcommand{\combL}{\sum_{v\in L}\delta_v}
+\newcommand{\vol}{\operatorname{vol}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+
+\title[Linear programming and the regular octahedron]{Improved Linear Programming Bounds\\ and Periodic Uniqueness for the Regular Octahedron}
+\author{Matthew Schwartz}
+\address{Independent researcher}
+\date{December 25, 2026}
+\thanks{Version 1. ORCID \href{https://orcid.org/0009-0009-4171-7247}{0009-0009-4171-7247}.}
+\begin{document}
+\begin{abstract}
+We prove that the linear programming bound for packing translates of the
+regular octahedron is less than $0.947849951725291$. This closes more than
+$98.11492142\%$ of the gap between the bound of Dostert, Guzm\'an, de
+Oliveira Filho, and Vallentin and Minkowski's lattice packing density
+$18/19$. We also determine the optimal dual measure with prescribed period
+$nL$, where $L$ is Minkowski's lattice and $2\le n\le8$. In each case the
+unique optimizer is the sum of unit point masses on $L$. We impose no
+discreteness condition on the measure. The two proofs use separate
+computations with Bernstein polynomials, one on compactified regions of
+Euclidean space and the other on closed simplices in a torus.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+How densely can one pack translates of a regular octahedron in three
+dimensions? In 1904 Minkowski~\cite{Minkowski} solved the problem for
+lattice packings. His packing fills $18/19$ of space, and each octahedron
+touches fourteen others. It is natural to ask whether allowing more than
+one center per fundamental cell could improve the density. Even if it
+could, we will see that there is little room for improvement.
+
+The linear programming method of Cohn and Elkies~\cite{CE} bounds the
+density by a quotient involving a function and its Fourier transform.
+In 2017 Dostert, Guzm\'an, de Oliveira Filho, and
+Vallentin~\cite[Table~6]{DGOV} obtained the rigorous upper bound
+$0.972912750$ for the regular octahedron by this method. Let $\Delta_{\LP}$ denote the infimum of the
+quotients for admissible Schwartz functions, as defined in
+Section~\ref{sec:setup}.
+
+\begin{mainthm}
+For the regular octahedron,
+\[
+ \frac{18}{19}\le\Delta_{\LP}<0.947849951725291.
+\]
+Every translative packing of this body has upper density less than $0.947849951725291$.
+\end{mainthm}
+
+One difficulty in trying to improve a good auxiliary function is that
+it is likely to come very close to violating the sign conditions at many
+points. There may be almost no freedom to change it at the origin.
+We build a little room into both inequalities from the beginning. We
+can then subtract a function with a large value at the origin and add
+another with a large integral. For the subtraction we use stretched
+Gaussians multiplied by polynomials. For the addition we take a
+smoothed convolution square of the indicator function of a cube.
+
+A different way to investigate the gap above $18/19$ is to look for
+lower bounds on $\Delta_{\LP}$. The dual problem~\cite[Section~4]{Cohn}
+asks for a positive measure with positive Fourier transform and a
+prescribed gap about the origin. A lattice packing supplies such a
+measure. Could a more general measure do better? Discrete reductions
+have proved useful in constructing dual bounds for spheres~\cite{Li}.
+Here we fix a period lattice and allow the support to vary continuously.
+
+Scale the octahedron so that it consists of the points $x$ with
+$\norm{x}_1\le3$. In this normalization Minkowski's lattice is
+\[
+ L=\{x\in\Z^3:x_1+11x_2+7x_3\equiv0\pmod{38}\}.
+\]
+Write $\delta_v$ for unit mass at $v$. By a positive measure we mean a
+nonnegative measure. We use the Fourier transform with the factor
+$e^{-2\pi i x\cdot\xi}$.
+
+\begin{periodthm}
+Let $n\in\{2,3,4,5,6,7,8\}$, and let $\mu$ be an $nL$-periodic locally
+finite positive Borel measure on $\R^3$. Suppose that $\wh\mu$ is a
+positive measure and that $\mu$ agrees with $\delta_0$ on
+$\{x:\norm{x}_1<6\}$. Then
+\[
+ 36\,\wh\mu(\{0\})\le\frac{18}{19},
+\]
+with equality if and only if $\mu=\combL$.
+\end{periodthm}
+
+The indices $[L:nL]$ are $8,27,64,125,216,343,512$. The hypotheses
+allow mass off the lattice, including diffuse and singular components.
+We impose no symmetry assumption on the input. Invariance under
+inversion already follows from reality of the Fourier transform by
+Fourier inversion. Even for asymmetric measures the same mass bound
+holds if only the real parts of the Fourier coefficients are required
+to be nonnegative. For uniqueness we use full Fourier positivity.
+
+\begin{table}[t]
+\caption{Comparison of the two most recent constructions. The first
+row rounds the upper endpoints outward. The next two rows use the
+unrounded rational endpoints, as in Section~\ref{sec:compare}.}
+\label{tab:headline}
+\centering\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & v10 & v11 (this paper)\\
+\midrule
+Strict upper bound & $0.947899682833234$ & $0.947849951725291$\\
+Excess over $18/19$ & $<0.000531261780602352547698$ & $<0.0004815306726584832951960$\\
+Gap closed from $0.972912750$ & $>97.9202359\%$ & $>98.11492142\%$\\
+Hermite degree & $174$ & $234$\\
+Symmetry classes & $20{,}580$ & $48{,}590$\\
+Additional radial scales & $0$ & $2$\\
+Anisotropic orbits & vertex, face & vertex, edge, face\\
+Filter degree & $172$ & $216$\\
+Cube width & $46/5$ & $203/20$\\
+Periods with uniqueness & $2L$ through $6L$ & $2L$ through $8L$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Prescribing a period lets us use a trigonometric polynomial on
+the quotient torus. The polynomial must vanish at the
+nonzero classes of $L$, and it must be strictly negative at every
+other allowed point. Near a zero on the boundary, there are directions
+in which even the first derivative must vanish. We arrange these
+vanishings by equations on the Fourier coefficients. This leaves a
+sign problem on a finite collection of closed simplices.
+
+Table~\ref{tab:headline} compares two stages of the construction.
+We use v8 through v11 to distinguish coefficient sets and tests in the
+calculations. Sections~\ref{sec:hermite}--\ref{sec:finish} prove
+Theorem~A. Section~\ref{sec:compare} explains the precision of the
+comparison, and Section~\ref{sec:obstruct} shows what goes wrong if
+one keeps either of two earlier Hermite coefficient vectors fixed.
+Sections~\ref{sec:torus}--\ref{sec:sign} prove Theorem~B independently
+of Theorem~A. The finite calculations are described in the proofs
+and in Appendix~\ref{app:round}. Section~\ref{sec:scope} specifies
+what has been verified by computer.
+
+\section{The linear programs and the lattice}\label{sec:setup}
+
+For $R>0$ write
+\[
+ G_R=\{x\in\R^3:\norm{x}_1<R\},\qquad
+ K_R=\{x\in\R^3:\norm{x}_1\le R/2\},\qquad V=\vol K_R=R^3/6.
+\]
+The volume follows by cutting the octahedron into eight tetrahedra.
+Two translates have disjoint interiors exactly when the difference of
+their centers lies outside $G_R$. We will use both
+\[
+ \wh F(\xi)=\int_{\R^3}F(x)e^{-2\pi i x\cdot\xi}\dd x,\qquad
+ \F F(y)=C_0^{-1}\wh F(y/(2\pi)),\qquad C_0=(2\pi)^{3/2}.
+\]
+The second normalization makes $e^{-s(x)}$ its own transform, where
+$s(x)=\norm{x}_2^2/2$. Both transforms square to the identity on even
+Schwartz functions.
+
+An admissible test is a real even Schwartz function $F$ with $F(0)>0$,
+$\wh F(0)>0$, $F\le0$ on $\R^3\setminus G_R$, and $\wh F\ge0$
+everywhere. Set
+\[
+ U(F)=V\,\frac{F(0)}{\wh F(0)},\qquad
+ \Delta_{\LP}=\inf_F U(F).
+\]
+Replacing $F(x)$ by $F(x/a)$ and $R$ by $aR$ for $a>0$ leaves the
+quotient unchanged.
+
+A feasible dual measure is a positive tempered measure $\mu$ whose
+restriction to $G_R$ is $\delta_0$ and whose Fourier transform is a
+positive measure. Its score is $V\wh\mu(\{0\})$. Indeed, by evenness
+and the two signs,
+\begin{equation}\label{eq:weak}
+ F(0)\ge\mu(F)=\wh\mu(\wh F)\ge\wh\mu(\{0\})\wh F(0).
+\end{equation}
+This elementary form of weak duality will suffice.
+
+\subsection{Periodic measures and packings}
+Let $\Gamma$ have covolume $D_\Gamma$ and dual lattice
+$\Gamma^*=\{k:k\cdot p\in\Z\text{ for every }p\in\Gamma\}$.
+A locally finite periodic measure is tempered, since it has bounded
+mass per cell. Write $\nu$ for its measure on $\R^3/\Gamma$, obtained
+by taking one copy of a half-open fundamental cell. The transform
+of $\mu$ is supported on $\Gamma^*$, with masses
+\begin{equation}\label{eq:period}
+ \wh\mu(\{k\})=\frac{1}{D_\Gamma}\int_{\R^3/\Gamma}
+                  e^{-2\pi i k\cdot x}\dd\nu(x).
+\end{equation}
+To see this, periodize a Schwartz function by summing its translates
+by $\Gamma$. Integrating over one cell gives Fourier coefficients
+$\wh F(k)/D_\Gamma$. The series converges absolutely with all its
+derivatives, so integration against $\nu$, applied to the
+periodization of a Fourier transform, gives~\eqref{eq:period}.
+
+For a periodic packing with centers $x_1,\ldots,x_m$ per cell, apply
+the same expansion to the ordered differences. We get
+\[
+ mF(0)\ \ge\
+ \sum_{i,j=1}^m\sum_{p\in\Gamma}F(x_i-x_j+p)
+ =\frac1{D_\Gamma}\sum_{k\in\Gamma^*}\wh F(k)
+    \left|\sum_{i=1}^m e^{2\pi i k\cdot x_i}\right|^2
+ \ \ge\ \frac{m^2}{D_\Gamma}\wh F(0).
+\]
+Only the $m$ diagonal terms at $p=0$ can be positive on the left.
+Consequently $mV/D_\Gamma\le U(F)$. For a general packing, repeat
+the centers in a cube of side $a$ with coordinate periods $a+2R$.
+Different copies are separated by at least $2R$ in one coordinate.
+The volume ratio $(a+2R)^3/a^3$ tends to one. Bodies meeting the
+boundary lie in a layer of bounded thickness and have disjoint
+interiors, so the difference between the covered volume and the
+center count times $V$ is $O_R(a^2)$. Taking the upper limit proves
+the density bound, uniformly in the location of the cube.
+
+\subsection{Minkowski's lattice}
+We use row vectors for lattice calculations. Put
+\[
+ B=\begin{pmatrix}-2&3&1\\1&-2&3\\3&1&-2\end{pmatrix},
+ \qquad
+ C=\begin{pmatrix}1&11&7\\7&1&11\\11&7&1\end{pmatrix}.
+\]
+Then $BC^T=38I$ and $\det B=38$. Thus $\Z^3B$ is contained in the
+congruence kernel defining $L$, and equality follows since the kernel
+has index $38$. If $\norm{zB}_1\le6$ for $z\in\Z^3$, then
+$\norm z_\infty\le66/38<2$ by the inverse matrix. Of the $26$ nonzero
+triples in $\{-1,0,1\}^3$, the seven nonzero binary triples and their
+negatives give norm six. The others are, up to sign and cyclic shift,
+$(1,-1,0)$ and $(1,1,-1)$, both giving larger norms.
+The minimum is therefore six, with fourteen contacts.
+
+At $R=6$ the comb $\combL$ is feasible by~\eqref{eq:period}, with
+score $36/38=18/19$. This proves the lower bound in Theorem~A and
+the attainment assertion in Theorem~B. We will use $R=163/20$ in
+the construction of an upper bound and return to $R=6$ in
+Section~\ref{sec:torus}.
+
+\section{Quantitative sign bounds for the Hermite block}\label{sec:hermite}
+
+The signed permutations form the full symmetry group $O_h$ of the
+octahedron. Averaging an admissible function over $O_h$ preserves
+both heights and both sign conditions. For our first approximation
+we take an invariant polynomial of degree $234$ times $e^{-s(x)}$.
+To describe the amount by which we can change it, put
+\[
+ E_m(s)=\sum_{i=0}^m\frac{s^i}{i!},\qquad
+ W_m(s)=e^{-s}E_m(s),\qquad W=W_{108},\qquad \eps=10^{-11}.
+\]
+Here $W(0)=1$, and $W$ is decreasing on $[0,\infty)$. The factor
+$E_{108}$ makes the margin much larger far from the origin than
+a constant multiple of the Gaussian alone.
+
+\subsection{The coefficients}
+The data in \texttt{coeff.json} begin with $117,163,20$, giving the
+half-degree and the numerator and denominator of $R$. The remaining
+array contains an integer $c_p$ for each nondecreasing triple
+$p=(p_1,p_2,p_3)$ of nonnegative integers with $|p|=\sum_jp_j\le117$.
+There are $48{,}590$ symmetry classes. With componentwise squares in
+the arguments of $P_\pm$, set
+\begin{align*}
+ H_{2i}(x)&=\sum_{a=0}^i
+       \frac{(-1)^{i-a}(2i)!\,4^a}{(i-a)!(2a)!}\,x^{2a},\\
+ P_\pm(x^2)&=\sum_p c_p(\pm1)^{|p|}
+        \sum_{\sigma\in S_3}\prod_{j=1}^3H_{2p_j}(x_{\sigma(j)}).
+\end{align*}
+All six permutations count, even when some indices agree. Write
+$f=P_+(0)$, $g=P_-(0)$, and $\rho=g/f$. The normalized pair is
+\begin{equation}\label{eq:hermite}
+ F_0(x)=e^{-s(x)}P_+(x^2)/f,\qquad
+ G(y)=\F F_0(y)=e^{-s(y)}P_-(y^2)/f.
+\end{equation}
+Indeed, the one-dimensional unitary transform takes
+$e^{-x^2/2}\exp(2xz-z^2)$ to
+$e^{-y^2/2}\exp(2y(-iz)-(-iz)^2)$ by completing the square.
+Equating coefficients of $z^{2i}/(2i)!$ gives the factor $(-1)^i$.
+Direct summation at zero gives $f,g>0$ and $6<\rho<6.1$.
+
+\begin{lemma}\label{lem:reserve}
+The Hermite block satisfies
+\begin{align*}
+ F_0(x)&<-\eps W(s(x)) &&(\norm{x}_1\ge R),\\
+ G(y)&>\eps W(s(y)) &&(y\in\R^3).
+\end{align*}
+\end{lemma}
+We prove the lemma in the next three subsections. After removing
+the common positive factors, we must prove strict positivity of
+\begin{equation}\label{eq:targets}
+ -P_+(x^2)-f\eps E_{108}(s(x)),\qquad
+ P_-(y^2)-f\eps E_{108}(s(y))
+\end{equation}
+on their respective domains. This is where we use the full array
+of integer coefficients.
+
+\subsection{Eliminating the symmetry}
+Let $e_1,e_2,e_3$ be the elementary symmetric functions of the three
+squared coordinates. The program \texttt{replay.py} expands the Hermite
+polynomials one coordinate at a time and checks permutation symmetry.
+Here is a direct way to make the subsequent change of variables over
+the integers. The power sums $S_i$ satisfy
+\[
+ S_0=3,\quad S_1=e_1,\quad S_2=e_1^2-2e_2,\quad
+ S_i=e_1S_{i-1}-e_2S_{i-2}+e_3S_{i-3}\quad(i\ge3),
+\]
+by the cubic equation with these three roots. For $i\ge j\ge k$ and
+$i>k$, the sum of distinct monomials obtained by permuting the
+exponents $i,j,k$ is
+\[
+ e_3^k\frac{S_{i-k}S_{j-k}-S_{i+j-2k}}{d},\qquad
+ d=\begin{cases}2&\text{if }i=j\text{ or }j=k,\\1&\text{otherwise}.\end{cases}
+\]
+The subtraction removes the terms in which both factors use the same
+variable. The divisor accounts for repetitions. For $i=k$ the answer
+is just $e_3^k$. We multiply by six to clear the divisors and by
+$10^{11}2^{108}108!$ to clear the denominators in the radial term,
+where $s=e_1/2$.
+
+In space we wish to fix the sum of the absolute coordinates. In
+frequency it is more economical to fix the sum of their squares.
+Both problems lead to a nonnegative triple $z$ of sum six. Put
+\[
+ q=\sum_{i<j}z_i z_j=12-3h^2,\qquad v=z_1z_2z_3,\qquad h\ge0.
+\]
+Since $0\le q\le12$, we have $0\le h\le2$. The numbers $z_i-2$ sum
+to zero and have sum of squares $6h^2$. If their product is $c$, they
+are the roots of $X^3-3h^2X-c$. The two critical values must straddle
+zero, so $|c|\le2h^3$, also when $h=0$. It follows that
+\[
+ \max(0,8-6h^2-2h^3)\le v\le8-6h^2+2h^3.
+\]
+The lower endpoint changes form at $h=1$. For $j=0,1$, write
+$h=j+u$ and use the square $0\le u,w\le1$ with
+\begin{equation}\label{eq:angle}
+ v=\begin{cases}
+ 8-6u^2-2u^3+4u^3w&\text{if }j=0,\\
+ (4-6u+2u^3)w&\text{if }j=1.
+ \end{cases}
+\end{equation}
+These two squares cover all the required pairs $(q,v)$. For the sign
+proof we need only this inclusion.
+
+In frequency take $y_i^2=\lambda z_i$, allowing any $z$ when $y=0$.
+In space take $|x_i|=\sqrt{\lambda}\,z_i$. Before scaling by
+$\lambda$ the elementary
+symmetric functions are, respectively,
+\[
+ (6,q,v)\qquad\text{and}\qquad(36-2q,q^2-12v,v^2).
+\]
+For example $q^2$ differs from $\sum_{i<j}z_i^2z_j^2$ by
+$2v\sum_i z_i$. Thus a term $e_1^a e_2^b e_3^c$ acquires the radial
+factor $\lambda^{a+2b+3c}$. The exponent is at most $117$.
+Expanding first in $h^2,v$ and then using~\eqref{eq:angle} gives
+degrees at most $m,\lfloor m/3\rfloor$ in $u,w$, where $m=117$ in
+frequency and $234$ in space. For instance in space the largest
+power of $v$ is at most $b+2c\le 2(a+2b+3c)/3$, and the degree in
+$u$ is at most $2a+4b+6c$.
+
+\subsection{Four closed cubes}
+In space $\norm{x}_1=6\sqrt\lambda$. We compactify the two radial
+intervals by setting
+\[
+ \lambda=\lambda_0+A\frac{t}{1-t},\qquad
+ (\lambda_0,A)=
+ \begin{cases}
+ (0,4)&\text{in frequency},\\
+ (R^2/36,1)&\text{in space}.
+ \end{cases}
+\]
+Multiply by $(1-t)^{117}$. This gives two polynomials on the unit
+cube in $t,u,w$ for each of the signs in~\eqref{eq:targets}. At $t=1$
+only the top homogeneous part survives. The verification will include
+this entire face at infinity.
+
+Write $B_i^d(t)=\binom di t^i(1-t)^{d-i}$. These Bernstein basis
+functions are nonnegative and sum to one on $[0,1]$. The coefficients
+in this basis are called controls. A polynomial with strictly positive
+controls is strictly positive, and the same holds for tensor products.
+For an angular monomial $u^\ell$, multiplication by
+$(u+(1-u))^{d-\ell}$ gives controls $\binom i\ell/\binom d\ell$
+at $i\ge\ell$ and zero elsewhere. The radial controls of
+$(1-t)^{117}\lambda^\ell$ are
+\[
+ \frac{\binom\ell i\lambda_0^{\ell-i}A^i}{\binom{117}i}
+ \quad(0\le i\le\ell),
+\]
+and vanish for $i>\ell$. Each line transformation in
+\texttt{bernstein.cpp} clears the least common multiple of the
+binomial denominators. For the spatial radial variable it clears
+the additional denominator $(36\cdot20^2)^{117}$.
+
+For clarity, the angular transformation first multiplies coefficient
+$i$ by the common denominator divided by $\binom di$. In rounds
+$k=1,\ldots,d$, add entry $i-1$ to entry $i$ for $i=d,\ldots,k$,
+in descending order. Pascal's identity gives the required transform.
+For the radial transformation in space, write the radius as $r/s$
+and set $a=r^2$, $b=36s^2$. Multiply coefficient $j$ by $b^{d-j}$,
+translate the polynomial by $t\mapsto t+a$, then multiply entry $i$
+by $b^i$ and the binomial denominator factor. Indeed the multiplier
+from index $j$ to index $i$, apart from that last factor, is
+$\binom ji a^{j-i}b^{d-j+i}$. In frequency only the diagonal factors
+$4^i$ and the binomial denominator factors remain. The input check
+$1\le r,s\le6000$ ensures that even the preliminary integer products
+are safe, since $36\cdot6000^2<\texttt{INT\_MAX}$ for the signed
+$32$-bit type. The line transformations themselves use GMP integers.
+
+\subsection{Subdivision and the sign check}\label{sec:sub}
+A positive change of scale can greatly reduce the range of the controls.
+In any one variable, multiplying control $i$ by $a^ib^{d-i}$ replaces
+$p(u)$ by
+\[
+ (b(1-u)+au)^d\,p\left(\frac{au}{b(1-u)+au}\right).
+\]
+For $a,b>0$ this preserves the question of positivity, including both
+endpoints. We use initial ratios $a/b$ in the order $t,u,w$ given by
+\[
+ (5/2,1,1)\ \text{in frequency},\qquad
+ (3,5/6,1),\ (2,3/4,1)\ \text{in space for }j=0,1.
+\]
+Bisect the new radial interval and then bisect its right half.
+On the three resulting intervals, in order, use the further radial
+ratios $(5/3,5/4,2/5)$ in frequency and $(3/2,4/3,1/2)$ in space.
+These preliminary bisections are exact, with a common multiplier
+$2^{117}$ per bisection.
+
+In each of the twelve regions let $q$ be the larger of zero and the
+bit length of the largest absolute control minus $123$. Divide all
+controls by $2^q$ and round down. The result is a lower bound in the
+new units with absolute value at most $2^{123}$. We retain lower
+bounds throughout subdivision. To bisect a line at $1/2$, form the
+triangle of successive adjacent averages. The first entries in order
+are the controls on the left half, and the last entries in reverse
+order give those on the right. Indeed the first entry at level $k$
+is $2^{-k}\sum_{i=0}^k\binom ki c_i$ for starting controls $c_i$,
+which is the $k$th control after substitution of $t/2$ by the binomial
+theorem. Reflection gives the other half. Rounding down after every
+average is valid by monotonicity.
+
+The test accepts a region as soon as its least lower control is
+strictly positive. Otherwise it subdivides and requires both children
+to pass. A second difference at a minimum guides the choice of axis.
+A nonpositive corner, lack of an axis or reaching the depth limit
+without success causes failure. Starting at depth three the program
+may first try a further downward shift into $[-2^{62},2^{62}-1]$.
+If this fails it discards the entire trial and continues at the
+original precision. Appendix~\ref{app:integer} explains the integer
+implementation.
+
+\begin{table}[t]
+\caption{The twelve tensor sign checks. Each entry gives the binary
+shift $q$, the number of accepted leaves, and the greatest subdivision
+depth, in that order. The last column includes $t=1$.}
+\label{tab:tensor}
+\centering\small
+\begin{tabular}{@{}lc rrr rrr rrr@{}}
+\toprule
+& &\multicolumn{3}{c}{Left half}&\multicolumn{3}{c}{Middle quarter}
+ &\multicolumn{3}{c}{Last quarter}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
+Domain&$j$&$q$&Leaves&Depth&$q$&Leaves&Depth&$q$&Leaves&Depth\\
+\midrule
+Frequency&0&2333&10,325&38&2418&21,157&33&2418&9,028&28\\
+Frequency&1&2333&17,253&37&2418&30,778&32&2418&11,253&27\\
+Space&0&4589&801&31&4680&3,251&29&4544&9,283&26\\
+Space&1&4461&758&32&4552&1,881&30&4417&4,661&28\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Conclusion of the proof of Lemma~\ref{lem:reserve}]
+The tensors have sizes $118\times118\times40$ in frequency and
+$118\times235\times79$ in space. Table~\ref{tab:tensor} records the
+integer computation. Each binary tree has one more leaf than split,
+and all $120{,}429=99{,}794+20{,}635$ leaves pass, with the two
+summands counting frequency and space, respectively. The lower controls
+prove positivity throughout each closed region. Undoing the positive
+factors in~\eqref{eq:targets} gives the two strict inequalities.
+\end{proof}
+
+\section{Two corrections to the Hermite block}\label{sec:filter}
+
+To use the Fourier margin in Lemma~\ref{lem:reserve}, we want a
+function $h$ for which $\F h$ is bounded above by $W$ and $h(0)$
+is as large as possible. Fourier inversion suggests taking $\F h$
+close to $W$. We must also control the negative part of $h$ outside
+the octahedron, since we intend to subtract it.
+
+\subsection{Gaussian filters}
+For a real symmetric positive definite matrix $A$ use column notation
+in $q_A(y)=y^TAy/2$, and define
+\begin{equation}\label{eq:pairs}
+ K_{A,m}(y)=W_m(q_A(y)),\qquad
+ h_{A,m}(x)=\frac{e^{-q_{A^{-1}}(x)}}{\sqrt{\det A}}\,
+                 \Lag m(q_{A^{-1}}(x)).
+\end{equation}
+Here the generalized Laguerre polynomial is
+\[
+ \Lag m(t)=\sum_{j=0}^m(-1)^j\binom{m+3/2}{m-j}\frac{t^j}{j!}.
+\]
+To verify that $\F h_{A,m}=K_{A,m}$, sum the latter functions to get
+\[
+ \sum_{m\ge0}z^m K_{A,m}(y)=(1-z)^{-1}e^{-(1-z)q_A(y)}.
+\]
+Its inverse transform is
+\[
+ \frac{(1-z)^{-5/2}}{\sqrt{\det A}}
+ \exp\left(-\frac{q_{A^{-1}}(x)}{1-z}\right).
+\]
+Writing $t=q_{A^{-1}}(x)$, expand $e^{-tz/(1-z)}$ and then use the
+binomial series. The coefficient of $z^m$ is exactly $h_{A,m}$.
+Gaussian domination for $|z|$ small justifies coefficient extraction
+under the integral.
+
+\begin{table}[ht]
+\caption{The five filters. A row has total weight $1/5$, shared equally
+among its terms. For a nonradial row we use the distinct unoriented
+lines obtained by signed permutations. In every row
+$\sqrt{\det A}=r^p$.}
+\label{tab:filters}
+\centering
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Type & Representative direction & $r$ & $p$ & Terms\\
+\midrule
+Radial & all directions & $1001/1000$ & 3 & 1\\
+Radial & all directions & $201/200$ & 3 & 1\\
+Vertex axis & $(1,0,0)$ & $101/100$ & 1 & 3\\
+Edge normal & $(1,1,0)/\sqrt2$ & $203/200$ & 1 & 6\\
+Face normal & $(1,1,1)/\sqrt3$ & $51/50$ & 1 & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Use $m=108$ and the matrices in Table~\ref{tab:filters}. In the
+two radial rows use $A=r^2I$. For a unit vector $v$ along one of the
+lines in the other rows use
+\[
+ A=I+(r^2-1)vv^T,\qquad A^{-1}=I+(r^{-2}-1)vv^T.
+\]
+Write $h,K$ for the averages of $h_{A,108},K_{A,108}$ with the
+indicated weights. Both functions are $O_h$-invariant, and the
+polynomial factors have degree $216$. Since $A\succeq I$ and
+$W_m'(s)=-e^{-s}s^m/m!$, we have
+\[
+ 0<K(y)\le W(s(y)),\qquad K(0)=1.
+\]
+The height gained per unit of spectral margin at the origin is
+\begin{equation}\label{eq:height}
+ H=h(0)=\frac{\Lag{108}(0)}5\sum_{\text{rows}}r^{-p},
+ \qquad 848.325578276707<H<849,
+\end{equation}
+by rational evaluation of the binomial coefficient at zero.
+
+\begin{lemma}\label{lem:lag}
+If $\norm{x}_1\ge R$, then $h(x)\ge-W(s(x))/200$.
+\end{lemma}
+\begin{proof}
+Set $\kappa=(51/50)^2=2601/2500$ and let $t=q_{A^{-1}}(x)$.
+The eigenvalue bounds and $\norm{x}_1^2\le3\norm{x}_2^2$ give
+\[
+ 10<\frac{R^2}{6\kappa}\le t\le s(x)\le\kappa t.
+\]
+The two univariate inequalities we need are
+\begin{align*}
+ 200\Lag{108}(t)+
+ \left(1-\frac{(\kappa-1)t}{64}\right)^{64}E_{108}(\kappa t)&>0
+       &&(10\le t\le450),\\
+ \Lag{108}(t)&>0 &&(450\le t).
+\end{align*}
+Here are details of the rational check, including the subdivision
+points. For a polynomial $p$ of degree $m$, clear denominators and
+write $p(u+x)=\sum_j a_jx^j$ in the resulting units. On $[u,v]$
+test the $m+1$ integers
+\[
+ \sum_{j=0}^i \binom{m-j}{i-j}a_j(v-u)^j\qquad (0\le i\le m).
+\]
+These are the coefficients of $(1+z)^m p((u+vz)/(1+z))$.
+For the first polynomial all are positive on each interval with
+consecutive endpoints in
+\[
+ 10,\quad37,\quad65,\quad120,\quad230,\quad450.
+\]
+The constant and leading coefficients include both endpoints.
+For the infinite tail all coefficients of $\Lag{108}(450+z)$ are
+positive. These are the five finite checks and the one tail check in
+\texttt{lag\_check}.
+
+The parenthesis in the first comparison is positive on $[10,450]$,
+and its $64$th power is at most $e^{-(\kappa-1)t}$. Multiplication
+by $e^{-t}$ and division by $\sqrt{\det A}\ge1$ now give
+\[
+ h_{A,108}(x)\ge-\tfrac1{200}W(\kappa t)
+                \ge-\tfrac1{200}W(s(x)).
+\]
+The same bound holds after averaging.
+\end{proof}
+
+\subsection{The cube}
+The preceding subtraction costs at most one two-hundredth of our
+spatial margin. We use the rest to increase the integral of the
+test function. A convolution square is convenient since it has
+nonnegative Fourier transform. The polar of the unit octahedron is
+a cube, and the convolution square of a cube gives a product of
+tent functions to which we can apply the arithmetic-geometric mean
+inequality.
+
+Put $b=203/20$ and $\delta=10^{-24}$. Let $\psi$ be the product of
+three identical even smooth functions on the line, each of integral
+one and proportional on $|u|<\delta/2$ to
+$\exp(-1/(1-(2u/\delta)^2))$, with value zero elsewhere.
+For $D_b=[-b/2,b/2]^3$ and $\widetilde g(x)=g(-x)$ set
+\[
+ g_b=b^{-3/2}\one_{D_b}*\psi,\qquad
+ \Phi_b=g_b*\widetilde g_b
+       =\left(\prod_{i=1}^3(1-|x_i|/b)_+\right)*(\psi*\widetilde\psi).
+\]
+Here $t_+=\max(t,0)$, and the identity follows by intersecting two
+translated cubes. We abbreviate $\Phi_b$ to $\Phi$ when the width is
+understood. The smoothing makes $\Phi$ a compactly supported smooth
+function. It is $O_h$-invariant, $\wh\Phi=|\wh g_b|^2\ge0$, and
+\begin{equation}\label{eq:cubeheights}
+ (1-\delta/b)^3\le\Phi(0)\le1,\qquad \wh\Phi(0)=b^3.
+\end{equation}
+Indeed the smoothing kernel has mass one and support in
+$[-\delta,\delta]^3$, and $\int g_b=b^{3/2}$.
+
+\begin{lemma}\label{lem:cube}
+On $\norm{x}_1\ge R$ one has $\Phi(x)\le(2/5)W(s(x))$.
+\end{lemma}
+\begin{proof}
+Put $\eta=1/100$. Since $\eta>\delta$, it suffices to work on the
+box $|x_i|\le b+\eta$. There
+\[
+ \Phi(x)\le\prod_{i=1}^3(1+\eta/b-|x_i|/b)
+       \le\left(1+\frac{\eta}{b}-\frac{\norm x_1}{3b}\right)^3.
+\]
+For $s=s(x)\le65$ the claim follows from
+$(1+\eta/b-R/(3b))^3<(2/5)W(65)$ and monotonicity.
+For larger $s$ use $2s\le(b+\eta)\norm x_1$. Since
+$3(b+\eta)^2/2<155$, the remaining support is covered by the $180$
+shells $j/2\le s\le(j+1)/2$, $130\le j<310$. The rational check
+on each shell is
+\[
+ \left(1+\frac{\eta}{b}-\frac{j}{3b(b+\eta)}\right)_+^3
+       <\frac25 W((j+1)/2).
+\]
+The left side bounds $\Phi$ from above and the right side bounds
+$(2/5)W(s)$ from below. In this and the first comparison
+\texttt{kernel\_check} uses the lower exponential bound described in
+Section~\ref{sec:elementary}.
+\end{proof}
+
+\section{The auxiliary function and its score}\label{sec:finish}
+
+\subsection{Choosing the two amplitudes}
+There is a simple optimization we can carry out before searching for
+the Hermite coefficients. Suppose for the moment that we have any
+block satisfying Lemma~\ref{lem:reserve} and $6<\rho<6.1$. Consider
+\[
+ F_{d,a}=F_0-dh+a\Phi,\qquad
+ 0\le d\le\eps,\quad a\ge0,\quad \frac{d}{200}+\frac25a\le\eps.
+\]
+Lemmas~\ref{lem:lag} and~\ref{lem:cube} give
+\begin{align*}
+ F_{d,a}(x)&<(-\eps+d/200+2a/5)W(s(x))\le0
+                        &&(\norm{x}_1\ge R),\\
+ \F F_{d,a}(y)&>(\eps-d)W(s(y))\ge0 &&(y\in\R^3).
+\end{align*}
+The two heights are positive. More precisely,
+\begin{equation}\label{eq:score}
+ U(F_{d,a})=V\frac{N}{D}
+       =V\frac{1-dH+a\Phi(0)}{C_0(\rho-d)+ab^3},
+ \qquad 0.99<N<1.01,\quad75<D<100.
+\end{equation}
+Here we have used $15<C_0<16$ and~\eqref{eq:height}.
+
+At fixed $d$, increasing $a$ decreases the quotient, since
+$D\Phi(0)-Nb^3<100-0.99b^3<0$. Thus $a=5\eps/2-d/80$ is best.
+Along that edge the derivatives with respect to $d$ satisfy
+\[
+ N'=-H-\Phi(0)/80<-848,\qquad -30<D'=-C_0-b^3/80<0.
+\]
+Consequently $N'D-ND'<-848\cdot75+1.01\cdot30<0$. We arrive at
+\begin{equation}\label{eq:final}
+ \boxed{F=F_0-\eps h+\frac{199}{80}\eps\Phi.}
+\end{equation}
+This solves the optimization under our sufficient inequalities for
+the two amplitudes. With those amplitudes fixed, the quotient decreases
+strictly with $\rho$. A target for $\rho$ is a linear inequality in
+$f,g$, and both sign conditions in Lemma~\ref{lem:reserve} are linear
+in the Hermite coefficients after multiplication by $f>0$. We make
+no optimality claim for the resulting vector or the five filter rows.
+
+The final function genuinely uses different Gaussian scales. Along
+a face normal, the slowest exponential has decay rate
+$1/(2(51/50)^2)$ in squared distance. Every rate along a vertex axis
+is strictly larger, because the largest stretch is attained only along
+the face normals. The leading coefficients for equally slow terms
+have the same sign, and the compact term eventually vanishes. Thus
+no polynomial times a single isotropic Gaussian represents $F$.
+
+\subsection{Elementary enclosures}\label{sec:elementary}
+We give the rounding rules since a comparison of two scores can be
+more sensitive to rounding than either score separately. For $\pi$
+use
+\[
+ \pi=16\arctan(1/5)-4\arctan(1/239).
+\]
+The angle on the right after division by four lies between zero and
+$\pi/2$ and has tangent one by the addition formula. The partial
+sums with $106$ and $107$ terms bracket each arctangent by alternation.
+Combining opposite endpoints gives $\pi_0<\pi<\pi_1$. To bound the
+square root of a positive rational $q$ on the mesh $1/z$, take
+$\lfloor\sqrt{\lfloor z^2 q\rfloor}\rfloor$ and the next integer,
+then divide by $z$. For $C_0$ use $(2\pi_0)^3$ at the lower endpoint
+and $(2\pi_1)^3$ at the upper with $z=10^{95}$. Denote the resulting
+bounds by $C_-,C_+$. They differ by $10^{-95}$.
+
+To bound $e^{-q}$ from below for $0\le q\le512$, round $q/512$
+up to $t$ on the $10^{-148}$ mesh. At $t$ use the odd Taylor sum
+for $e^{-t}$ through degree $99$. Starting with $v_{100}=1$, set
+$v_j=1-tv_{j+1}/j$ for $j=99,\ldots,1$, rounding down for odd $j$
+and up for even $j$ on the same mesh. Each step reverses the effect
+of the preceding error. Thus $v_1$ bounds the odd sum from below,
+and the Taylor remainder is nonnegative. The calculation checks
+$v_1>0$. Nine squarings rounded down give the desired lower bound.
+For upper bounds at small arguments we use an even Taylor sum,
+whose remainder is nonpositive.
+
+\begin{proof}[Conclusion of the proof of Theorem~A]
+For the uncorrected block, applying the square root rule to
+$(V/\rho)^2/(2\pi)^3$ on the $10^{-32}$ mesh gives
+\[
+ 0.94784996000000902491149806416420
+ <U(F_0)<0.94784996000000902491149806416421.
+\]
+For the corrected function put $d=\eps$ and $a=199\eps/80$.
+In view of~\eqref{eq:cubeheights} and~\eqref{eq:score}, rational
+lower and upper endpoints are
+\begin{equation}\label{eq:encl}
+ \ell=V\frac{1-dH+a(1-\delta/b)^3}{C_+(\rho-d)+ab^3},
+ \qquad
+ u=V\frac{1-dH+a}{C_-(\rho-d)+ab^3}.
+\end{equation}
+With outward decimal rounding the result is
+\begin{equation}\label{eq:long}
+ \begin{aligned}
+ 0.947849951725290062242564350911324
+   &<U(F)\\
+   &<0.947849951725290062242564350911325.
+ \end{aligned}
+\end{equation}
+The Hermite block alone already passes the threshold $0.94785$.
+The two corrections give $U(F_0)-U(F)>0.0000000082747189626$.
+The Schwartz function~\eqref{eq:final} is admissible. Rounding its
+upper endpoint upwards to fifteen places proves the assertion.
+\end{proof}
+
+\section{How much has the bound improved?}\label{sec:compare}
+
+The two ends of~\eqref{eq:long} bound the score of one function.
+A lower endpoint for such a score says nothing by itself about how
+small the infimum can be. It does, however, let us compare two
+constructions even when they are very close.
+
+Use~\eqref{eq:hermite} for each of the old vectors with the same
+$R=163/20$. The half-degrees are $75$ for v8 (\texttt{gauss150.json})
+and $87$ for v10 (\texttt{gauss174.json}). For reference, their
+uncorrected quotients satisfy
+\begin{align*}
+ 0.94792323855371467357836478752155
+ &<U_{0,8}<0.94792323855371467357836478752156,\\
+ 0.94789969999999982094633318132306
+ &<U_{0,10}<0.94789969999999982094633318132307.
+\end{align*}
+These follow from the two sums at zero, exactly as in the proof of
+Theorem~A. The v9 construction used the v8 vector. Both v9 and v10
+gave equal weights to two anisotropic orbits and used equal amplitudes
+$d=a$. Their parameters were
+\[
+\begin{array}{c c c l}
+ & b & d=a & H\\
+ \text{v9}&43/5&14/10^{11}&
+ \Lag{72}(0)(20/21+40/41)/2\\
+ \text{v10}&46/5&3/10^{11}&
+ \Lag{86}(0)(100/103+40/41)/2 .
+\end{array}
+\]
+In particular $450<H_9<472$ and $596<H_{10}<597$.
+Substituting into~\eqref{eq:encl} gives outward bounds
+\begin{align*}
+ 0.947923177489906474940448642643
+ &<U_9<0.947923177489906474940448642644,\\
+ 0.947899682833233931495066096466989
+ &<U_{10}<0.947899682833233931495066096466990.
+\end{align*}
+The gain from v9 to v10 exceeds $0.000023494656672543445382546176$.
+Only the heights of these earlier tests enter the comparison. The
+proof of Theorem~A requires no earlier sign verification.
+
+Let $\ell_{10}$ be the \emph{unrounded rational} lower endpoint
+from~\eqref{eq:encl} for v10, and retain $u$ for the unrounded
+upper endpoint for v11. Write
+\[
+ l_{10}^{\mathrm{dec}}=0.947899682833233931495066096466989,\qquad
+ D_*=0.972912750.
+\]
+Thus $l_{10}^{\mathrm{dec}}<\ell_{10}$, while the short decimal
+$0.947849951725291$ exceeds $u$. Cross multiplication before any
+decimal conversion gives
+\begin{align*}
+ \ell_{10}-u&>0.0000497311079438692525017455556642549023,\\
+ l_{10}^{\mathrm{dec}}-u&>0.000049731107943869252501745555664,\\
+ u-18/19&<0.0004815306726584832951960,\\
+ \frac{D_*-u}{D_*-18/19}&>0.9811492142286990621386811.
+\end{align*}
+The last inequality gives the improvement of more than $98.11492142\%$
+in Table~\ref{tab:headline}. Subtracting the displayed endpoints
+gives exactly
+\[
+ l_{10}^{\mathrm{dec}}-0.947849951725291
+        =0.000049731107942931495066096466989.
+\]
+
+\section{Obstructions with a fixed Hermite vector}\label{sec:obstruct}
+
+Can we get the improvement in Theorem~A simply by finding better
+corrections to an old polynomial? We give two restrictions on this
+approach. A single small Fourier value will limit the possible
+subtraction for a large class of filters. For plain Gaussians we can
+allow arbitrary eccentricity by using an entire orbit of that value.
+
+Use the notation $F_0,G,f,g,\rho$ for the chosen old vector, and put
+$U_0=V/(C_0\rho)$. Use the following constants throughout this section.
+The integer $m_*$ bounds the filter order, and $c_*$ will bound the
+ratio between a spatial height and a Fourier value.
+\[
+ \begin{array}{c c c c c c}
+ \text{Vector}&b&\eps_*&m_*&c_*&10^6 y_*\\
+ \text{v8}&43/5&14/10^{11}&72&472&(118111,852643,1322859)\\
+ \text{v10}&46/5&3/10^{11}&108&859&(461454,749278,1232448)
+ \end{array}
+\]
+
+\begin{proposition}\label{prop:fixed}
+For each of the two fixed vectors consider the following finite sums
+with $d_j\ge0$ and real symmetric positive definite $A_j$.
+\begin{enumerate}
+ \item[(i)] For filtered subtractions with a cube, use
+ \[
+ F_0-\sum_j d_j h_{A_j,m_j}+b_0\Phi_b,\quad
+ 0\le b_0\le\eps_*,\quad I\preceq A_j\preceq2I,\quad
+ 0\le m_j\le m_*,
+ \]
+ where $m_j$ is an integer and $\Phi_b$ has the indicated old width.
+ \item[(ii)] For centered plain Gaussian subtractions, use
+ \[
+ F_0-\sum_j d_j h_{A_j,0}
+ \]
+ with no further restriction on the matrices.
+\end{enumerate}
+Every admissible function in the indicated class has score strictly
+greater than the corresponding entry below.
+\[
+\begin{array}{c cc}
+ &\text{\rm(i) Filtered with cube}&\text{\rm(ii) Plain Gaussians}\\
+ \text{\rm v8}&0.947923165595313189&0.947916199589162866\\
+ \text{\rm v10}&0.947899516093176648&0.947888967237112531
+\end{array}
+\]
+\end{proposition}
+
+\begin{proof}
+Write $y_*=(a_1,a_2,a_3)$. Both rows have
+\begin{equation}\label{eq:coordinates}
+ 0<a_1<a_2<a_3\le2a_2,\quad
+ \norm{y_*}_2^2<5/2,\quad
+ \max\{a_1^2,(a_2-a_1)^2/2\}<27/100.
+\end{equation}
+We need the upper rational
+\[
+ u_*=\frac{P_-(y_*^2)}{f}\sum_{i=0}^{30}\frac{(-s(y_*))^i}{i!}.
+\]
+For half-degree $n_0$ the polynomial evaluation has common denominator
+$10^{12n_0}$. For v8 we use the ordinary power expansion. For v10
+we first form the integers $10^{12j}H_{2j}(a_i)$ and multiply each
+product of three by $10^{12(87-|p|)}$. In both cases the polynomial
+value is positive. The even Taylor estimate gives
+\[
+ 0<G(y_*)\le u_*<
+ \begin{cases}
+ 0.00000000014733470961&\text{for v8},\\
+ 0.00000000022465630551&\text{for v10}.
+ \end{cases}
+\]
+All numerical comparisons below use $u_*$ before decimal rounding.
+
+\smallskip
+\noindent\emph{Filtered subtractions.}
+The Fourier transform of the smoothed cube at $y_*$ contains the
+factors $\sin(ba_i/2)/(ba_i/2)$ squared. The smoothing contributes
+a factor of modulus at most one. Hence
+\[
+ 0\le\F\Phi_b(y_*)\le J_b
+   :=\frac{b^3}{15}\prod_{i=1}^3\min\{1,2/(ba_i)\}^2<1/10,
+\]
+since $C_0>15$. Fourier positivity of the modified function implies
+\[
+ \sum_j d_j K_{A_j,m_j}(y_*)\le u_*+\eps_*J_b.
+\]
+For $m=0,\ldots,m_*$ the finite comparisons
+\[
+ \binom{m+3/2}m<c_*e^{-5/2}E_m(5/2)
+\]
+follow by using the lower bound of Section~\ref{sec:elementary}
+at $5/2$ and summing the indicated rational series. Now
+$q_{A_j}(y_*)<5/2$ and $\det A_j\ge1$, so
+$h_{A_j,m_j}(0)\le c_*K_{A_j,m_j}(y_*)$. The numerator height can
+therefore decrease by at most $c_*(u_*+\eps_*J_b)$. The integral is
+at most $C_0\rho+\eps_* b^3$. The numerator estimate is positive, so
+\begin{equation}\label{eq:filterob}
+ U\ge U_0\,\frac{1-c_*(u_*+\eps_*J_b)}{1+\eps_*b^3/(15\rho)}.
+\end{equation}
+This gives column~(i) by rational comparison, using the upper square
+root bound for $C_0$ on the $10^{-90}$ mesh in $U_0$.
+
+\smallskip
+\noindent\emph{Plain Gaussians.}
+Omit terms with $d_j=0$. Necessarily $A_j\succeq I$. Otherwise on
+a ray on which $q_{A_j}(y)<s(y)$ the single positive Fourier term
+$d_j e^{-q_{A_j}(y)}$ would eventually exceed $G(y)$, a polynomial
+times $e^{-s(y)}$. All the terms being subtracted have the same sign.
+
+Put $r=61/10$ and first suppose $\sqrt{\det A}\le r$. Let
+$\lambda_1\ge\lambda_2\ge\lambda_3\ge1$ be the eigenvalues of $A$.
+Choose signed and permuted coordinates so that a unit top eigenvector
+$v$ satisfies $v_1\ge v_2\ge v_3\ge0$. Among the orbit points
+$(\pm a_1,-a_2,a_3)$ choose the sign giving smaller absolute
+projection on $v$. Its projection has magnitude $|t-a_1v_1|$ for
+$t=|a_3v_3-a_2v_2|\le a_2v_2$, by~\eqref{eq:coordinates}.
+When $t\le a_1v_1$ this is at most $a_1$. Otherwise it is at most
+\[
+ a_2v_2-a_1v_1\le(a_2-a_1)v_2\le(a_2-a_1)/\sqrt2,
+\]
+since $2v_2^2\le v_1^2+v_2^2\le1$. Thus for the chosen point $y'$
+the squared projection is less than $27/100$.
+
+If $\lambda_1\le r$, then $2q_A(y')\le(5/2)r=61/4$.
+Otherwise $r\le\lambda_1\le r^2$ and
+$\lambda_2\le r^2/\lambda_1\le\lambda_1$, whence
+\[
+ 2q_A(y')\le
+ \frac{27}{100}\lambda_1+
+ \left(\frac52-\frac{27}{100}\right)\frac{r^2}{\lambda_1}\le61/4.
+\]
+Convexity reduces the last inequality to the two endpoints.
+Consequently at one of the $24$ orbit points modulo inversion
+we have $K_{A,0}(y')\ge e^{-61/8}>1/2100$.
+The choice of point may depend on $A$. Summing the $24$ Fourier
+inequalities still bounds the sum of all coefficients with
+$\sqrt{\det A_j}\le r$ by $\gamma=24\cdot2100\,u_*$, because $G$
+is invariant. This bounds their combined cost at zero as well.
+
+Let $D$ be the remaining coefficient sum. These terms cost at most
+$D/r$ at zero. Positivity of the integral gives
+$0\le D\le\sum_j d_j<\rho$, and rational substitution gives
+$\rho<r(1-\gamma)$ in both rows. In particular
+$1-\gamma-D/r>0$. We may enlarge the denominator by ignoring the
+small-determinant terms there, obtaining
+\[
+ \frac{U}{U_0}\ge\frac{1-\gamma-D/r}{1-D/\rho}\ge1-\gamma.
+\]
+Evaluating $U_0(1-\gamma)$ with the same directed rounding as
+in~\eqref{eq:filterob} gives column~(ii).
+\end{proof}
+
+Even the smaller obstruction for v10 exceeds the new score.
+The proof uses the old Fourier value at $y_*$ and gives no such
+restriction after refitting the Hermite vector.
+
+\section{A test on the torus}\label{sec:torus}
+
+We turn to Theorem~B and return to $R=6$. Fix $2\le n\le8$, set
+$\Gamma=nL$, $M=38n$, and write $\T_n=\R^3/\Gamma$. A feasible
+periodic measure gives a finite measure $\nu$ on $\T_n$ with an
+atom of mass one at zero. By periodicity its remaining mass is
+supported on the closed set
+\[
+ \A_n=\{x\bmod\Gamma:\norm{x-p}_1\ge6
+                     \text{ for all }p\in\Gamma\}.
+\]
+The gap only bounds the distance to the origin class. Two other
+support points may be arbitrarily close to one another.
+
+\subsection{From a strict sign to uniqueness}
+The desired upper bound on the mass of $\nu$ is $n^3$, since the
+covolume is $38n^3$. A polynomial with the following properties
+will give both the bound and its equality case.
+
+\begin{lemma}\label{lem:torustest}
+On each $\T_n$ there is a trigonometric polynomial $T$ with
+nonnegative Fourier coefficients and constant coefficient one such
+that
+\begin{equation}\label{eq:torusgoal}
+ T(0)=n^3,\qquad T\le0\text{ on }\A_n,\qquad
+ \{x\in\A_n:T(x)=0\}=(L/\Gamma)\setminus\{0\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~B assuming Lemma~\ref{lem:torustest}]
+Write $m=\nu(\T_n)$. The constant term of the polynomial contributes
+$m$ to its integral. Every other character has nonnegative integral
+by~\eqref{eq:period} and Fourier positivity. On the other hand only
+the unit atom at zero can contribute positively in space. Hence
+\[
+ m\le\int_{\T_n}T\dd\nu\le n^3,\qquad
+ 36\,\wh\mu(\{0\})=\frac{36m}{38n^3}\le\frac{18}{19}.
+\]
+The polynomial is real and even, so the same mass inequality follows
+using just the real parts of the character integrals.
+
+Suppose equality holds under the hypotheses of the theorem. Then
+$\int_{\A_n}(-T)\dd\nu=0$. For every positive integer $j$, the
+subset of $\A_n$ on which $T\le-1/j$ has measure zero. Their union
+is the entire strict negativity set. Thus all the mass lies on
+$L/\Gamma$. This deduction applies to any positive Borel measure,
+regardless of how its mass was distributed initially.
+
+There are now $n^3$ weights $w(z)$ at $zB$, with
+$z\in(\Z/n\Z)^3$. Each character of this finite group extends to
+$\T_n$ by the frequency $kC/M$, because $BC^T=38I$. The finite
+Fourier coefficients $\wh w(k)$ are consequently real and nonnegative.
+By inversion,
+\[
+ w(z)=\frac1{n^3}\sum_{k\bmod n}\wh w(k)e^{2\pi i k\cdot z/n}
+ \le \frac1{n^3}\sum_{k\bmod n}\wh w(k)=w(0)=1,
+\]
+where the inequality follows by taking absolute values. Since their
+sum is $n^3$, all weights are one. Conversely the comb of $L$ has
+this score by Section~\ref{sec:setup}.
+\end{proof}
+
+It remains to prove the lemma. We first construct the polynomial and
+verify its values and certain first derivatives on $L$. Then we
+cover $\A_n$ by closed simplices and check the sign on each simplex.
+
+\subsection{The coefficients and their residue classes}
+We specify each polynomial by a list of integers, in the files
+\texttt{period2.json} through \texttt{period8.json}. For $n\le4$ the entries are
+$n,D$ and a list of rows $(k_1,k_2,k_3,w)$. For $n\ge5$ there is
+also a triple of positive integers before the list, and each row has
+one more entry $h$. For $n=7,8$ there is a further entry $q$. Give
+missing entries the value zero. Put
+\[
+ \eta_n=\begin{cases}
+   \sqrt5& (2\le n\le6),\\
+   2\cos(2\pi/7)& (n=7),\\
+   \sqrt2& (n=8),
+ \end{cases}
+ \qquad b_k=w+h\eta_n+q\eta_n^2.
+\]
+Here $h=0$ for $n=6$ and $q=0$ for $n=8$. Thus the weights for
+$n=2,3,4,6$ are rational. For $7L$ we work in
+$\Q(2\cos(2\pi/7))$, and for $8L$ in $\Q(\sqrt2)$.
+Pairing the nontrivial seventh roots of unity with their inverses
+shows that $\eta_7$ satisfies
+\[
+ X^3+X^2-2X-1=0.
+\]
+This cubic has no rational root. It increases strictly from a negative
+to a positive value on $[1,2]$, which contains $\eta_7$.
+
+For each of the three cyclic shifts $k'$ of $k=(k_1,k_2,k_3)$,
+including repetitions, put $t=k'C$ and $\alpha=b_k/(3D)$. Define
+\begin{equation}\label{eq:T}
+ T(x)=1+\sum_{t,\alpha}\alpha\cos(2\pi t\cdot x/M).
+\end{equation}
+For example, for $2L$ we have $D=30$ and the entire list of rows is
+\[
+ (-2,0,1,2),\quad(-2,1,0,6),\quad(-1,-1,1,30),\quad
+ (-1,0,0,82),\quad(-1,0,1,90).
+\]
+For $7L$ the $3{,}673$ rows give $11{,}019$ terms, and for $8L$
+the $5{,}494$ rows give $16{,}482$ terms. Every $\alpha$ is
+strictly positive by the rational enclosure in
+Appendix~\ref{app:round}. The frequencies $t/M$ belong to
+$\Gamma^*$. Both $T$ and $\A_n$ are invariant under cyclic shifts
+of the coordinates and inversion, since $B,C$ are circulant and
+the cosine is even.
+
+Let $r$ run over $(\Z/n\Z)^3$. In the sums
+\[
+ m_r=\sum b_k,\qquad B_r=\sum b_k\sigma t
+\]
+include a term for each row, shift and sign $\sigma=\pm1$ with
+$\sigma k'\equiv r\bmod n$. Count both signs even if they agree
+modulo $n$. Summing in the indicated power basis gives
+\begin{equation}\label{eq:residues}
+ m_0=0,\quad B_0=0,\qquad m_r=6D\quad(r\ne0).
+\end{equation}
+Explicitly, for each signed shift add $(w,h,q)$ and its multiples
+by the three entries of $\sigma t$ to the four triples for that
+residue. The mass triple at a nonzero residue must be $(6D,0,0)$.
+For example, when $n=2$, a residue with one nonzero entry receives
+$2(2+6+82)=180$, one with two nonzero entries receives $2\cdot90=180$,
+and $(1,1,1)$ receives $6\cdot30=180$. Each is $6D$, as required.
+
+In particular there are no nonconstant terms with trivial
+restriction to $L$, and $\sum\alpha=n^3-1$. At $zB$ the signed
+character depends only on the residue, so
+\[
+ T(zB)=1+\sum_{r\ne0}\frac{m_r}{6D}e^{2\pi i r\cdot z/n}
+      =n^3\one_{\{z\equiv0\bmod n\}}.
+\]
+This proves all the claimed lattice values, including the exact
+zeros we will need for the sign argument.
+
+\subsection{First moments and contact normals}\label{sec:first}
+We will use exact first derivatives where they vanish. At $v=z'B$
+the directional derivative along $e$ is
+\begin{equation}\label{eq:deriv}
+ \partial_eT(v)=-\frac{2\pi}{6MD}
+      \sum_{r\bmod n}\sin(2\pi r\cdot z'/n)\,B_r\cdot e,
+\end{equation}
+by pairing the two signs. For $n=2$ all the sines vanish. We normalize
+the other sine values by setting
+\[
+ s_n(j)=\frac{2\sin(2\pi j/n)}{\sin(2\pi/n)}\quad(n>2),\qquad
+ s_2(j)=0.
+\]
+For $n>2$ these odd periodic functions take value $2$ at $1$ and
+vanish at zero and at integral half-periods. The remaining values
+needed in the first half of a period are
+\begin{align*}
+ s_5(2)&=\sqrt5-1,& s_6(2)&=2,\\
+ s_7(2)&=2\eta_7,&s_7(3)&=2(\eta_7^2-1),\\
+ s_8(2)&=2\sqrt2,&s_8(3)&=2.
+\end{align*}
+These follow from the double and triple angle formulas, using
+$X^2+X-1=0$ for $X=2\cos(2\pi/5)$ by the fifth root sum. For
+$n\le4$ we test the vanishing of
+$\sum_r s_n(r\cdot z')B_r\cdot e$ directly in integers.
+
+For $5\le n\le8$ the first moments have a useful special form.
+Let $\mathcal C$ consist of the distinct cyclic shifts of
+$(1,0,0),(1,1,0),(1,1,1)$, and give $z\in\mathcal C$ the integer
+$d_z$ in the corresponding position of the triple preceding the
+rows. These are precisely the seven representatives of contact pairs
+in Section~\ref{sec:setup}. No component of $zB$ vanishes. The data
+satisfy the identities
+\begin{equation}\label{eq:moment}
+ B_r=3M\sum_{z\in\mathcal C}d_z\,\sgn(zB)\,s_n(r\cdot z)
+        \qquad (r\ne0),
+\end{equation}
+where the sign is componentwise. The integer check compares each
+of the last three triples in the accumulation for~\eqref{eq:residues}
+with the coefficients of $1,\eta_n,\eta_n^2$ on the right, using
+the values above.
+
+To see the effect of these equations, use the product-to-sum formula
+and finite character orthogonality to get
+\[
+ \sum_r s_n(r\cdot z)s_n(r\cdot z')
+ =\frac{2n^3}{\sin^2(2\pi/n)}
+   \big(\one_{\{z'\equiv z\}}-\one_{\{z'\equiv-z\}}\big),
+\]
+with congruences modulo $n$. The fourteen signed representatives
+are distinct modulo these periods. By~\eqref{eq:deriv} and
+\eqref{eq:moment}, at every other lattice class the gradient vanishes.
+At a contact its direction is the negative of the outward normal
+to the excluded ball, using the lift at the contacting translate.
+In particular it vanishes in every tangential direction. This
+explains why only three contact scales suffice to prescribe the
+first moments at all the residues.
+
+\section{Covering the allowed set}\label{sec:cover}
+
+The fact that the gap is octahedral makes possible an exact
+decomposition into small cells. Introduce four coordinates whose sum
+is zero by setting
+\[
+ u_0=(x_1+x_2+x_3)/2,\qquad u_i=x_i-u_0\quad(1\le i\le3).
+\]
+Then $x_i=u_0+u_i$ and $2\max_i|u_i|=\norm x_1$, since the four
+linear forms $2u_i$ and their negatives exhaust the sign choices.
+The integral points of the hyperplane correspond to the lattice
+\[
+ D_3=\{x\in\Z^3:x_1+x_2+x_3\text{ is even}\}.
+\]
+It contains $\Gamma$ with index $19n^3$. Thus translates by $\Gamma$
+act by integer shifts in the four coordinates.
+
+\subsection{All dimensions of the decomposition}
+Cut the hyperplane by every integer coordinate plane. For a relatively
+open cell write $p_i=\lfloor u_i\rfloor$, let $A$ be the set of
+indices with fractional coordinates, and put $j=-\sum_i p_i$.
+Either $A=\varnothing$ and $j=0$, or $1\le j<|A|$. The vertices of
+the closure are
+\begin{equation}\label{eq:vertices}
+ p+\one_J,\qquad J\subseteq A,\quad |J|=j,
+\end{equation}
+where $\one_J$ is the indicator vector. Indeed any two fractional
+coordinates allow a small perturbation in opposite directions, and a
+single fractional coordinate is impossible. The indicated integral
+points are all extreme since each coordinate is at an endpoint.
+
+For fixed $A,j$, pass from $p$ to the integer point $p+j e_0$ on
+the hyperplane, where $e_0$ is the first coordinate vector. If $x$
+is the corresponding element of $D_3$, label the cell by
+$xC^T\bmod M$. Two labels agree exactly when the base points differ
+by a vector of $\Gamma$, by $BC^T=38I$. We take
+\[
+ 0\le x_1,x_2<n,\qquad 0\le x_3<M,\qquad x\in D_3.
+\]
+Enumeration gives $19n^3$ distinct labels in each case, which is
+the full index. For any of these base points one recovers the
+vertices by adding the images of $\one_J-j e_0$.
+
+On each relatively open cell the answer to $\norm x_1<6$ is
+constant. In the four coordinates the criterion is
+\[
+ -3\le p_i\le2\quad(i\in A),\qquad
+ -2\le p_i\le2\quad(i\notin A).
+\]
+Enumerate just these floors with sum $-j$ and delete their labels.
+Reduction modulo $\Gamma$ thus removes the open balls around
+\emph{all} translates of the origin. Each remaining closure lies
+in $\A_n$ by closedness. Conversely every allowed point belongs to
+the relatively open cell specified by its fractional coordinates.
+We must consider all dimensions in this step. In particular, for
+$2L$ there are allowed faces with no allowed three-dimensional
+neighbor.
+
+\begin{table}[t]
+\caption{The cells surviving the open gap, by dimension, with counts
+after removing contained cells and taking orbits. The last column
+counts closed simplices after triangulation of orbit representatives.}
+\label{tab:cover}
+\centering\small
+\begin{tabular}{@{}crrrrrrr@{}}
+\toprule
+$n$ & $3$-cells & $2$-cells & Edges & Points & Maximal cells & Orbits & Simplices\\
+\midrule
+2 & 30 & 216 & 252 & 67 & 126 & 21 & 24\\
+3 & 1,113 & 3,104 & 2,418 & 428 & 1,113 & 187 & 373\\
+4 & 3,222 & 8,728 & 6,636 & 1,131 & 3,222 & 539 & 1,076\\
+5 & 6,699 & 18,000 & 13,590 & 2,290 & 6,699 & 1,120 & 2,239\\
+6 & 11,886 & 31,832 & 23,964 & 4,019 & 11,886 & 1,985 & 3,968\\
+7 & 19,125 & 51,136 & 38,442 & 6,432 & 19,125 & 3,193 & 6,385\\
+8 & 28,758 & 76,824 & 57,708 & 9,643 & 28,758 & 4,799 & 9,596\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Removing repetitions and choosing diagonals}
+Process cells in decreasing dimension. A cell can be omitted when
+a common translate of its vertices is a subset of the vertices of a
+retained cell. To test this, record for each vertex set its
+lexicographically least element modulo $\Gamma$ and the exact offsets
+of all vertices from that element, taken before reduction. Apply
+this rule to every nonempty subset of a retained vertex set. In this
+way one uses a single translate for the entire subset. Finally keep
+one representative under inversion and cyclic permutation. These
+operations preserve the sign problem by the invariance of $T$.
+Table~\ref{tab:cover} gives the enumeration.
+
+The maximal cells that remain are triangles, tetrahedra, and octahedra.
+The last possibility comes from $|A|=4$, $j=2$ in~\eqref{eq:vertices}.
+Complementary two-element subsets give three opposite pairs. The
+vectors to one vertex of each pair from the common center are
+independent, as is seen from the three patterns with entries
+$\pm1/2$ and two plus signs, taken up to overall sign. Fix one
+opposite pair and take one vertex from each of the other pairs.
+The four resulting tetrahedra cover the octahedron, as one sees by
+using these three vectors as axes and separating the signs of the
+last two coordinates.
+
+In the lexicographic ordering of the six subsets, starting at zero,
+opposite indices are $i,5-i$. The enumeration checks that at most
+one vertex belongs to $L$ and chooses the first diagonal avoiding
+that vertex. Thus a lattice vertex, if present, can serve as base
+and is adjacent to every other vertex in its tetrahedron. The choice
+matters because a short edge gives a better Taylor estimate.
+
+\section{Strict negativity between the lattice points}\label{sec:sign}
+
+Write a simplex with base $v$ and other vertices $v+e_i$. If there
+is a lattice vertex, take it as $v$. Otherwise we can choose any base
+satisfying the same edge bounds. The enumeration checks
+$\norm{e_i}_2^2\le2$ and at most one lattice vertex in each simplex.
+For a triangle set $e_1=0$ and restrict to $z_1=0$ below. Inversion,
+cyclic permutation and reordering the other vertices allow us to
+group the simplices by edge triples. Only the base point then varies
+within each group.
+
+\subsection{A polynomial majorant}
+Use barycentric coordinates
+\[
+ x=v+\sum_{i=1}^3z_i e_i,\qquad z_i\ge0,\qquad
+ z_0=1-\sum_{i=1}^3 z_i\ge0.
+\]
+For each term $t,\alpha$ of~\eqref{eq:T} put
+\[
+ \omega=2\pi/M,\qquad
+ \theta=\omega(t\cdot v\bmod M),\qquad p_i=t\cdot e_i,\qquad u_i=\omega p_i.
+\]
+Its argument modulo $2\pi$ is $\theta+u\cdot z$.
+Use the degree $d$ in Table~\ref{tab:torus}. For a multi-index
+$\beta\in\Z_{\ge0}^3$ of total degree $k\le d$ put
+$P_\beta(t)=u^\beta/k!$ and
+\begin{equation}\label{eq:A}
+ A_\beta=
+ \begin{cases}
+ \displaystyle\one_{\{k=0\}}+\sum_{t,\alpha}\alpha
+     \cos(\theta+k\pi/2)P_\beta(t)&(k<d),\\[4pt]
+ \displaystyle\sum_{t,\alpha}\alpha |P_\beta(t)|&(k=d).
+ \end{cases}
+\end{equation}
+Then
+\begin{equation}\label{eq:major}
+ T(x)\le\sum_{|\beta|\le d}\binom{|\beta|}{\beta} A_\beta z^\beta .
+\end{equation}
+Indeed Taylor expansion through degree $d-1$ leaves a remainder of
+magnitude at most $|u\cdot z|^d/d!$ for the cosine. Use
+$|u\cdot z|\le\sum_i|u_i|z_i$ and the multinomial theorem. Positivity
+of the $\alpha$ and nonnegativity of the monomials give the
+majorization term by term.
+
+If $v\in L$, it is an allowed lattice point, so $A_0=0$ exactly.
+The coefficient with $\beta$ the $i$th unit vector is
+$\partial_{e_i}T(v)$. We also use exact zero for this coefficient
+whenever Section~\ref{sec:first} proves it vanishes. A small positive
+error in the constant term would make~\eqref{eq:major} useless
+sufficiently close to $v$. Even a positive error in a vanishing
+linear term would cause the same problem along the corresponding edge.
+
+\begin{lemma}\label{lem:error}
+For the entries of~\eqref{eq:A} that are not set to zero exactly,
+the integers $Z_\beta$ computed in \texttt{torus.cpp} satisfy
+\[
+ |Z_\beta-2^{109} A_\beta|<2^{80}.
+\]
+\end{lemma}
+The proof in Appendix~\ref{app:round} includes both direct summation
+and the faster finite Fourier transforms used for the larger periods.
+The latter evaluate coefficients of the Taylor polynomial at the
+base vertices. Inequality~\eqref{eq:major} controls all real points
+of each simplex.
+
+\subsection{Bernstein controls on a simplex}
+For $a=(a_0,a_1,a_2,a_3)$ of sum $d$, the basis function is
+$\binom da z_0^{a_0}z_1^{a_1}z_2^{a_2}z_3^{a_3}$. The control of
+the right side of~\eqref{eq:major} at $(d-|\gamma|,\gamma)$ equals
+\begin{equation}\label{eq:ctrl}
+ \sum_{\beta\le\gamma}\binom{\gamma}{\beta}
+          \frac{A_\beta}{\binom d{|\beta|}},\qquad
+ \binom{\gamma}{\beta}=\prod_{i=1}^3\binom{\gamma_i}{\beta_i}.
+\end{equation}
+To obtain the formula multiply each term by
+$(z_0+z_1+z_2+z_3)^{d-|\beta|}$ and divide the coefficient of the
+resulting monomial by the degree-$d$ multinomial.
+Lemma~\ref{lem:error} shows that
+\[
+ \left\lceil\frac{Z_\beta+2^{80}}{2^{40}\binom d{|\beta|}}\right\rceil
+\]
+bounds $2^{69}A_\beta/\binom d{|\beta|}$ from above.
+For the exact zeros use the integer zero instead. Three binomial
+transforms with nonnegative multipliers give upper controls $H_a$
+in the same units.
+
+If some control is positive we can bisect the simplex along an edge
+$ij$. Replacing vertex $i$ by the midpoint gives one child and
+replacing $j$ gives the other. They cover the parent, including
+their common face. With $\mathbf e_i$ now a unit vector in the
+four-index space, an upper control for the first child at $a$ is
+\begin{equation}\label{eq:half}
+ \left\lceil 2^{-a_i}
+ \sum_{r=0}^{a_i}\binom{a_i}r H_{a+r(\mathbf e_j-\mathbf e_i)}
+ \right\rceil .
+\end{equation}
+This follows by expanding the $a_i$ midpoint positions in the
+multilinear form associated to the homogeneous polynomial, or by
+substituting the new barycentric coordinates directly. The ceiling
+is taken also for negative sums. For triangles we only need controls
+with $a_1=0$ and we never bisect an edge to the dummy vertex.
+
+At a positive control the algorithm chooses an edge among the
+indices appearing in the control, using second differences and
+edge lengths in the original barycentric coordinates. There is a
+useful exception near an exact zero. If a mixed second-order control
+between two directions of vanishing first derivative is positive,
+the program subdivides the opposite face to narrow the angle between
+directions. These choices affect only the subdivisions. Both children
+must pass, and a child retains the distinguished zero precisely when
+it retains the original base vertex.
+
+\begin{table}[t]
+\caption{The seven trigonometric sign calculations. The degree $d$
+includes the remainder. The column headed \emph{Bases} counts simplices based at a point
+of $L$. The depth is the largest number of successive bisections.}
+\label{tab:torus}
+\centering\small
+\begin{tabular}{@{}crrrrrrrr@{}}
+\toprule
+Period & $d$ & Rows & Terms & Edge triples & Simplices & Bases & Leaves & Depth\\
+\midrule
+$2L$ &14&5&15&7&24&7&26&1\\
+$3L$ &16&78&234&6&373&64&403&3\\
+$4L$ &18&246&738&6&1,076&188&1,265&4\\
+$5L$ &20&947&2,841&6&2,239&392&5,289&12\\
+$6L$ &20&1,877&5,631&6&3,968&696&8,639&14\\
+$7L$ &22&3,673&11,019&6&6,385&1,120&21,325&16\\
+$8L$ &24&5,494&16,482&6&9,596&1,684&34,570&21\\
+\midrule
+Total&&&&&23,661&&71,517&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Lemma~\ref{lem:torustest}]
+The polynomial~\eqref{eq:T} has the required coefficients and
+lattice values by~\eqref{eq:residues}. On each leaf in
+Table~\ref{tab:torus} the calculation verifies that all relevant
+upper controls are nonpositive. At a pure vertex index the upper
+control is strictly negative, except at the retained lattice vertex,
+where it is zero. To see why this proves strict negativity everywhere
+else, take a point different from that vertex. At least one other
+barycentric coordinate is positive, say $z_i$. Its pure vertex
+control has positive Bernstein weight $z_i^d$ and is strictly negative.
+All other contributions are nonpositive. This argument also applies
+on every proper face.
+
+In all, $23{,}661$ closed simplices give $71{,}517$ accepted leaves.
+For each period, the leaf count equals the initial simplex count plus
+the number of binary splits. The covering of Section~\ref{sec:cover}
+therefore proves~\eqref{eq:torusgoal} on the whole allowed set.
+\end{proof}
+
+Theorem~B follows. More generally, the same bound holds whenever
+the group of periods contains any one of these seven lattices.
+Equality then requires that every period lie in $L$, since a period
+of the comb must carry the atom at zero to another point of $L$.
+
+\section{Finding the coefficients}\label{sec:search}
+
+The certificates are easier to verify than to find. We describe the
+search to indicate which parts of the construction were sensitive
+to numerical accuracy.
+
+For the Hermite block we extended an earlier vector by zero
+coefficients and increased the degree in stages, testing degree
+$218$ before going to $234$. In the search we divided $H_{2i}$ by
+$2^i\sqrt{(2i)!}$ and the sum of \emph{distinct} permutations by
+the square root of their number. This keeps the Fourier action
+diagonal with signs. We projected variations onto the affine equation
+fixing a target quotient and minimized a sum of squares of violated
+sign inequalities by a limited-memory quasi-Newton method. Tensor
+evaluation and interpolation accelerated the corrections. Beyond
+the turning region we scaled the angular grids using norms of the
+one-dimensional Hermite functions.
+
+Searching for local minima with derivatives added constraints in
+narrow valleys near small frequencies and near $\norm x_1=2R$.
+A denser search found spatial violations missed on a Cartesian
+grid. New starting points on that shell and a simultaneous update
+of the coefficients removed them. Section~\ref{sec:finish} allowed us
+to include both corrections in the search with fixed relative weights
+in Table~\ref{tab:filters}. We undid the normalizations, restored
+the multiplicities, scaled by a common factor, and rounded to integers.
+
+For the periodic problem the variables were nonnegative orbit weights
+and, for the larger periods, three contact scales.
+Equations~\eqref{eq:residues} and~\eqref{eq:moment} left an affine
+space in which to search. Fourier evaluation on quotient grids
+followed by maximization between grid points supplied further
+violated inequalities. After rounding, we solved exactly for pivot
+weights in separate residue classes. Only the resulting data and
+the verification on closed regions enter the proofs. The sample
+points, approximate interpolation and stopping criteria of the
+optimizers play no role in either theorem.
+
+\section{Verification scope}\label{sec:scope}
+
+\subsection{Finite certificates}
+The electronic certificate for this paper is the v11 calculation
+T193. Its \texttt{SHA256SUMS} file has SHA-256 digest
+\begin{center}
+\small\texttt{cc2552db08dc8313ba1f9bc654cdb2530e413a6359554ec2a6071fbdd08863ce}.
+\end{center}
+This identifies the coefficient arrays and programs together.
+The three Hermite files are \texttt{coeff.json},
+\texttt{gauss150.json}, and \texttt{gauss174.json}. The seven
+period files are described in Section~\ref{sec:torus}. The calculations
+use the Python standard library with assertions enabled, GNU C++20
+on x86-64 with $128$-bit integers, and GMP with its C++ interface.
+The driver builds \texttt{bernstein.cpp} and \texttt{torus.cpp} in
+a temporary directory. Both builds use fatal signed-overflow and
+undefined-behavior sanitizer checks (UBSan).
+
+For reproduction in a clean copy of the certificate directory, use
+Python 3.10 or later and a single thread. The following commands
+send the output to a separate temporary directory.
+\begin{verbatim}
+set -eu
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1 BLIS_NUM_THREADS=1
+run=$(mktemp -d)
+sha256sum --strict -c SHA256SUMS
+python3 -B audit.py
+python3 -B replay.py >"$run/receipt" 2>"$run/errors"
+test ! -s "$run/errors"
+cmp receipt.txt "$run/receipt"
+cmp stderr.txt "$run/errors"
+python3 -B audit.py
+\end{verbatim}
+The recorded elapsed time for the exact replay was \texttt{38:37.49}
+(minutes and seconds). The receipt ends with \texttt{T193\_DONE}
+and the error log is empty. The file audit checks the manifest,
+file set, local links and completion markers.
+
+There were $125$ built-in rejection tests. Of these, $7$ changed the
+Hermite structure, $66$ the torus data, $28$ the filters, kernel,
+tail or enclosures, $8$ the tensor checks, and $16$ the trigonometric
+inputs. Examples include a leading form that fails only at infinity,
+a frequency shift preserving its residue but changing a first moment,
+and a forbidden quadratic term for $8L$. For the C++ tests a rejection
+must have the prescribed exit status and empty diagnostics. A crash
+or a sanitizer diagnostic fails the test. A separate independent
+audit tested $53$ additional mutations. These are separate from
+both the $125$ tests in the receipt and the file checks in
+\texttt{audit.py}. Such tests help detect errors in the verification
+code. The proof relies on the positive checks on the actual data.
+
+\subsection{Formal and analytic arguments}
+The companion collection \texttt{PaperELean/} contains $11$ curated
+Lean~4.24.0 modules, including \texttt{OctahedronV11.lean}. The formal
+verification extends to the statements proved in those modules.
+The large coefficient calculations and subdivision trees are checked
+by the separate integer replay. The Fourier identities, passage from
+pointwise bounds to statements about Borel measures, and justification
+of the analytic and rounding estimates are given in this paper.
+We make no claim of an end-to-end Lean verification of either theorem.
+
+\subsection{What remains open}
+We have bounded the density of translative packings, with all
+octahedra in a common orientation. We do not obtain a bound for
+independently rotated copies by this argument. The unrestricted
+linear programming optimum remains undetermined, as does the
+stronger target $\Delta_{\LP}<0.94780$. Theorem~B would force any
+feasible dual of score greater than $18/19$ to lack all seven
+period lattices considered here. We have neither constructed such a
+dual nor ruled out its existence.
+
+\appendix
+
+\section{Integer subdivision in the Hermite calculation}\label{app:integer}
+
+We include details of the implementation of Section~\ref{sec:sub},
+since the verification uses smaller integer types after the initial
+GMP computation. The radial translation by $a$ is Horner translation.
+In rounds $k=0,\ldots,d-1$, add $a$ times coefficient $i+1$ to
+coefficient $i$ for $i=d-1,\ldots,k$ in descending order. At startup
+the code compares the angular and both radial transformations on two
+signed input lines with the defining binomial sums.
+
+After the exact splits, the division by $2^q$ uses GMP floor division.
+The program checks the bit length before export and the number of
+words and the magnitude after export. Thus in the wide calculation
+all entries have magnitude at most $2^{123}$, and averaging cannot
+increase that bound. In the optional smaller calculation they lie in
+$[-2^{62},2^{62}-1]$, so adjacent sums are in
+$[-2^{63},2^{63}-2]$. Adding as unsigned words and interpreting the
+result as signed gives the exact sum. An arithmetic right shift gives
+the floor of half the sum, including for negative odd sums.
+
+For $128$-bit data, add two unsigned low limbs and then add the high
+limbs with carry. The comparison of the new low limb with its first
+addend gives an all-ones mask exactly on carry, so subtracting that
+mask adds one to the high limb. Shift the high limb arithmetically
+and send its low bit to bit $63$ of the shifted low limb. The result
+again represents the floor of the half-sum.
+
+For the smaller entries the vector routine forms eight consecutive
+rows of the averaging triangle together. Each stage retains its input
+and passes on the floor average with its preceding input. Stage $j$,
+numbered from zero, first has valid input at column $j$, namely the
+left endpoint of row $j$. Its last retained input is the right
+endpoint. By induction on the stages, after the first eight positions
+the outputs form the next row to be processed. Unused lanes and
+initial entries start at zero. For both sizes, startup tests compare
+the vector routine along all three axes with scalar division on
+mixed-sign data, including negative odd sums and carries.
+
+For ranking axes, the second differences at a minimum lie in
+$[0,2^{125}]$. For differences at least $2^{111}$ the program shifts
+by $13$ before multiplying by $i(d-i)<2^{14}$ and dividing by $d$.
+It can multiply smaller differences directly. The ranking only
+chooses the next axis. Separate storage for children at each level
+allows the program to discard unsuccessful lower precision trials
+without changing the original data.
+
+\section{Rounding the Taylor coefficients}\label{app:round}
+
+We prove Lemma~\ref{lem:error}. The aim is an absolute error less
+than $2^{-29}$ in each coefficient~\eqref{eq:A}, before multiplying
+by $2^{109}$. An absolute bound is useful here because many of the
+sums involve cancellation. The exact zeros of Section~\ref{sec:first}
+are handled separately. The parameters in this appendix are
+\[
+ S=10^{80},\quad P=10^{100},\quad
+ A'=2^{53},\quad B'=2^{56},\quad C'=2^{58}.
+\]
+In particular $A'B'=2^{109}$. An integer at scale $s$ represents
+that integer divided by $s$.
+There are $N\le17000$ terms including all cyclic shifts.
+
+\subsection{Weights and phases}
+Bracket $\eta_n$ by adjacent multiples of $1/P$. Use integer square
+roots for the quadratic fields and bisection on $[1,2]$ with the
+signs of $X^3+X^2-2X-1$ for $n=7$. To bound $w+h\eta_n+q\eta_n^2$
+from below use the lower endpoint for a positive coefficient and
+the upper for a negative one. The endpoints are between $1$ and $3$,
+so the width for the square is at most $6/P$. The data satisfy
+$\max(|h|,|q|)<100D$. Hence the error in the weight after division
+by $3D$ due to the width of the root interval is less than
+\[
+ \frac{100D(1+6)}{3DP}=\frac{700}{3P}.
+\]
+Rounding down once more on the $1/S$ mesh makes the total error
+less than $2/S$. The resulting integer is checked to lie strictly
+between zero and $2S$. Thus $0<\alpha<3$, and the exact sum of the
+weights is $n^3-1\le511$ by~\eqref{eq:residues}.
+
+Let $r=\lfloor P\pi_0\rfloor$, using the bounds in
+Section~\ref{sec:elementary}. The check $P\pi_1<r+2$ holds.
+For $j\bmod M$ we need the cosine of $2\pi j/M+b\pi/2$ for
+$b=0,1$. Reduce $2j+bM/2$ modulo $2M$ and reflect it to
+$a\in[0,M]$ to preserve the cosine. Replacing $a\pi/M$ by
+$x=\lfloor ar/M\rfloor/P$ costs less than $3/P$ in the angle
+and hence also in the cosine. For $|x|\le4$ the degree-$130$
+cosine series has remainder bounded by $4^{131}/131!<1/P$.
+Starting at $c=1$, apply
+\[
+ c\longmapsto 1-\frac{cx^2}{(2i-1)2i},\qquad i=65,\ldots,1,
+\]
+rounding the subtracted quantity down on the $1/P$ mesh. The
+accumulated error from these floors is at most
+$\sum_{s\ge0}4^{2s}/((2s)!P)<100/P$. After rounding down to the
+$1/S$ mesh the absolute error is less than $2/S$.
+
+For $n\le4$ multiply these approximations to the cosines by the
+weight approximations using GMP. Scale by $B'$ and truncate toward
+zero. The result differs from the corresponding exact scaled product
+by less than two integer units, since $\alpha<3$ and
+$B'/S<10^{-62}$. A sign change supplies the two remaining phases.
+For all periods the unmodulated weight table at scale $B'$ satisfies
+the same error bound.
+
+\subsection{Powers}
+Approximate $\omega$ by $\lfloor2\pi_0 S/M\rfloor/S$, with error
+less than $2/S$. The program checks $|p_i|\le320$ and truncates the
+product with $p_i$ toward zero at scale $C'$. The result $u_i'$
+satisfies $|C'u_i'|<105C'/16$. In particular
+\[
+ |u_i-u_i'|<1.1/C',\qquad |u_i|,\ |u_i'|<6.6.
+\]
+To compute $P_\beta(t)=u^\beta/k!$ at scale $A'$, start at $A'$
+for $\beta=0$. For a predecessor of degree $k-1$ obtained by
+removing one index $i$, multiply its integer by $C'u_i'$ and
+divide by $kC'$, truncating toward zero. The predecessor is available
+in lexicographic order. The magnitude of each resulting integer is
+checked to be less than $128A'$.
+
+An error bound in integer units is
+\[
+ e_0=0,\qquad e_k=\frac{6.6}{k}e_{k-1}+2.
+\]
+Indeed the preceding error is multiplied by at most $6.6/k$,
+the truncation costs less than one, and the angle error contributes
+at most $1.1(A'/C')6.6^{k-1}/k!<1$. Direct rational evaluation
+through $k=26$ gives this last inequality, $e_k<64$ and
+$6.6^k/k!<127$. Taking absolute values in degree $d$ preserves
+the error bound. The product before division has magnitude less
+than $128A'\cdot105C'/16$, within signed $128$-bit range.
+
+\subsection{Direct summation}
+For the smaller periods use dot products of the two tables.
+For the degree-$d$ remainder at every period use the unmodulated
+weights and absolute powers. The error after division by $A'B'$ is
+at most
+\begin{equation}\label{eq:e0}
+ E_0=\frac{64\cdot512}{A'}+\frac{2\cdot128N}{B'}.
+\end{equation}
+In the first term multiply the power error by the sum of the absolute
+exact phase weights, at most $511$. In the second multiply the
+weight error by the computed power bound. The sum of absolute
+normalized phase entries in the table is less than $512$ even with
+the errors. Thus the absolute sum in integer units is less than
+$512\cdot128A'B'=2^{125}$, bounding every partial sum as well.
+
+\subsection{Factoring the Fourier sums}
+For $5\le n\le8$ and $k<d$ many vertices share the same powers in
+\eqref{eq:A}. We can compute all the phases for them by a discrete
+Fourier transform (DFT). Each base vertex belongs to $D_3$ and has
+a unique expression
+\[
+ v=(0,0,2r)+zB,\qquad 0\le r<19,\quad z\in\Z^3.
+\]
+Indeed $14r\bmod38$ runs once over the even residue classes of the
+linear form defining $L$. The calculation checks exact divisibility
+by $38$ in $z=(v-(0,0,2r))C^T/38$ and in $k'=tB^T/38$. The phase
+in turns is therefore
+\begin{equation}\label{eq:turn}
+ \frac{t\cdot v}{M}=\frac{2rt_3}{M}+\sum_{i=1}^3\frac{z_i k'_i}{n}.
+\end{equation}
+
+For each $\beta$, multiply the unmodulated weight and signed power
+integers, then floor after division by $2^{63}$. This changes the
+scale from $2^{109}$ to $U=2^{46}$. For fixed $r$, sum the products
+times the complex exponentials for the first term
+of~\eqref{eq:turn}, grouping by $k'\bmod n$. Transform successively
+along each of the three residue coordinates, with positive exponents,
+replacing that coordinate by $z_i\bmod n$. This gives the complex
+sum with the required phases. For $k\bmod4=0,1,2,3$ take its real
+part, negative imaginary part, negative real part or imaginary part,
+respectively. This inserts the phase $k\pi/2$. The sine table is the
+negative of the shifted cosine table.
+
+\subsection{Error in the factored calculation}
+For one output let $\mathcal D$ denote the \emph{exact} complex sum
+with weights $\alpha P_\beta(t)$ and the phases in~\eqref{eq:turn}.
+Let $\mathcal D_1$ be the exact DFT with the products of the two
+integer tables as inputs, divided by $A'B'$ with no floor yet.
+Finally let $\mathcal D_2$ denote the exact DFT of those inputs
+floored to scale $U$, and $\widetilde{\mathcal D}$ the computed
+output in real units. The triangle inequality gives
+\begin{align*}
+ |\mathcal D-\widetilde{\mathcal D}|
+ &\le |\mathcal D-\mathcal D_1|
+      +|\mathcal D_1-\mathcal D_2|
+      +|\mathcal D_2-\widetilde{\mathcal D}|.
+\end{align*}
+The first term is bounded by $E_0$ by the product estimate
+\eqref{eq:e0}, since all the exact roots have modulus one.
+The second term is at most $N/U$. For the last term we must
+account for both the approximate roots and the four stages of
+rounding in the transform.
+
+Each real and imaginary component of a root is truncated at scale
+$2^{59}$ with error less than two units, by the phase table estimate.
+Put $b=1+4/2^{59}$. The modulus of an approximate root is at most
+$b$ and its complex error at most $b-1$. A product along a path of
+four stages has error at most $b^4-1$, by expansion about the exact
+roots. Before the input floor the sum of absolute products from the integer
+tables is less than $512\cdot128=65536$.
+For one fixed output there are $N$ inputs and, in succession,
+$n^3,n^2,n,1$ sums. Each intermediate value used in that output
+occurs once in its calculation tree. At the end of each sum both
+components are floored on the $1/U$ mesh, with combined error at
+most $2/U$. Each error is multiplied by at most four approximate
+roots.
+
+More explicitly, $\mathcal D_2$ has absolute input sum at most
+$65536+N/U$. Its root error contributes at most
+$(65536+N/U)(b^4-1)$. Combining this with the preceding $N/U$
+and propagating the stage floors gives
+\begin{equation}\label{eq:dftbound}
+ |\mathcal D-\widetilde{\mathcal D}|
+ \le E_0+b^4\frac{N+2(n^3+n^2+n+1)}{U}
+        +65536(b^4-1)<2^{-29}.
+\end{equation}
+The last inequality follows by substitution of $N=17000$, $n=8$.
+This separates the error of the exact DFT on tabulated products
+from the additional error of evaluating it with floored inputs and
+rounded phases.
+
+The same estimates on a subset of the inputs and operations bound
+every intermediate normalized sum by $65537$ in magnitude. Values
+at scale $U$ thus fit signed $64$ bits. Before each shift, sums have
+magnitude less than $65537\cdot2^{105}<2^{126}$. The two products
+in a component of a complex multiplication also fit, since
+$2\cdot2^{63}\cdot2^{60}<2^{127}$. Vertex coordinates and
+frequencies have respective component bounds $400$ and $300$,
+so the preliminary dot products fit signed $32$ bits.
+
+\begin{proof}[Conclusion of the proof of Lemma~\ref{lem:error}]
+Use the direct integer sum at scale $2^{109}$, or restore that
+scale exactly from $2^{46}$ by multiplication by $2^{63}$ in the
+factored case. Add the constant term at full scale for $k=0$.
+By~\eqref{eq:e0} and~\eqref{eq:dftbound} the error in integer units
+is less than $2^{109-29}=2^{80}$, as claimed.
+\end{proof}
+
+\subsection{Range of the simplex controls}
+For completeness, the subsequent Bernstein transformations also
+fit the stated integer types. Each input after padding and taking the
+ceiling has magnitude at most $65538\cdot2^{69}/\binom dk$, using
+$\binom dk<2^{26}$. At each degree $k$ the sum of the binomial
+multipliers in any partial transform is at most $\binom dk$ by
+Vandermonde's identity. Thus intermediate controls have magnitude
+below $27\cdot65538\cdot2^{69}<2^{90}$. The numerator in
+\eqref{eq:half} is below $2^{116}$ in absolute value, and the
+rounded average stays between the extreme integer controls.
+A second difference multiplied by two exponents has magnitude
+below $4\cdot2^{90}\cdot26^2<2^{102}$. For edge comparisons the
+barycentric entries are stored at scale $2^{60}$, exact up to the
+depth limit of $60$. The four squared differences sum to at most
+$4\cdot2^{120}=2^{122}$.
+
+\section*{Acknowledgments}
+The author thanks Henry Cohn for introducing him to the broader
+context of linear programming bounds for packing and their connection
+with weighted stealthiness.
+
+\paragraph{Use of computational assistance.}
+OpenAI Codex, Google Gemini, and Anthropic Claude assisted with the
+mathematical arguments, computational searches, verification programs,
+Lean formalizations, audits, and exposition. These AI-assisted checks
+do not constitute independent human peer review. The author takes
+responsibility for the arguments and conclusions.
+
+\begin{thebibliography}{99}
+\raggedright
+\urlstyle{same}
+\bibitem{Cohn} H. Cohn,
+\href{https://doi.org/10.2140/gt.2002.6.329}{\emph{New upper bounds on sphere packings II}},
+Geom. Topol. \textbf{6} (2002), 329--353.
+\bibitem{CE} H. Cohn and N. Elkies,
+\href{https://doi.org/10.4007/annals.2003.157.689}{\emph{New upper bounds on sphere packings I}},
+Ann. of Math. (2) \textbf{157} (2003), 689--714.
+\bibitem{DGOV} M. Dostert, C. Guzm\'an, F. M. de Oliveira Filho and F. Vallentin,
+\href{https://doi.org/10.1007/s00454-017-9882-y}{\emph{New upper bounds for the density of translative packings of three-dimensional convex bodies with tetrahedral symmetry}},
+Discrete Comput. Geom. \textbf{58} (2017), 449--481.
+\bibitem{Li} R. Li,
+\href{https://doi.org/10.1016/j.aim.2024.110043}{\emph{Dual linear programming bounds for sphere packing via discrete reductions}},
+Adv. Math. \textbf{460} (2024), article 110043.
+\bibitem{Minkowski} H. Minkowski,
+\emph{Dichteste gitterf\"ormige Lagerung kongruenter K\"orper},
+Nachr. K. Ges. Wiss. G\"ottingen, Math.-Phys. Kl. (1904), 311--355.
+\end{thebibliography}
+\end{document}

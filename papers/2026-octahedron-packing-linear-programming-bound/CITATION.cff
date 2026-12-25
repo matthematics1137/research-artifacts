@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Cite the preprint for the theorems and this tagged release for the reproducibility artifact and Lean 4 formalization."
+title: "Improved Linear Programming Bounds and Periodic Uniqueness for the Regular Octahedron - Reproducibility Artifact"
+type: software
+authors:
+  - family-names: Schwartz
+    given-names: Matthew
+    orcid: "https://orcid.org/0009-0009-4171-7247"
+version: "1.0.0"
+date-released: 2026-12-25
+repository-code: "https://github.com/matthematics1137/research-artifacts/tree/octahedron-packing-linear-programming-bound-v1.0.0/papers/2026-octahedron-packing-linear-programming-bound"
+url: "https://github.com/matthematics1137/research-artifacts/releases/tag/octahedron-packing-linear-programming-bound-v1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - regular octahedron
+  - sphere packing
+  - linear programming bound
+  - Minkowski lattice
+  - Bernstein polynomials
+  - Lean 4
+preferred-citation:
+  type: report
+  status: preprint
+  title: "Improved Linear Programming Bounds and Periodic Uniqueness for the Regular Octahedron"
+  authors:
+    - family-names: Schwartz
+      given-names: Matthew
+      orcid: "https://orcid.org/0009-0009-4171-7247"
+  year: 2026
+  doi: "10.5281/zenodo.25640074"
+  url: "https://doi.org/10.5281/zenodo.25640074"
