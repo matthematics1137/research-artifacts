@@ -1,0 +1,3386 @@
+\documentclass[11pt,leqno]{amsart}
+\usepackage[letterpaper,hmargin=1in,vmargin=1.08in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=black,bookmarksnumbered]{hyperref}
+\hypersetup{pdfauthor={Matthew Schwartz},pdftitle={Finite Coherent Alphabets on the k-Mode Bosonic Gaussian Channel}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\LP}{\mathrm{LP}}
+\newcommand{\het}{\mathrm{het}}
+\newcommand{\q}{\mathrm{q}}
+\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\eps}{\varepsilon}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+
+\title[Finite coherent alphabets on bosonic Gaussian channels]{Finite Coherent Alphabets on the\\ $k$-Mode Bosonic Gaussian Channel}
+\author{Matthew Schwartz}
+\address{Independent researcher}
+\date{December 25, 2026}
+\thanks{Version 1. ORCID \href{https://orcid.org/0009-0009-4171-7247}{0009-0009-4171-7247}.}
+
+\begin{document}
+\begin{abstract}
+How many coherent states suffice to approach the classical information
+capacity of a bosonic Gaussian channel?  We determine the leading exponent
+of the loss when the received signal power $S$ and the alphabet size $m$
+grow together.  For $k$ fixed modes, fixed output noise $b$, and
+$m^{1/(2k)}/\sqrt S\to\infty$, the negative logarithm of the optimal loss is
+\[
+ \bigl(2\sqrt2\,((2k)!\,W_{2k})^{1/(2k)}+o(1)\bigr)
+ m^{1/(2k)}\sqrt{(b+1/2)/S},
+\]
+where $W_{2k}$ measures weighted stealthiness in real dimension $2k$.
+The proof identifies a quantum quadratic error with a classical Gaussian
+one and recovers its exponent from relative entropy by deleting letters
+and interpolating two photon-number estimates.  At fixed power we bound
+both limiting exponents and show that they are unchanged by allowing
+arbitrary Gaussian letters on every nonidentity channel in the family.
+On the identity channel squeezing can change the alphabet scale.  We
+also determine the optimal binary coherent alphabet in pure loss.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Gaussian modulation of a coherent state uses a continuum of amplitudes.
+Suppose we replace this continuum by a list of $m$ amplitudes, and can
+choose both their locations and their probabilities. How much information
+do we lose? Even in one mode there are two natural versions of this
+question. We can measure both quadratures by heterodyne detection and
+optimize the resulting classical channel, or we can optimize the Holevo
+information of the ensemble itself. Each problem has a Gaussian benchmark.
+The difference between the benchmarks tells us little about how well a
+finite alphabet can approximate either one.
+
+To see what is at issue, let $S>0$ be the received signal energy per mode,
+in photons, and let $b\ge0$ be the added output occupation of a coherent
+letter. With natural logarithms put
+\[
+ g(u)=(1+u)\log(1+u)-u\log u,\qquad g(0)=0,\qquad B=S+b.
+\]
+For $k$ modes the two benchmarks, in nats, are
+\[
+ C_h=k\log(1+P),\qquad P=\frac{S}{b+1},\qquad
+ C_Q=k[g(B)-g(b)].
+\]
+We study classical information throughout. Write $G_m^{\het}$ and
+$G_m^{\q}$ for the infima of the losses from $C_h$ and $C_Q$, respectively,
+over coherent ensembles on at most $m$ sites with mean received signal
+energy at most $kS$. The precise channel is described in
+Section~\ref{sec:gap}.
+
+The heterodyne problem is a real Gaussian constellation problem in
+dimension $d=2k$. Following Cohen, Cohn, and Viazovska~\cite{CCV} and the
+weighted formulation in~\cite{SchwartzA,SchwartzB}, let $W_d$ be the
+supremum of $\omega_d(R/2)^d/\rho_s$ for stationary positive atomic
+measures of distinct-site intensity $\rho_s$ with a ball of radius $R$
+missing from the centered spectrum. Here $\omega_d$ is the unit ball
+volume. We give the moment and Fourier conventions in
+Section~\ref{sec:geometry}. For a randomly translated lattice the
+quotient is the packing density of its dual. A configuration with several
+sites per period can extinguish frequencies by cancellation, and the
+masses can participate in this cancellation.
+
+\begin{theorem}[Joint limit]\label{thm:joint}
+Fix an integer $k\ge1$ and set
+\[
+ d=2k,\qquad n=m^{1/d},\qquad c_d=2\sqrt2\,(d!\,W_d)^{1/d}.
+\]
+As $P\to\infty$ and $n/\sqrt P\to\infty$, with $b\ge0$ allowed to vary,
+\begin{equation}\label{eq:joint}
+ \begin{aligned}
+ -\log G_m^{\q}&=(c_d+o(1))\,n\sqrt{\frac{b+1/2}{S}},\\
+ -\log G_m^{\het}&=(c_d+o(1))\,n\sqrt{\frac{b+1}{S}} .
+ \end{aligned}
+\end{equation}
+The first estimate holds also for minimum relative entropy to the thermal
+target, interpreted as an infimum, with the energy constraint, with
+equality in it, or without it.
+\end{theorem}
+
+For example, at $b=0$ the two negative logarithms have limiting ratio
+$1/\sqrt2$. The quantum receiver has the larger capacity and the larger
+absolute loss, with $G_m^{\het}\le G_m^{\q}$ even for finite $m$.
+The half photon in~\eqref{eq:joint} comes from an exact identity at
+finite power. A weighted sum of the squared matrix entries of the
+average state is a classical quadratic error at variance
+\begin{equation}\label{eq:parameters}
+ v=\sqrt{B(B+1)}-S,\qquad X=\frac S v,\qquad
+ L(p)=\operatorname{arcosh}(1+1/p).
+\end{equation}
+Here $X>P$. The identity gives efficient alphabets immediately. The
+converse is subtler, since small entropy loss need not bound this
+weighted sum for the same alphabet.
+
+For fixed $S,b,k$ write $R_k^{\rm bos}$ and $R_k^{\rm bos,+}$ for the
+liminf and limsup, respectively, of $-n^{-1}\log G_m^{\q}$ as
+$m\to\infty$. Define $R_k^{\rm class}(P)$ and $R_k^{\rm class,+}(P)$
+likewise using $G_m^{\het}$. The classical index $k$ counts pairs of real
+coordinates. When we use a single formula for both limits, all its
+exponents refer to the same choice of limit.
+
+\begin{theorem}[Q1, fixed power]\label{thm:fixed}
+For $k\ge1$, $S>0$, and $b\ge0$, either choice of limiting exponents satisfies
+\begin{equation}\label{eq:fixed}
+ 2L(X)\le R_k^{\rm class}(X)\le R_k^{\rm bos}(S,b)
+ \le R_k^{\rm class}(P)\le \frac{c_{2k}}{\sqrt2}L(P).
+\end{equation}
+The three relative entropy problems in Theorem~\ref{thm:joint} have
+the corresponding Holevo exponents. For fixed $b$, both quantum
+exponents multiplied by $\sqrt S$ tend to $c_{2k}\sqrt{b+1/2}$ as
+$S\to\infty$.
+\end{theorem}
+
+Thus $G_m^{\q}=\exp[-\Theta(m^{1/(2k)})]$ at fixed positive power.
+Whether its lower and upper exponents always coincide remains open.
+One useful feature of~\eqref{eq:fixed} is that bounds at different
+powers can be combined. For example, a construction at the classical
+power $0.5$ improves the guarantee obtained at $P=0.1$ for twelve
+modes in pure loss. Theorem~\ref{thm:ratio} gives the comparison even
+when the near-optimal classical rules have no known structure.
+
+We prove the two theorems by first separating the energy deficit from
+relative entropy. Section~\ref{sec:rules} describes the positive rules
+that give small quadratic error. Section~\ref{sec:pruning} explains how
+to discard badly placed letters and restore energy at fixed power.
+Section~\ref{sec:geometry} gives the sampling argument behind $c_d$.
+For the joint limit we must control coherences between different
+photon numbers without losing a factor that grows with $S$. This is the
+purpose of Section~\ref{sec:tilts}.
+
+There is a second question about the restriction to coherent letters.
+In Sections~\ref{sec:sq}--\ref{sec:fock} we allow squeezing, then vary
+the entire Gaussian covariance from letter to letter, and finally consider
+number states. Theorem~\ref{thm:gaussian} locates the exceptional role
+of the noiseless identity. Sections~\ref{sec:mode}--\ref{sec:efficiency}
+give explicit dimension and efficiency bounds. We use the geometric
+inequalities and construction estimates of the companion papers as
+specified there. The channel arguments and the passage from sampling to
+the two exponents are given here.
+
+\section{The channel and its two errors}\label{sec:gap}
+
+We use canonical quadratures satisfying $[q_j,p_l]=i\delta_{jl}$.
+The vacuum covariance is $I/2$, and the canonical displacement for
+$\alpha\in\C^k$ is
+\[
+ z(\alpha)=\sqrt2(\Re\alpha_1,\Im\alpha_1,\ldots,\Re\alpha_k,\Im\alpha_k).
+\]
+In particular $\abs{z(\alpha)}^2=2\abs{\alpha}^2$. We take
+$0<\eta\le1$ and impose mean input photon number at most $kN_s$,
+so $S=\eta N_s$. The channel multiplies means by $\sqrt\eta$ and
+carries a covariance $V$ to
+\[
+ \eta V+\big((1-\eta)/2+b\big)I.
+\]
+One realization uses vacuum in the loss port followed by independent
+Gaussian displacements of complex variance $b$ per mode. With a thermal
+environment of occupation $N_{\rm env}$ and no subsequent noise,
+$b=(1-\eta)N_{\rm env}$. The case $\eta=1$ allows additive noise.
+At $S=0$ both coherent gaps vanish, so we always assume $S>0$.
+
+Let $\tau_u$ be the one-mode thermal state with occupation probabilities
+$(1+u)^{-1}(u/(1+u))^j$ for $j\ge0$, taking the vacuum at zero. Write $N$
+for total photon number and $D(\beta)$ for displacement. A coherent
+input $\lvert\alpha\rangle$ gives
+\[
+ R_\beta=D(\beta)\tau_b^{\otimes k}D(\beta)^*,\qquad
+ \beta=\sqrt\eta\,\alpha.
+\]
+An ensemble has positive probabilities $p_i$ of sum one on at most $m$
+centers. Its output and the target are
+\[
+ \rho=\sum_i p_i R_{\beta_i},\qquad
+ \sigma=\tau_B^{\otimes k}=(1+B)^{-k}e^{-tN},\qquad
+ t=\log(1+1/B).
+\]
+The energy slack is $e=kS-\sum_i p_i\abs{\beta_i}^2$. Since
+$\tr N\rho=kb+\sum_i p_i\abs{\beta_i}^2$ and
+$g(B)=\log(1+B)+tB$, integration of $-\log\sigma$ gives
+\begin{equation}\label{eq:gap-id}
+ C_Q-\chi=kg(B)-H_{\rm vN}(\rho)=D(\rho\Vert\sigma)+te.
+\end{equation}
+Here $H_{\rm vN}(\rho)=-\tr\rho\log\rho$,
+$D(\rho\Vert\sigma)=\tr\rho(\log\rho-\log\sigma)$, and the Holevo
+information is $\chi=H_{\rm vN}(\rho)-kg(b)$ by unitary invariance.
+Finite energy gives finite entropy by the Gibbs bound.
+
+The complex Gaussian density $\phi_w(y)=(\pi w)^{-k}e^{-\abs y^2/w}$
+has real component variance $w/2$ in amplitude coordinates and $w$
+in canonical coordinates. Integrating the coherent coefficients
+$e^{-\abs y^2/2}y^j/\sqrt{j!}$ in the multimode number basis gives
+\[
+ R_\beta=\int_{\C^k}|y\rangle\langle y|\,\phi_b(y-\beta)\dd y ,
+\]
+where variance zero means a point mass. Gaussian modulation of variance
+$S$ therefore gives $\sigma$ and attains $C_Q$. The extension to the
+unrestricted classical capacity uses the Gaussian optimizer theorem
+of Giovannetti, Holevo, and Garc\'ia-Patr\'on~\cite{GHGP}.
+
+\subsection{Measurement}
+Integration of the number coefficients gives the heterodyne effects
+$|y\rangle\langle y|\dd y/\pi^k$ and
+$\abs{\langle y|w\rangle}^2=e^{-\abs{y-w}^2}$. Put
+\[
+ f_u=\sum_i p_i\phi_u(\,\cdot-\beta_i),\qquad g_u=\phi_{S+u}.
+\]
+The measured densities are $f_{b+1}$ and $g_{b+1}$. Integrating
+$-\log g_{b+1}$ shows that for feasible ensembles
+\begin{equation}\label{eq:het}
+ C_h-I(\alpha;Y)=D_{\rm KL}(f_{b+1}\Vert g_{b+1})+\frac{e}{B+1}
+ \le C_Q-\chi ,
+\end{equation}
+where $Y$ denotes the observation. Indeed measurement decreases relative
+entropy and $t=\int_B^{B+1}u^{-1}\dd u>1/(B+1)$.
+
+For completeness, take any finite measurement partition with effects
+$M_j$ and put $A=\sum_j a_jM_j$ with $a_j>0$. Compression of the
+diagonal matrix of the $a_j$ by the isometry with components
+$\sqrt{M_j}$ gives $\log A\ge\sum_j(\log a_j)M_j$ by operator concavity.
+The Gibbs variational inequality and the Golden--Thompson inequality
+with bounded perturbation $\log A$ give
+\[
+ D(\rho\Vert\sigma)\ge\tr\rho\log A-\log\tr\sigma A.
+\]
+Optimizing over the $a_j$ gives the partition divergence. Take the
+supremum over partitions, approximating the clipped log likelihood by
+simple functions. This proves the comparison of divergences even
+without an energy constraint.
+
+For a fixed finite $m$ the free measured divergence has positive
+infimum. Otherwise Pinsker's inequality gives convergence of output
+laws to $g_{b+1}$. Dividing characteristic functions by the nonvanishing
+Gaussian noise factor gives weak convergence of the center laws to a
+nondegenerate Gaussian. Such a limit charges $m+1$ disjoint open balls,
+which is impossible. This argument works in any positive number of
+active real coordinates.
+
+\subsection{A quadratic error}
+Write $s_i=(1+B)^{-k}e^{-t|i|}$ for the eigenvalues of $\sigma$, with
+$|i|$ the total occupation. Set
+\[
+ Q(\rho)=\sum_{i,j}\frac{\abs{\rho_{ij}}^2}{\sqrt{s_i s_j}}
+       =\norm{\sigma^{-1/4}\rho\sigma^{-1/4}}_2^2,
+ \qquad h(\rho,\sigma)=\norm{\sqrt\rho-\sqrt\sigma}_2 ,
+\]
+using the Hilbert--Schmidt norm and allowing a divergent sum.
+The logarithm of $Q$ is the sandwiched order-two R\'enyi divergence.
+
+\begin{lemma}[Entropy comparisons without unbounded rearrangements]\label{lem:entropy}
+For every density operator $\rho$ with finite energy, writing
+$D=D(\rho\Vert\sigma)$,
+\begin{equation}\label{eq:entropy}
+  \norm{\sqrt{\rho}-\sqrt{\sigma}}_2^2
+  = 2 - 2\tr(\sqrt{\rho}\sqrt{\sigma})
+  \le D \le \log Q \le Q - 1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $(\lambda_\ell,u_\ell)$ be the positive eigenpairs of $\rho$ on its
+support. Under the probability distribution
+$\lambda_\ell\abs{\langle u_\ell|i\rangle}^2$, the relative entropy $D$ is the
+expectation of $\log(\lambda_\ell/s_i)$. Applying Jensen's inequality to
+$x\mapsto e^{x/2}$ and then Cauchy--Schwarz yields
+\[
+  e^{D/2}
+  \le \sum_\ell \lambda_\ell^{3/2}\langle u_\ell|\sigma^{-1/2}|u_\ell\rangle
+  \le \sqrt{Q}.
+\]
+To justify the second step without domain assumptions on $\sigma^{-1/2}$,
+truncate $\sigma^{-1/2}$ to finitely many number states, giving $A_J$, and set
+$T_J=\sqrt{\rho}\,A_J\sqrt{\rho}$. The sum of squares of diagonal entries of
+$T_J$ in the $\{u_\ell\}$ basis is at most its squared Hilbert--Schmidt norm
+$\norm{T_J}_2^2$, which is the corresponding finite partial sum of $Q$. Letting
+$J\to\infty$ gives the bound. Applying Jensen to $x\mapsto e^{-x/2}$ together
+with $e^{-x/2}\ge 1-x/2$ yields
+$\tr(\sqrt{\rho}\sqrt{\sigma})\ge e^{-D/2}\ge 1-D/2$, proving the first
+inequality in~\eqref{eq:entropy}. Finally, $\log Q\le Q-1$ holds for all
+$Q>0$.
+\end{proof}
+
+\begin{lemma}[The effective variance]\label{lem:kernel}
+For every finite coherent ensemble, including one with energy slack
+of either sign,
+\begin{equation}\label{eq:kernel}
+ Q(\rho)-1=\chi^2(f_v\Vert g_v),\qquad
+ \chi^2(f\Vert g)=\int\frac{(f-g)^2}{g}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $T=B+1/2$, $C=\sqrt{B(B+1)}$, $r=\sqrt{(B+1)/B}$, and
+$F=(1+b)^2-b^2r^2=1+2b-b^2/B>0$. The number expansion gives
+$\langle z|r^N|w\rangle=\exp(-(\abs z^2+\abs w^2)/2+rz^*w)$.
+Inserting the coherent integrals twice yields
+\[
+ \tr(R_\beta r^N R_\gamma r^N)
+ =F^{-k}\exp\left(
+ \frac{(br^2-1-b)(|\beta|^2+|\gamma|^2)+2r\Re(\beta^*\gamma)}{F}\right).
+\]
+For $b>0$ the Gaussian matrix per mode has diagonal entries $1+1/b$
+and off-diagonal entries $-r$. Its determinant is $F/b^2$, and
+completion of the square with sources $(\beta,\gamma)/b$ gives the
+formula. Replacing coordinates by their moduli in the series leaves
+an integrable majorant by positivity of the same matrix. At $b=0$
+the matrix elements suffice.
+
+Now $v=C-S$, $v(2S+v)=BF$ and $Br=C$. Multiplication by $(1+B)^k$
+therefore gives
+\begin{align*}
+ &\left(\frac{C^2}{v(2S+v)}\right)^k
+ \exp\left(\frac{-S(|\beta|^2+|\gamma|^2)+2C\Re(\beta^*\gamma)}
+ {v(2S+v)}\right)\\
+ &\hspace{35mm}=\int_{\C^k}
+ \frac{\phi_v(y-\beta)\phi_v(y-\gamma)}{\phi_C(y)}\dd y ,
+\end{align*}
+again by completing the square. Average over two independent letters
+and subtract one.
+\end{proof}
+
+In particular,
+\begin{equation}\label{eq:variance}
+ a_b=b+\tfrac12,\quad
+ \delta=T-C=\frac{1}{4(T+C)},\quad
+ v=a_b-\delta=b+\frac{1}{1+\sqrt{1+1/B}} .
+\end{equation}
+Thus $0<v<a_b<b+1$. In pure loss $L(X)=\operatorname{arsinh}(1/\sqrt S)$.
+For exact signal energy, Lemmas~\ref{lem:entropy} and~\ref{lem:kernel}
+bound the loss by $\log(1+\chi^2(f_v\Vert g_v))$. In real unit-noise
+coordinates the sites are $z(\beta_i)/\sqrt v$ and their total second
+moment is $dX$. The comparison uses a quadratic identity. It does not
+require a measurement of variance $v$.
+
+\section{Classical rules and a change of power}\label{sec:rules}
+
+Let $\varphi_A$ be the real Gaussian density of covariance $A$, with
+scalar $A$ standing for $AI$. Consider $d$ real coordinates with unit
+noise and signal powers $p_j>0$. The reference is the Gaussian of
+diagonal covariance $(1+p_j)_{j=1}^d$. Let $H_m(\boldsymbol p)$ be the
+infimum of Pearson error $\chi^2$ for mixtures of at most $m$ translates
+of $\varphi_1$ with arbitrary centers and probabilities. We call this
+the free problem and write $H_m(p)$ at equal powers. We will also use
+positive raw weights, whose sum can differ from one.
+
+\subsection{The Hermite representation}
+For equal powers put
+\[
+ \ell=\sqrt{1+2p},\qquad T_p=1+p,\qquad
+ q=\frac{\ell-1}{\ell+1}=e^{-L(p)}.
+\]
+Given a site $u_i$ and raw weight $a_i$, make the change of variables
+\begin{equation}\label{eq:change}
+ \begin{aligned}
+ x_i&=\frac{\sqrt{T_p}}\ell u_i,&
+ w_i&=\left(\frac{\sqrt{T_p}}\ell\right)^d a_i
+                \exp\left(\frac{|u_i|^2}{2\ell^2}\right),\\
+ y_i&=\sqrt{\ell/p}\,x_i,&
+ v_i&=\ell^{d/2}w_i\exp\left(-\frac{(\ell-1)|x_i|^2}{2p}\right).
+ \end{aligned}
+\end{equation}
+With $h_\alpha$ the products of orthonormal probabilists' Hermite
+polynomials, let
+\[
+ A_{\alpha\gamma}=\delta_{\alpha\gamma}
+       -\sum_i v_i h_\alpha(y_i)h_\gamma(y_i),\qquad
+ F(q)=\sum_{\alpha,\gamma}q^{|\alpha|+|\gamma|}|A_{\alpha\gamma}|^2 .
+\]
+Then the exact raw error is
+\begin{equation}\label{eq:mehler}
+ \int\frac{(\sum_i a_i\varphi_1(y-u_i)-\varphi_{T_p}(y))^2}
+               {\varphi_{T_p}(y)}\dd y=(1-q^2)^d F(q).
+\end{equation}
+Indeed completing the square in the output variable gives $\ell^d$
+times the energy of $\sum_i w_i\delta_{x_i}-\varphi_p\dd x$ for the
+kernel $e^{-|x-x'|^2/2}$. To expand each of its two factors
+$e^{-|x-x'|^2/4}$, use Mehler's formula
+\[
+ \sum_{j\ge0}q^j h_j(y)h_j(y')
+ =(1-q^2)^{-1/2}\exp\left(
+ \frac{2qyy'-q^2(y^2+y'^2)}{2(1-q^2)}\right).
+\]
+This follows by integrating the two Hermite generating functions against
+a pair of standard normal variables with correlation $q$. Substitute
+$p=2q/(1-q)^2$ and $q/(1-q^2)=p/(2\ell)$. The Gaussian reference
+becomes the identity matrix by orthogonality. Cauchy--Schwarz on the
+diagonal Mehler sums justifies integration. For unequal powers apply
+the changes coordinate by coordinate, replacing the prefactor by
+$\prod_j(1-q_j^2)$ and the weights by $\prod_j q_j^{\alpha_j+\gamma_j}$.
+
+\begin{lemma}[Restoring the powers]\label{lem:repair}
+If the raw squared error is $\epsilon^2$ with $\epsilon$ sufficiently
+small, one can normalize the weights and give the centers second
+moments exactly $p_j$ in every coordinate at a cost of $O(\epsilon^2)$
+in squared error. The constants are uniform for fixed $d$ and all
+$p_j$ bounded below by a fixed positive number.
+\end{lemma}
+\begin{proof}
+The mass differs from one by at most $\epsilon$ by Cauchy--Schwarz.
+Normalization gives error norm at most $2\epsilon/(1-\epsilon)$.
+Write $u$ for the resulting random center, $Y$ for the output,
+$U_j=u_j^2/p_j$ and $J_j=e^{-cU_j/2}$, choosing a fixed
+$0<2c<\min_j p_j$ with room to spare. Testing the output against
+$(Y_j^2-1)/p_j$ gives $\E U_j=1+O(\epsilon)$. The bounded tests
+\[
+ \sqrt{\frac{p_j}{p_j-lc}}\exp\left(-\frac{lcY_j^2}{2(p_j-lc)}\right),
+ \qquad l=1,2,
+\]
+have conditional means $J_j^l$. Their expectations differ by
+$O(\epsilon)$ from the corresponding Gaussian expectations. Thus
+$\operatorname{Var}J_j$ stays bounded below. Products with the quadratic
+test in a different coordinate have bounded reference $L^2$ norms,
+so $\operatorname{Cov}(U_i,J_j)=O(\epsilon)$ for $i\ne j$.
+Comparing independent copies and using the Lipschitz constant $c/2$
+gives $-\operatorname{Cov}(U_j,J_j)\ge2\operatorname{Var}(J_j)/c$.
+Consequently the equations
+\[
+ \sum_j b_j\operatorname{Cov}(U_i,J_j)=1-\E U_i
+\]
+have a solution $b_j=O(\epsilon)$. Multiply the probabilities by
+$1+\sum_j b_j(J_j-\E J_j)$. This positive factor preserves mass and
+sets all the desired moments. The output changes pointwise by at most
+$O(\epsilon)$ times its old value, giving the asserted norm bound.
+\end{proof}
+
+\begin{lemma}[Transport]\label{lem:transport}
+Suppose at fixed power $p$ a sequence of positive raw rules on at most
+$m$ sites has squared error at most $e^{-rn+o(n)}$ for $r>0$, where
+$n=m^{1/d}$. Suppose also that
+\begin{equation}\label{eq:trace}
+ \sum_i v_i e^{|y_i|^2/2}\le e^{o(n)} .
+\end{equation}
+At every fixed $x>0$ there are exact-power rules with lower exponent
+at least $r\min\{1,L(x)/L(p)\}$.
+\end{lemma}
+\begin{proof}
+For $x>p$ keep $y_i,v_i$ and invert~\eqref{eq:change} at $x$.
+Write $q_x=e^{-L(x)}$ and fix $q_x<\theta<1$. Weight both sides of
+the sampled matrix by the diagonal $\theta^{|\alpha|/2}$. Its
+Hilbert--Schmidt norm is bounded by its trace, namely
+\begin{equation}\label{eq:trace-mehler}
+ (1-\theta^2)^{-d/2}\sum_i v_i
+                \exp\left(\frac{\theta |y_i|^2}{1+\theta}\right).
+\end{equation}
+The weighted identity has finite norm. Hence $F(\theta)\le e^{o(n)}$.
+By H\"older's inequality for the nonnegative series,
+\[
+ F(q_x)\le F(q)^\lambda F(\theta)^{1-\lambda},\qquad
+ \lambda=\frac{\log(\theta/q_x)}{\log(\theta/q)}.
+\]
+Apply Lemma~\ref{lem:repair} and take the alphabet limit before
+letting $\theta\uparrow1$. If $x\le p$, first repair at $p$, scale the
+observation by $\sqrt{x/p}$ and add independent Gaussian noise of
+variance $1-x/p$. The new likelihood ratio is a conditional expectation
+of the old one under the reference law. The squared norm contracts
+and the scaled centers have the required power.
+\end{proof}
+
+\subsection{A construction at every power}
+Use $j=\lfloor n\rfloor$ nodes of Gauss--Hermite quadrature per
+coordinate for $y_i,v_i$. Then $A_{\alpha\gamma}=0$ when
+$|\alpha|+|\gamma|<2j$. At any fixed $q<\theta<1$ the trace
+in~\eqref{eq:trace-mehler} is bounded uniformly in $j$. Indeed
+$e^{\theta y^2/(1+\theta)}$ has nonnegative derivative of order $2j$
+by its power series. Its double-node interpolant at the quadrature
+nodes lies below it, and its Gaussian integral is finite. Hence
+$F(q)\le(q/\theta)^{2j}F(\theta)$. Repairing and letting
+$\theta\uparrow1$ gives lower exponent $2L(p)$. For unequal powers
+take the integer parts of $n\bar L/L(p_j)$ with
+$\bar L=(\prod_j L(p_j))^{1/d}$. Since one plus Pearson error
+multiplies across independent rules, the lower exponent is $2\bar L$.
+
+\section{Thermal pruning at fixed power}\label{sec:pruning}
+
+There are two obstacles to reversing the construction. Relative entropy
+may overlook a small amount of mass far out in the tail, and correcting
+a small error in total energy could cost more than the original loss.
+We treat the two obstacles separately. The first argument uses the
+pruning idea of Ian and Zator for Open Problem~2~\cite{IZ}.
+
+\begin{proposition}[Pruning and exact energy]\label{prop:prune}
+Fix $k,S,b$ as in Theorem~\ref{thm:fixed}. Suppose a probability
+mixture on at most $m$ received centers has
+$D(\rho\Vert\sigma)\le\eps=e^{-H}$. For all sufficiently large $H$,
+uniformly in $m$, the following conclusions hold.
+\begin{enumerate}
+\item At measured power $P$ a subset of the centers supports a
+probability rule of total power exactly $2kP$ in unit-noise coordinates
+and Pearson error at most $C(H)e^{-H}$, with $C(H)$ polynomially
+bounded. For this assertion measured divergence at most $\eps$ suffices.
+\item The original centers can be reweighted to total received energy
+exactly $kS$ with quantum relative entropy at most $C_q(H)e^{-H}$,
+where $C_q(H)=O(1+H)$.
+\end{enumerate}
+The two probability rules may differ.
+\end{proposition}
+
+\subsection{Removing peaks}
+\begin{proof}[Proof of the first assertion]
+Standardize the real observation to target density $g_0(y)=c_0 e^{-|y|^2/2}$,
+$c_0=(2\pi)^{-k}$, in $d=2k$ dimensions. Conditional means are
+$\xi=z(\beta)/\sqrt{B+1}$ and conditional covariance is $aI$, $a=(1+P)^{-1}$. Write
+$f$ for the mixture. Define
+\[
+ R=\sqrt{2H},\quad r=\min\{\sqrt a,(1+R)^{-1}\},\quad d_1=\log2-1/2,\quad
+ K=e^{1/2}\left(2e+\frac{1}{d_1c_0\omega_d r^d}\right).
+\]
+On the closed ball of radius $R$ we have $f/g_0\le K$. Indeed, the mass under $f$
+of $\{f>2g_0\}$ is at most $\eps/d_1$ by the scalar KL integrand. Average over the
+radius-$r$ ball at $y$. The reference is at most $e g_0(y)$ there. The average of
+$f$ is at least $e^{-1/2} f(y)$ by pairing opposite offsets in each Gaussian. Use
+$g_0(y)\ge c_0\eps$. Thus the interior squared error is at most $2K\eps$ by
+$(u-1)^2\le2\max(1,u)(u\log u-u+1)$ for $u\ge0$.
+
+In $f/\sqrt{g_0}$ each summand is a positive constant times $\exp(-\kappa|y-z|^2/2)$ with
+\[
+ \kappa=1/a-1/2,\qquad z=\xi/(1-a/2).
+\]
+Delete exactly the summands with $|z|>R$ and denote the remaining unnormalized
+density by $f_0$. We bound the cost independently of the number of sites. Put
+\[
+ u=\kappa^{-1/2},\qquad
+ J=e^2 K(1+2R/u)^d+a^{-k}.
+\]
+For $R<|z|\le4R$, use a maximal $u$-separated set on the sphere $|w|=R$. Its size
+is at most $(1+2R/u)^d$ by volume, and it covers the sphere within distance $u$.
+Assign the peak to a point $w$ within $u$ of $w_0=Rz/|z|$. Since
+\[
+ |z-w|^2=(|z|-R)^2+(|z|/R)|w-w_0|^2,
+\]
+the maximum of the profile inside is at most $e^2$ times its value at $w$. Sum
+first at each assigned point using the boundary ratio. For $|z|>4R$ we have
+$|\xi|>2R$. On the ball the corresponding unit-mass density divided by $\sqrt{g_0}$
+is at most $\sqrt{c_0}a^{-k}e^{-R^2/(2a)+R^2/4}$. Summing with the original
+probabilities gives
+\[
+ 0\le (f-f_0)/\sqrt{g_0}\le J\sqrt{c_0\eps}.
+\]
+Outside the ball write $y=(1+s/R)w$, $s>0$, $|w|=R$. Every retained squared
+distance increases from $w$ to $y$ by at least $s^2$. Hence $f_0/\sqrt{g_0}\le
+K\sqrt{c_0\eps}e^{-\kappa s^2/2}$. Since $\kappa\ge1/2$, polar integration gives
+\begin{equation}
+ \begin{aligned}
+ T_R&=2^{d-1}\big(R^{d-1}\sqrt{\pi/2}+2^{k-1}(k-1)!\big),\\
+ M_H&=4K+2c_0\omega_d R^d J^2+2c_0 d\omega_d(K^2+1)T_R,\\
+ \int (f_0-g_0)^2/g_0&\le M_H\eps .
+ \end{aligned} \label{eq:ball}
+\end{equation}
+Here $T_R$ bounds $\int_0^\infty(R+s)^{d-1}e^{-s^2/2}\,ds$. We used the squared
+triangle inequality inside and outside. In particular the bound permits arbitrarily
+many very small masses.
+
+We give the total-power correction explicitly, since we will use the
+same bounded test on the original quantum ensemble.
+
+For normalized weights put $U=|\xi|^2/(1-a)$, $c=(1-a)/4$, $J_0=e^{-cU/2}$. Exact
+power means $\E  U=d$. For $j=1,2$ the conditional mean of the bounded test
+\[
+ (1-ja/4)^{-k}\exp[-j|y|^2/(8(1-ja/4))]
+\]
+is $J_0^j$. This follows by a Gaussian integral. For the target the two means are
+$(1+jc)^{-k}$, with variance difference
+$V_0=(1+2c)^{-k}-(1+c)^{-2k}>0$.
+If the output $L^1$ distance is at most $v_0$ and $3\cdot2^k v_0\le V_0/2$, the
+variance of $J_0$ is at least $V_0/2$. Two independent copies and the Lipschitz
+constant $c/2$ give $-\operatorname{Cov}(U,J_0)\ge V_0/c$. Multiply probabilities
+by
+\[
+ 1+\theta(J_0-\E  J_0),\qquad
+ \theta=(d-\E  U)/\operatorname{Cov}(U,J_0).
+\]
+This preserves mass and gives exact power whenever $|\theta|<1$.
+
+For~\eqref{eq:ball} put $v_0=4\sqrt{M_H\eps}$ and $A_0=\sqrt{2d}/(4V_0)$. Require
+$v_0\le1$, the variance test above and $A_0 v_0\le1/2$. Normalization gives Pearson
+norm at most $v_0$ by Lemma~\ref{lem:repair}. Testing $|y|^2-d$ gives $|\E
+U-d|\le\sqrt{2d}v_0/(1-a)$ and $|\theta|\le A_0v_0$. The output perturbation is
+pointwise bounded by $A_0v_0$ times the normalized output, whose weighted norm is
+at most $1+v_0$. Thus one may take
+\[
+ C(H)=16(1+2A_0)^2 M_H .
+\]
+\end{proof}
+
+\subsection{Controlling the entropy of a perturbation}
+Small changes in the probabilities will give small distances between
+square roots of density operators. To go back to relative entropy we
+also need a photon tail estimate.
+
+\begin{lemma}\label{lem:tail}
+If $AA^*=\rho$ and $DD^*=\rho'$ are Hilbert--Schmidt factorizations on a common
+source space, then $h(\rho,\rho')^2\le2\|A-D\|_{\rm HS}^2$.
+
+Take $H\ge1$ and $\eps=e^{-H}$. Let $c_\sigma=k\log(1+B)$,
+$L_0=\max(1,4H/t)$, $P_>=\mathbf{1}_{\{N>L_0\}}$ and
+\[
+ T_0=\frac2t\left[1+\left(\frac{1-e^{-t}}{1-e^{-t/4}}\right)^k\right].
+\]
+If $D(\rho\Vert\sigma)\le\eps$, then $\tr \rho N P_>\le T_0\eps$.
+
+For $L\ge L_0$ suppose that
+$h(\rho',\sigma)^2\le M\eps$ and
+$\tr\rho' N\mathbf{1}_{\{N>L\}}\le T'\eps$. Then
+\begin{equation}\label{eq:ent-tail}
+ \begin{aligned}
+ D(\rho'\Vert\sigma)&\le\mathcal B_{H,L}(M,T')\eps,\\
+ \mathcal B_{H,L}(M,T')&=(2+c_\sigma+tL)M+(c_\sigma+t)T'+T_0 .
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of the entropy estimate]
+Apply the absolute
+value map to the self-adjoint block matrices with off-diagonal entries $A,A^*$ and
+$D,D^*$. This map contracts Hilbert--Schmidt distance by expanding in the two
+eigenbases and using $||x|-|y||\le |x-y|$. The desired square roots form one
+diagonal block. Equivalently the columns can encode purifications, including a
+classical label and any discarded environment.
+
+Measure
+$N$ and test the classical entropy inequality with $(t/2)NP_>$, first clipped. The
+log moment under $\sigma$ is at most $e^{-tL_0/4}\tr \sigma e^{3tN/4}$ by
+$\log(1+x)\le x$. The same tail bound holds for $\sigma$.
+
+Use complete eigenbases of $\rho'$ and $\sigma$ with eigenvalues $r_l,s_i$,
+including zero eigenvalues of $\rho'$. Under the squared overlaps the divergence
+sums $s_i F(r_l/s_i)$, where $F(x)=x\log x-x+1$. For $|i|\le L$ use
+\[
+ F(x)\le(2+\log_+ x)(\sqrt x-1)^2,
+\]
+which follows by integrating the second derivative of $F(v^2)$ from $v=1$ and
+taking the limit at zero. Now $\log_+(r_l/s_i)\le c_\sigma+tL$. Beyond the cutoff
+use $s_i F(r_l/s_i)\le r_l(c_\sigma+t|i|)+s_i$. This proves \eqref{eq:ent-tail} by the two tail
+estimates. The finite cross entropy justifies the expansion.
+\end{proof}
+
+\begin{proof}[Proof of the second assertion of Proposition~\ref{prop:prune}]
+Apply the power adjustment to the original ensemble, now using $v_0=\sqrt{2\eps}$
+by Pinsker and measurement monotonicity. With $z=(1-a)(\E  U/d-1)$, the output's
+mean square radius is $d(1+z)$. Gaussian entropy maximization gives
+$\eps\ge(d/2)(z-\log(1+z))$. Require $\eps<(d/2)(1-\log2)$, so $-1<z<1$ and
+$z-\log(1+z)\ge z^2/4$. The variance test gives $|\theta|\le 2A_0\sqrt\eps$.
+Require this upper bound at most $1/2$. The repaired quantum state satisfies
+$\rho'\le(3/2)\rho$. In Lemma~\ref{lem:tail} use the columns of the weighted square
+roots of each letter, and change only the square roots of the probabilities. The
+squared change of the factors is at most $\theta^2$. By~\eqref{eq:entropy} and the
+triangle inequality we can take
+\[
+ C_q(H)=\mathcal B_{H,L_0}\big((1+2\sqrt2 A_0)^2,3T_0/2\big).
+\]
+The variance and smallness tests hold for all sufficiently large $H$
+at fixed channel parameters. The domination by $3\rho/2$ gives the
+required tail bound even though the output states need not commute.
+\end{proof}
+
+\subsection{Consequences for fixed power}
+Choose rules within a factor two of the free relative entropy infima.
+By Section~\ref{sec:rules}, repair, and~\eqref{eq:kernel}, the log
+accuracy $H$ tends to infinity at least as fast as a positive multiple
+of $n$. The cost of either correction in Proposition~\ref{prop:prune}
+is $O(\log(2+H))=o(H)$ in log accuracy. The free divergence is below
+the constrained one and the latter is below the gap by~\eqref{eq:gap-id}.
+At exact energy the gap equals the divergence. This proves equality of
+the corresponding exponents. In the classical problem start with free
+KL divergence and finish with exact-power Pearson error, using
+$D_{\rm KL}\le\log(1+\chi^2)\le\chi^2$ by Jensen's inequality.
+Between these two infima lie the constrained divergences and the classical
+capacity gap. The argument applies at every positive power.
+
+It follows from~\eqref{eq:het} and~\eqref{eq:kernel} that
+$R_k^{\rm class}(X)\le R_k^{\rm bos}\le R_k^{\rm class}(P)$ for either
+limit. We prove the geometric upper bound in~\eqref{eq:fixed} in
+Section~\ref{sec:geometry}. The positive measured mixture is essential.
+An input letter that is itself a continuous mixture may use infinitely
+many coherent centers. Data processing alone would then give no
+$m$-site rule. For displaced copies of a common thermal input of
+occupation $u$ with $\eta u<S$, one can simply replace $b,S$ by
+$b+\eta u,S-\eta u$. This keeps $B$ fixed. Relative to $C_Q$ there is
+an additional penalty $k[g(b+\eta u)-g(b)]$.
+
+\subsection{A reverse estimate at the smaller variance}\label{sec:reverse}
+The first conclusion of Proposition~\ref{prop:prune} uses heterodyne
+noise. One can also reach $v$ at a cost in the exponent. Set
+$H'=vH/(2a_b)$, and divide the canonical coordinates of $f_v,g_v$
+by $\sqrt C$ to get $f_*,g_0$ with conditional variance $a=v/C$.
+For radian Fourier variables we have
+\[
+ |\widehat f_*-\widehat g_0|(\zeta)
+ \le 2\min\{e^{-H/2}e^{(a_b-v)|\zeta|^2/(2C)},\ e^{-v|\zeta|^2/(2C)}\}.
+\]
+For the first term, the Weyl characteristic function at $\zeta/\sqrt C$ has the
+letter factor $e^{-a_b|\zeta|^2/(2C)}$. Multiplying its discrepancy by
+$e^{(a_b-v)|\zeta|^2/(2C)}$ gives the required Fourier discrepancy. The trace norm
+of $\rho-\sigma$ is at most $2h(\rho,\sigma)$ by factoring the square-root
+difference on both sides and using Hilbert--Schmidt Cauchy--Schwarz. For the second
+term bound the center characteristic functions by one. Split the Fourier inversion
+integral at $|\zeta|^2=CH/a_b$ and use the integer-shape Gaussian tail. Then
+\[
+ \|f_*-g_0\|_\infty\le c_0 D_H e^{-H'},
+\]
+where
+\[
+ D_H=\frac{2}{(2\pi)^d c_0}
+ \left[\omega_d(CH/a_b)^k+(2\pi C/v)^k\sum_{j=0}^{k-1}(H')^j/j!\right].
+\]
+Keep $H$ as the original quantum log accuracy in $D_H$ and in the Fourier split. In
+the pruning and power adjustment use log accuracy $H'$, so $R=\sqrt{2H'}$,
+$\eps'=e^{-H'}$ replaces $\eps$, and $a=v/C$ replaces the measured variance.
+Apply~\eqref{eq:ball} with these substitutions, $K=1+D_H$, and replace the term
+$4K$ in $M_{H'}$ by $2c_0\omega_d R^d D_H^2$. Indeed on this ball $g_0\ge c_0
+e^{-H'}$, giving both the ratio bound and the required interior integral directly.
+All remaining terms and the power adjustment apply unchanged with the new $a$.
+By~\eqref{eq:kernel} the adjusted subensemble thus has
+\[
+ Q-1\le 16(1+2A_0)^2 M_{H'} e^{-H'} .
+\]
+All smallness conditions hold eventually. In particular, for either
+choice of exponent,
+\[
+ R_k^{\rm bos}\le (2a_b/v) R_k^{\rm class}(X).
+\]
+The factor here is too large for the joint limit. We will obtain a
+factor tending to one by working directly with the number basis.
+
+\section{Weighted stealthiness and the classical exponent}\label{sec:geometry}
+
+Use cycles for frequency. Let $\omega_d$ denote the unit ball volume. For a
+stationary locally finite positive atomic random measure $\Xi$ with mean Lebesgue
+measure, finite local second mass moments and finite positive intensity $\rho_s$ of
+\emph{distinct} sites, let $R$ be a radius on whose open ball, including zero, the
+centered diffraction vanishes. Equivalently all Schwartz tests of Fourier support
+compactly in that ball integrate almost surely as against Lebesgue measure. Indeed
+the variance is the integral of the squared Fourier modulus against the nonnegative
+covariance spectrum, by the Fourier representation of the translation invariant
+second moment. Define
+\[
+ W_d=\sup\frac{\omega_d(R/2)^d}{\rho_s},\qquad
+ c_d=2\sqrt2(d!W_d)^{1/d}.
+\]
+For an open origin-centered ellipsoid $K$ replace the numerator by $|K|/2^d$. Under
+$x\mapsto Mx$ multiply masses by $|\det M|$. The frequency body becomes $M^{-t}K$,
+while intensity and volume are both divided by $|\det M|$. Thus every ellipsoid
+gives the same supremum. Random translation of a lattice carrying its cell volume
+as mass gives the reciprocal packing density by Poisson summation.
+
+Write $\Delta_{\LP,d}$ for the infimum of $\omega_d(r_0/2)^d f(0)/\widehat f(0)$
+over radial Schwartz tests with $\widehat f\ge0$, $f\le0$ outside radius $r_0$
+including the boundary and positive values at zero on both sides. This is the
+Cohn--Elkies bound~\cite{CE}. Then $W_d\le\Delta_{\LP,d}$. Indeed the
+autocorrelation $\gamma$ counts mass-weighted displacements per unit volume,
+$\gamma\{0\}\ge1/\rho_s$ by Cauchy--Schwarz on site marks, and
+$\widehat\gamma=\delta_0+\Sigma$ with $\Sigma$ supported outside the open gap. Pair
+the scaled function $f(r_0\,\cdot/R)$ with $\widehat\gamma$. Its integral is at
+most $f(0)$ and at least $(R/r_0)^d\widehat f(0)/\rho_s$ by positivity of its
+transform. The second moment identities follow by expanding expectations of
+products of convolutions and using stationarity. No process maximizing the score is
+required.
+
+The same infimum results if one also allows continuous integrable tests with
+integrable transform and the same signs. Convolve such a test with the
+autocorrelation of a nonnegative smooth bump of integral one supported in a ball of
+radius $\eps/2$. The sign radius increases by at most $\eps$ and the transform
+stays nonnegative. Multiplication by $e^{-\eps |x|^2}$ preserves the spatial sign,
+preserves Fourier positivity by convolution, and gives a Schwartz test because all
+derivatives of the convolution are bounded. The two origin values converge by
+continuity and $L^1$ approximation. Thus either test convention can be used in the
+sharp rows.
+
+\subsection{The sampling theorem}
+We need the classical result of~\cite{SchwartzB} in coordinates with
+unequal powers. We include the argument to make clear how a limit of
+finite constellations enters the stationary problem. The connection
+between positive sampling rules and exponential frames also appears in
+Huang's work~\cite{Hu26}.
+
+\begin{theorem}\label{thm:class}
+Let $d\ge1$ be fixed, $n=m^{1/d}$, and
+$\bar p=(\prod_jp_j)^{1/d}$, $\bar L=(\prod_jL(p_j))^{1/d}$.
+At fixed positive powers, both free Pearson error $H_m$ and the
+corresponding free KL infimum $D_m^{\rm cl}$ satisfy
+\begin{equation}\label{eq:class-fix}
+ \limsup_{m\to\infty}\frac{-\log H_m}{n},\quad
+ \limsup_{m\to\infty}\frac{-\log D_m^{\rm cl}}{n}
+ \ \le\ 2(d!\,W_d)^{1/d}\bar L .
+\end{equation}
+If $\min_jp_j\to\infty$, $\max_j p_j/\min_j p_j$ stays bounded and
+$n/\sqrt{\bar p}\to\infty$, then
+\begin{equation}\label{eq:class-joint}
+ -\log H_m=(c_d+o(1))n/\sqrt{\bar p}.
+\end{equation}
+The same asymptotic holds with all coordinate powers prescribed exactly.
+\end{theorem}
+
+\begin{proof}
+\emph{Counting sites.}
+Suppose a sequence of raw Pearson errors is at most $e^{-E}$ with $E\to\infty$. Put
+$N_*=E/(2\bar L)$ and $a_j=L(p_j)/\bar L$. The weights have product one and stay in
+a compact positive interval. Pass to a subsequence on which they tend to $a_j^0$.
+In~\eqref{eq:mehler} restrict both indices to $\sum a_j\alpha_j\le cN_*$ with fixed
+$c<1$. For the discrepancy matrix $A$ this gives
+\[
+ N_*^{-d}\|A\|_{\rm HS}^2\le
+ \frac{e^{-(1-c)E}}{N_*^d\prod_j(1-e^{-2L(p_j)})}=o(1),\qquad
+ N_*^{-d}\tr |A|=o(1).
+\]
+The denominator is bounded below by a positive constant times $E^d$ and the rank is
+$O(N_*^d)$. This argument permits arbitrary relative growth of the power and
+accuracy parameters under the stated limits.
+
+
+In Lebesgue space the basis is $\psi_\alpha=\sqrt{\varphi_1}h_\alpha$ and the
+sample masses are $b_i=v_i/\varphi_1(y_i)$. By the Hermite equation the operator
+$\mathcal H=\sum a_j(-\partial_j^2+y_j^2/4)$ has eigenvalues $\sum
+a_j(\alpha_j+1/2)$. Fix a closed cube $\Omega$ strictly inside $\sum a_j^0
+x_j^2/4<1$ and a frequency ellipsoid
+$K=\{\xi:\sum a_j^0\xi_j^2<r^2\}$ such that
+\[
+ 4\pi^2r^2+\sup_{x\in \Omega}\sum a_j^0 x_j^2/4<b_1<b_2<c<1.
+\]
+Take smooth $0\le\zeta\le1$ equal to one below $b_1$ and zero above $b_2$, and
+$S_*=\zeta(\mathcal H/N_*)$. For brevity write $N'=N_*$. Set
+\[
+ \begin{gathered}\mathcal L_xF(y)=(N')^{d/4}F(\sqrt{N'}\,y-N'x),\quad
+ F_x=\mathcal L_x^{-1}S_*\mathcal L_xF,\\
+ \mu_x=(N')^{d/2}\sum_i b_i\delta_{\sqrt{N'}y_i-N'x}.\end{gathered}
+\]
+For Schwartz $F$ supported in Fourier space inside $K$, $F_x\to F$ in $L^2$ and
+locally uniformly, uniformly on $\Omega$. The conjugated operator is $\sum
+a_j[-\partial_{z_j}^2+(x_j+z_j/N')^2/4]$. On $F$ every fixed power converges in
+$L^2$ uniformly to the corresponding power at the limiting constant potential by
+polynomial expansion. The spectral theorem bounds the discarded norm in limsup by
+$(a_{\rm loc}/b_1)^l\|F\|_2$ for every $l$, with $a_{\rm loc}$ the left side of the
+preceding strict inequality. Derivatives of order $j$ on the filtered space have
+operator norm $O_j((N')^{j/2})$ by the Hermite raising and lowering formulas, whose
+coefficients are bounded by the square root of degree plus one. Rescaling then
+Sobolev interpolation and embedding give local uniform convergence.
+
+Let $x$ be uniform on $\Omega$. For every bounded operator $M$ independent of $x$
+and every $h$,
+\[
+ \int_{\R ^d}|\langle h,M\mathcal L_x F\rangle|^2dx
+ \le (N')^{-d}\|h\|_2^2\|M\|^2\|F\|_1^2
+\]
+by Young's convolution inequality after scaling. Summing over eigenvectors of $A$
+with the absolute eigenvalues and $M=S_*$ gives $\E
+|\mu_x(|F_x|^2)-\|F\|_2^2|=o(1)$. Also
+\[
+ (\sqrt{N'}\,y_j-N'x_j)S_*\mathcal L_xF
+ =S_*\mathcal L_x(z_jF)+\sqrt{N'}[y_j,S_*]\mathcal L_xF .
+\]
+The second operator including $\sqrt{N'}$ has uniformly bounded norm, because
+cutoff differences are $O(1/N')$ and the ladder coefficients are $O(\sqrt{N'})$.
+Both outputs lie in the restricted degree space eventually. The same averaged
+inequality gives $\E \mu_x(|z|^2|F_x|^2)=O_F(1)$.
+
+\smallskip\noindent\emph{The stationary limit.} Take a subsequence achieving finite
+liminf of $m/(N')^d$, as otherwise the count is automatic. Along a further
+subsequence let $(N')^{-d}\sum\delta_{y_i/\sqrt{N'}}$ converge vaguely to $\mu_{\rm
+sites}$, using only occupied sites. Choose $\mu_{\rm sites}(\partial \Omega)=0$.
+The unweighted local counts against each nonnegative continuous compactly supported
+$\phi$ have expectations tending to $\mu_{\rm sites}(\Omega)\int\phi/|\Omega|$, by
+integrating $\phi(z)$ times the scaled count on $\Omega+z/N'$. Expected local mass
+is bounded on every compact by applying the sampled norm test to a narrow-band
+function bounded away from zero there. Markov's inequality on a compact exhaustion
+gives joint vague tightness of counts and masses. Pass to an almost surely
+convergent coupling using the Skorokhod representation theorem on Polish spaces.
+The count limit remains integer valued by testing continuity balls.
+ A compact set away from its support has zero count eventually, by a surrounding
+cutoff with integral less than one. Thus the mass limit is supported on the count
+limit. It is stationary since a fixed translation changes the distribution of the
+random center by $o(1)$ in total variation. Fatou's lemma bounds its distinct
+intensity by $\mu_{\rm sites}(\Omega)/|\Omega|$.
+
+Cut off each sampled norm continuously on a ball of radius $M$ and use the sample
+moment bound to lose $O_F(M^{-2})$ in expected absolute error. Local uniform
+convergence and Fatou's lemma give the same bound in the limit, then send $M$ to
+infinity. Intersect the resulting events on a countable dense family of tests,
+closed under rational complex linear combinations.
+The limit samples the band isometrically. Include translates by rational vectors of
+a test nonzero near zero to bound local mass uniformly. Continuity now extends the
+identity to all these Schwartz tests, giving local second moments. Polarization
+gives exact integration of products $F\overline G$. These imply exact integration
+for every smooth Fourier test compactly supported in $2K$. In fact near any
+frequency $\xi$ there, two bumps about $\pm\xi/2$ in $K$ have a convolution after
+reflection nonzero near $\xi$. Common spatial translations of the two functions
+show that the Fourier distribution of the discrepancy times that convolution is
+zero. Cover the support by finitely many such neighborhoods. The mean intensity is
+one by stationarity and any nonzero norm test. The ellipsoid definition therefore
+gives $\mu_{\rm sites}(\Omega)/|\Omega|\ge\omega_d r^d/W_d$.
+
+Refine cubes avoiding charged faces, take $r$ to the allowed supremum, and exhaust
+the spatial ellipsoid. Since $\prod a_j^0=1$, changing variables by the diagonal
+square roots preserves volume, giving
+\[
+ \liminf\frac m{(N')^d}\ge
+ \frac{\omega_d}{(2\pi)^d W_d}\int_{|x|<2}(1-|x|^2/4)^{d/2}dx
+ =\frac1{d!\,W_d}.
+\]
+The integral follows by sections of the $2d$-ball. This proves the upper bound
+in~\eqref{eq:class-fix} for Pearson error and the converse
+in~\eqref{eq:class-joint} since $L(p)\sim\sqrt{2/p}$.
+
+\smallskip\noindent
+\emph{The KL converse.}
+It suffices to consider $D_{\rm KL}=e^{-H}$ with $H\gtrsim m^{1/d}$, hence
+polynomially many sites in $H$. Standardize the reference to $\varphi_1=g$. The
+conditional covariance is now a fixed $0<A<I$. For $H>(d/2)\log(2\pi)$, as holds
+eventually, write $g(R)=e^{-H}$ as shorthand for the value on the sphere of radius
+$R=\sqrt{2H-d\log(2\pi)}$. Put $E_0=\{f>2g\}$. Since $u\log u-u+1\ge(\log2-1/2)u$
+on $u\ge2$, $f(E_0)=O(e^{-H})$. On $|y|\le R$ integrate over a ball of radius
+$(1+R)^{-1}$ around $y$. The density $g$ varies by a bounded factor, and the
+symmetric average of $f(y\pm z)$ is at least $f(y)e^{-z^tA^{-1}z/2}$ by the
+Gaussian formula. Thus $f/g\le\operatorname{poly}(H)$. Using
+$(u-1)^2\le2\max(1,u)(u\log u-u+1)$ bounds the interior Pearson cost by
+$\operatorname{poly}(H)e^{-H}$.
+
+Each term of $f/\sqrt g$ is a positive Gaussian profile with precision
+$A^{-1}-I/2>0$. Remove terms whose maxima are outside the ball. Their individual
+interior maxima occur on the boundary, so each is at most
+$\operatorname{poly}(H)e^{-H/2}$ there and throughout the ball. The interior
+squared cost of removal is of the required order. For any retained term with center
+$z$ inside, and exterior point $y$, use the segment from $z$ to $y$, crossing the
+sphere at $w$. The difference of squared distances in the precision metric is at
+least $\lambda_{\min}(A^{-1}-I/2)(|y|-R)^2$ by collinearity. Thus exterior
+integration, including the Gaussian tail, also costs at most
+$\operatorname{poly}(H)e^{-H}$. Normalization gives Pearson exponent at least
+$H-O(\log H)$ on no more sites. Taking approximants proves~\eqref{eq:class-fix} for
+free KL. This proof handles unequal powers without assuming radial monotonicity
+along a ray from the origin for anisotropic profiles.
+
+\smallskip\noindent
+\emph{Constructing a rule from a stationary law.}
+The converse counted samples of a local band of frequencies. We now
+sample at nearly the density it predicts. Near the center of the
+Gaussian we need a large spectral gap. Further out, the small probability
+of a shell lets us use a smaller gap. We introduce an auxiliary
+observation to smooth the boundaries of the shells.
+
+Fix any admissible law of positive score $W$ and gap $R$. Target error
+$e^{-E+o(E)}$ with $E=(1-\eps)2\sqrt2(d!W)^{1/d}n/\sqrt{\bar p}$, $0<\eps<1$. Let
+$D_p=\operatorname{diag}(p_j)$, $p_{\min}=\min p_j$, $\theta=p_{\min}^{1/8}$,
+$K=\lfloor\min(\theta,\sqrt E)\rfloor$. Under the ideal Gaussian law take
+independent standard normal $Z,Z'$ and set
+\[
+ X_0\sim N(0,D_p),\qquad Y=X_0+Z,\qquad U_{\rm aux}=X_0+\theta Z'.
+\]
+Divide $U_{\rm aux}$-space into shells $A_i$ according as $| (D_p+\theta^2
+I)^{-1/2}U_{\rm aux}|^2/(2E)$ lies between $(i-1)/K$ and $i/K$, for $1\le i\le K$.
+Use their conditional probabilities $\chi_i(x)=\Pr(U_{\rm aux}\in A_i\mid X_0=x)$
+as smooth windows, and keep sites only within $\theta\sqrt{2E}$ of the shell. The
+conditional covariance of $X_0$ given $(Y,U_{\rm aux})$ has lower bound $s^2 I$
+with $s^2=(1+p_{\min}^{-1}+\theta^{-2})^{-1}$. For shell $i$ use the scaled law
+$\Xi_i=h_i^d(h_i I)_*\Xi$ with
+\[
+ 4\pi^2 s^2 (R/h_i)^2=E_i=(1-(i-1)/K)E .
+\]
+Weight each retained atom by the prior density times its window. No independence of
+the shell samples is needed.
+
+For an untruncated shell the output divided by its reference, minus its ideal
+contribution, is integration against $\Xi_i-dx$ of the joint conditional density in
+$x$ with $U_{\rm aux}\in A_i$ given $Y=y$. By conditioning on $U_{\rm aux}$ its
+Fourier modulus is at most $e^{-2\pi^2 s^2|\xi|^2}\Pr(U_{\rm aux}\in A_i\mid Y=y)$.
+Its expected squared discrepancy is at most
+$C_\Xi e^{-E_i}\Pr(U_{\rm aux}\in A_i\mid Y=y)^2$.
+Indeed the spectral integral is over $|\zeta|\ge R$, and $E_i\ge1$ eventually, so
+one may factor $e^{1-E_i}$ times the finite Gaussian spectral moment $\int
+e^{-|\zeta|^2/R^2}\,d\Sigma$ (variance of a Gaussian test). Integrate over $Y$, use
+$u^2\le u$ on probabilities and the fixed-dimensional Gaussian radial tail to
+obtain $\operatorname{poly}(E)e^{-E}$.
+
+The omitted continuous part beyond the last shell has the same bound. Outside the
+retained region each window is bounded by $\operatorname{poly}(E)e^{-E}$ from the
+$Z'$ tail. The unwindowed conditional density given $Y$ integrated against $\Xi_i$
+has uniformly bounded second moment by the same spectral argument, since its
+covariance dominates $s^2I$. The squared truncation error is thus negligible.
+Summing by Cauchy--Schwarz costs only a polynomial in $E$.
+
+The expected site count is at most the sum of $\rho_s h_i^{-d}$ times the enlarged
+shell volumes. In standardized $U_{\rm aux}$-space divided by $\sqrt{2E}$, the
+buffer adds at most $\theta/\sqrt{p_{\min}}$ to each radial endpoint. Its aggregate
+volume error is $O_d(K\theta/\sqrt{p_{\min}})=o(1)$. The determinant contributes
+$(1+o(1))\bar p^{d/2}$ and $s\to1$. The remaining normalized sum tends to
+$\int_0^1(1-t)^{d/2}d(t^{d/2})=\Gamma(1+d/2)^2/d!$.
+Consequently
+\[
+ \E [\#\text{ sites}]\le
+ (1+o(1))\frac{1}{W d!}
+ \left(\frac{E\sqrt{\bar p}}{2\sqrt2}\right)^d .
+\]
+There is fixed fractional slack below $m$. Markov's inequality applied to the count
+and to the raw squared error gives a common realization with at most $m$ sites and
+at most a fixed multiple of the expected error. Normalize and correct power, then
+send $\eps$ to zero and take the supremum over $W$. This
+proves~\eqref{eq:class-joint}.
+\end{proof}
+
+Taking all $p_j=P$ gives the remaining inequality of~\eqref{eq:fixed}.
+The assertion of Theorem~\ref{thm:fixed} concerning $S\to\infty$ will
+follow from Theorem~\ref{thm:joint}.
+
+\section{The joint limit and two number tilts}\label{sec:tilts}
+
+We will prove the needed pruning bound for displacements of a common
+Gaussian state. This slight extra generality lets us apply the result
+to squeezed letters as well. We keep $T=B+1/2$, $C=\sqrt{B(B+1)}$
+and $\delta=T-C$ throughout. Let $R_z$ now denote a letter with
+canonical center $z\in\R^{2k}$ and Gaussian covariance $V$. Its
+characteristic function at a real vector $u$ is
+$\exp(iu^tz-u^tVu/2)$ in the convention of Weyl operators
+$\exp(iu^t(q_1,p_1,\ldots,q_k,p_k))$. Heterodyne adds covariance $I/2$,
+as follows by multiplying the characteristic function by
+$e^{-|u|^2/4}$.
+
+\begin{lemma}\label{lem:aniso}
+Let $V$ be diagonal with product at least $1/4$ in each conjugate pair,
+and suppose $V\le TI$. For $U=V-\delta I$ we have $0<U\le CI$ and
+\begin{equation}\label{eq:anisotropic}
+ Q(\rho)-1=\chi^2\left(\sum_i p_i\varphi_U(\,\cdot-z_i)
+                   \ \Big\Vert\ \varphi_{CI}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each variance is at least $1/(4T)>\delta$, by~\eqref{eq:variance}.
+The Gaussian densities on the right need not be Wigner densities of
+physical states.
+
+Use the real Hilbert space $L^2(1/\varphi_{CI})$ of real densities and their linear
+combinations. The translates of $\varphi_{(1/2-\delta)I}$ span a dense subspace. If
+a function is orthogonal to these translates, multiplying it by the centered
+translate and dividing by $\varphi_{CI}$ gives an integrable function with all
+exponential moments by Cauchy--Schwarz, since $0<1/2-\delta<2C$. Its bilateral
+Laplace transform vanishes on the real axes and hence, by analytic continuation,
+its Fourier transform vanishes. This proves density. By the pair kernel in
+Lemma~\ref{lem:kernel} with conditional noise zero and \emph{reference occupation
+$B$}, the map from a translate to $\sigma^{-1/4}|z\rangle\langle z|\sigma^{-1/4}$
+is isometric into self-adjoint Hilbert--Schmidt operators. Here $|z\rangle$ denotes
+the coherent state with canonical center $z$. Extend it by continuity, calling it
+$\mathcal T$.
+
+Use the normalized Wigner transform, the inverse Fourier transform of $\tr \rho
+e^{i t\cdot(q,p)}$ in radian variables. It is injective and continuous from
+Hilbert--Schmidt operators to $L^2$, by taking the Fourier transform in $s$ of the
+position kernel $\rho(x+s/2,x-s/2)$ with factor $(2\pi)^{-k}$ and applying
+Plancherel. The change of the two position variables has unit absolute Jacobian.
+For every $f$ in the Hilbert space,
+\[
+ \mathcal W(\sigma^{1/4}\mathcal T(f)\sigma^{1/4})=f*\varphi_{\delta I}.
+\]
+This holds on the dense span by the vacuum Wigner Gaussian. Both sides are
+continuous, the right side because $\|f\|_1\le\|f\|_{L^2(1/\varphi_{CI})}$ and
+convolution maps $L^1$ into $L^2$ here. Apply this to the finite Gaussian mixture
+in \eqref{eq:anisotropic}, which belongs to the space since $0<U<2CI$. Its smoothed
+density is exactly the output Wigner density. Injectivity and the strictly positive
+eigenvalues of $\sigma$ identify every matrix element of $\mathcal T(f)$ and give
+\eqref{eq:anisotropic}. In particular the proof does not require a positive
+coherent-state representation of a squeezed word.
+\end{proof}
+
+\begin{lemma}[Two number tilts]\label{lem:joint-prune}
+At fixed $k$, suppose every letter $R_z$ is a phase-space displacement by $z$ of
+\emph{one common centered Gaussian state}. Its covariance $V$ is diagonal in the
+canonical axes, with eigenvalues in a fixed compact subinterval of $(0,\infty)$ and
+product at least $1/4$ in each conjugate pair. The common state may vary within
+these bounds as $B\to\infty$. Let $\rho$ be any finite mixture,
+$\sigma=\tau_B^{\otimes k}$ and $t=\log(1+1/B)$. If $D(\rho\Vert\sigma)\le e^{-H}$
+with $H\to\infty$, a renormalized subensemble $\tau$ on no more sites satisfies
+\begin{equation}
+ \log(Q(\tau)-1)\le -H+O(H/\sqrt B+\sqrt H+\log(2+H)). \label{eq:joint-prune}
+\end{equation}
+The constants are uniform over the stated covariances and independent of the site
+count. Here $H$ is a positive accuracy parameter. We use $\log 0=-\infty$ for a
+vanishing quadratic error.
+\end{lemma}
+\begin{proof}
+\emph{Deletion and local mass.}
+Write $f$ for the heterodyne density in canonical coordinates and
+$g=\varphi_{(B+1)I}$. On $E_0=\{f>2g\}$, the scalar integrand $s\log s-s+1$ at
+$s=f/g$ dominates $(\log 2-1/2)s$. Data processing gives $f(E_0)=O(e^{-H})$.
+Outside radius $R=\sqrt{2(B+1)H}$ the reference mass is
+$e^{-H}\sum_{j=0}^{k-1}H^j/j!$. The observation mass there is at most twice this
+plus $f(E_0)$. Delete centers outside that radius, each of which sends at least
+half its probability outside by symmetry across a supporting hyperplane through the
+center. Delete also centers whose closed unit ball lies entirely in $E_0$. Each
+such ball costs a uniformly positive conditional probability by compactness. The
+total removed mass is $\eps=O((1+H)^{k-1}e^{-H})$. Write $p'_z$ for the remaining
+weights divided by $1-\eps$.
+
+In every occupied unit cube $C_0$ there is an observation $v$ outside $E_0$ at
+distance at most one from a surviving center. Every other center in this cube is
+within $1+\sqrt{2k}$ of $v$. Its conditional Gaussian density there is bounded
+below uniformly. Comparing with $2g(v)$ and allowing for renormalization proves
+\begin{equation}
+ \label{eq:cube}\sum_{z\in C_0}p'_z\le C_1(B+1)^{-k}\exp[-|v|^2/(2(B+1))].
+\end{equation}
+
+\smallskip\noindent
+\emph{Tilting a single letter.}
+For $s>0$ near one define $A_s(R_z)=s^{N/2}R_zs^{N/2}$ on finite
+number vectors and set $J_s=I-(s-1)(V-I/2)$. The trace and the
+center and covariance after normalization are
+\begin{equation}\label{eq:tilted}
+ \begin{aligned}
+ d_s(z)&=(\det J_s)^{-1/2}
+       \exp\big((s-1)z^tJ_s^{-1}z/2\big),\\
+ z_s&=\sqrt{s}J_s^{-1}z,\qquad
+ V_s=(V+I/2)J_s^{-1}-I/2 .
+ \end{aligned}
+\end{equation}
+It is worth keeping both normalizations explicit. For a complex
+amplitude $y$ and its canonical vector $w=z(y)$,
+\[
+ s^{N/2}|y\rangle
+   =e^{(s-1)|y|^2/2}|\sqrt s\,y\rangle
+   =e^{(s-1)|w|^2/4}|\sqrt s\,y\rangle .
+\]
+The denominator $2$ in complex coordinates becomes $4$ in canonical
+coordinates because $|w|^2=2|y|^2$. Squaring the ket factor for the
+heterodyne density gives $e^{(s-1)|y|^2}=e^{(s-1)|w|^2/2}$. Thus, with
+$H_V=V+I/2$, the new precision and linear term are
+\[
+ sH_V^{-1}-(s-1)I=H_V^{-1}J_s,\qquad \sqrt s\,H_V^{-1}z .
+\]
+Completing the square proves~\eqref{eq:tilted}, in particular the
+positive sign in the exponent for $s>1$.
+
+To justify the trace calculation, expand $R_z$ spectrally. For an
+eigenvector $u$ of norm one the integrand is
+\[
+ e^{(s-1)|y|^2}|\langle\sqrt s\,y\mid u\rangle|^2
+ \frac{\prod_{j=1}^k d^2y_j}{\pi^k},
+\]
+where $d^2y_j$ is area measure on $\C$. Integrate first in the angles
+at fixed radii to remove unequal occupation indices. The remaining
+exponential is $e^{-|y|^2}$ and radial integration cancels the
+occupation factorials. Tonelli's theorem gives the sum
+$\sum_i s^{|i|}(R_z)_{ii}$ after averaging over eigenvectors.
+Finiteness of the Gaussian integral makes $s^{N/2}R_z^{1/2}$
+Hilbert--Schmidt and $A_s(R_z)$ positive trace class. Division of the
+heterodyne characteristic function by the vacuum factor identifies the
+state. On a fixed neighborhood of one, compactness gives uniform bounds
+on $J_s,V_s$, the linear center map, and all three inverses.
+
+\smallskip\noindent
+\emph{Operator domination.}
+At $s=e^t=1+1/B$, the form $\sigma^{-1/2}\tau\sigma^{-1/2}$ is the sum of
+normalized tilted letters with weights $(B+1)^k p'_z d_s(z)$. For $z$ in the cube
+of~\eqref{eq:cube}, the residual exponent after applying its mass bound is
+\[
+ \frac{z^tJ_s^{-1}z}{2B}-\frac{|v|^2}{2(B+1)}
+ = O\left(\frac{|z|^2}{B^2}+\frac{1+|z|}{B}\right)
+ = O(1+H/B+\sqrt H).
+\]
+Here $J_s^{-1}=I+O(1/B)$, $|v-z|=O(1)$ and $|z|^2\le2(B+1)H$. The transformed unit
+cubes have preimages covered by boundedly many unit cubes. Thus the transformed
+weight per cube is at most $J_0=\exp[O(1+H/B+\sqrt H)]$.
+
+A sum of translates of this common Gaussian with such weights has operator norm
+$O(J_0)$. For each diagonal pair divide its two variances by twice their geometric
+mean, obtaining a pure covariance below $V_s$. The difference is realized by a
+common random Gaussian displacement. Conditional on that displacement the absolute
+pure overlaps are at most $e^{-c|z_s-w_s|^2}$ for a uniform $c>0$. Schur's test on
+the weighted Gram matrix, with the square roots of the weights as test vector, sums
+Gaussian suprema over cubes and gives the norm bound. Averaging preserves it. Thus
+$\tau\le M\sigma$ with $M\ge1$ and $\log M=O(1+H/B+\sqrt H)$, first on finite
+number vectors and then by density.
+
+\smallskip\noindent
+\emph{The negative tilt.}
+For $Y=\tau-\sigma$ set
+\[
+ Z_c(Y)=\sum_{i,j}\frac{|Y_{ij}|^2}{\sqrt{s_i s_j}}
+             e^{ct\,\big||i|-|j|\big|},\qquad
+ s_i=(1+B)^{-k}e^{-t|i|}.
+\]
+Then $Z_0(Y)=Q(\tau)-1$ by expansion on the diagonal. From $\rho\ge(1-\eps)\tau$,
+operator monotonicity of the square root gives $\tr
+\sqrt\rho\sqrt\tau\ge\sqrt{1-\eps}$. Hence $\|\sqrt\rho-\sqrt\tau\|_{\rm
+HS}^2\le2\eps$. By~\eqref{eq:entropy} and the squared triangle inequality,
+$U_0=\sqrt\tau-\sqrt\sigma$ has $\|U_0\|_{\rm HS}^2\le2e^{-H}+4\eps$. The weight at
+$-1/2$ is $1/\max(s_i,s_j)$. In $Y=\sqrt\tau U_0+U_0\sqrt\sigma$, bound it by
+$1/s_i$ on the first squared term and $1/s_j$ on the second. The bound
+$\|\sigma^{-1/2}\sqrt\tau\|\le\sqrt M$ follows by truncating rows and bounding the
+product with its adjoint using domination. Thus
+\begin{align*}
+ Z_{-1/2}(Y)&\le 2(M+1)\|U_0\|_{\rm HS}^2,\\
+ \log Z_{-1/2}(Y)&\le-H+O(1+H/B+\sqrt H+\log(2+H)).
+\end{align*}
+
+\smallskip\noindent
+\emph{The positive tilt.}
+Take $a_1=\sqrt B$, $x=e^{(1/2+a_1)t}$ and $y=e^{(1/2-a_1)t}$.
+The two signed sums in the estimate of $Z_{a_1}(\tau)$, after division
+by $(1+B)^k$, are
+\[
+ S_{xy}=\sum_{i,j}x^{|i|}y^{|j|}|\tau_{ij}|^2,\qquad S_{yx}=S_{xy}.
+\]
+One must keep these two weights on opposite indices. Indeed,
+$\tr(A_x(\tau)A_y(\tau))$ gives the weight
+$(xy)^{(|i|+|j|)/2}$, independent of $a_1$. For each unordered pair
+of occupations $p=|i|$, $q=|j|$ the lost contribution is
+\[
+ (x^{p/2}y^{q/2}-x^{q/2}y^{p/2})^2|\tau_{ij}|^2.
+\]
+For a single coherent state of mean occupation $B$ the Poisson
+generating function gives $S_{xy}=e^{B(x+y-2)}$, while the mixed
+trace gives $e^{2B(\sqrt{xy}-1)}$. Their ratio tends to $e$.
+
+On the finite projection $P_L=\mathbf{1}_{\{N\le L\}}$ put $D_s=P_Ls^N$. For each
+ordered pair apply Hilbert--Schmidt Cauchy--Schwarz in the trace product of
+$R_w^{1/2}D_xR_z^{1/2}$ and $R_z^{1/2}D_yR_w^{1/2}$. Their squared Hilbert--Schmidt
+norms give
+\[
+ |\tr (D_xR_zD_yR_w)|
+ \le\sqrt{\tr (D_xR_zD_xR_w)
+           \tr (D_yR_zD_yR_w)} .
+\]
+Each trace on the right is the trace of the product of the two compressions
+$P_LA_s(R)P_L$ at the \emph{same} $s$. By~\eqref{eq:tilted} both tilts exist for
+all sufficiently large $B$. The compressions converge in trace norm, hence these
+traces converge to $K_s(z,w)=\tr (A_s(R_z)A_s(R_w))$. First split $\tr (D_x\tau
+D_y\tau)$ into the finite weighted sum of pair traces, take absolute values by the
+triangle inequality and apply the estimate. The unsplit trace increases to $S_{xy}$
+as $L\to\infty$ by its nonnegative number expansion. This argument uses cyclicity
+only with bounded compressed tilts and makes no assumption of absolute convergence
+of infinite mixed pair expansions. It proves
+\begin{equation}
+ \label{eq:cs}S_{xy}\le\sum_{z,w}p'_z p'_w\sqrt{K_x(z,w)K_y(z,w)} .
+\end{equation}
+
+By integration of the two normalized Gaussian Wigner functions,
+\[
+ K_s(z,w)=\frac{d_s(z)d_s(w)}{\sqrt{\det(2V_s)}}
+ \exp\left[-\frac{s}{4}(z-w)^t J_s^{-t}V_s^{-1}J_s^{-1}(z-w)\right].
+\]
+The exponential is bounded by $e^{-c|z-w|^2}$ with uniform $c>0$. Since
+$x-1=B^{-1/2}+O(B^{-1})$ and $y-1=-B^{-1/2}+O(B^{-1})$, both $x+y-2$ and
+$(x-1)^2+(y-1)^2$ are $O(B^{-1})$. From $J_s^{-1}=I+O(|s-1|)$,
+\begin{align*}
+ \log[d_x(z)d_y(z)]
+ &=-\tfrac12\log\det(J_xJ_y)+\tfrac12(x+y-2)|z|^2\\
+ &\quad+O\big(((x-1)^2+(y-1)^2)|z|^2\big)
+ =O(1+|z|^2/B).
+\end{align*}
+First-order growth cancels \emph{at each center}. The retained radius bounds the
+square root of the product by $C_2e^{C_3H-c|z-w|^2}$. For fixed $z$, summing the
+Gaussian suprema over unit cubes gives a uniform finite constant. The cube
+bound~\eqref{eq:cube}, even with its exponential dropped, therefore yields $\sum_w
+p'_w e^{-c|z-w|^2}\le C_4(B+1)^{-k}$. This cancels the outside factor $(B+1)^k$
+even if $\log B\gg H$. Bounding the absolute-difference exponential by the sum of
+the two signed ones gives $Z_{a_1}(\tau)\le(1+B)^k(S_{xy}+S_{yx})$. Since
+$Z_{a_1}(\sigma)=1$, the squared triangle inequality gives
+\[
+ \log Z_{a_1}(\tau-\sigma)\le O(1+H).
+\]
+
+\smallskip\noindent
+\emph{Interpolation.}
+Put $\theta=2\sqrt B/(2\sqrt B+1)$. Since
+$-\theta/2+(1-\theta)a_1=0$, H\"older's inequality on the entry sums
+gives
+\begin{align*}
+ \log Z_0(Y)
+ &\le\theta\log Z_{-1/2}(Y)+(1-\theta)\log Z_{a_1}(Y)\\
+ &\le-H+O(H/\sqrt B+\sqrt H+\log(2+H)).
+\end{align*}
+This proves~\eqref{eq:joint-prune}.
+\end{proof}
+
+\begin{remark}
+In one mode, admix to the vacuum a fraction $\eps_0>0$ of a number-diagonal state
+with masses proportional to $(j+1)^{-3}$. Displace the same resulting state to
+every coherent center. The mean occupation is finite, so second quadrature moments
+remain bounded. For any finite rule and $B>0$, finite cross entropy and convexity
+make the increase in relative entropy arbitrarily small as $\eps_0\downarrow0$. For
+example, for original mixture $\rho$ and heavy mixture $\rho_{\rm tail}$, convexity
+gives a divergence at most $(1-\eps_0)D(\rho\Vert\sigma)+\eps_0D(\rho_{\rm
+tail}\Vert\sigma)$, and lower semicontinuity gives convergence. But every surviving
+mixture has infinite $Q$. Finite $Q$ would imply $\sum_j e^{uj}\tau_{jj}<\infty$
+for $0<u<t/2$, by diagonal Cauchy--Schwarz with $\sum_j e^{2uj}s_j<\infty$. Angular
+integration in the heterodyne amplitude $\alpha$ gives the moment of
+$e^{c|\alpha|^2}$ for number state $j$ as $(1-c)^{-j-1}$ when $0<c<1$. Choosing
+$-\log(1-c)=u$ gives a finite moment under the supposed bound. The power-law
+component has infinite moment for every such $c$, even after displacement since
+$|\alpha+\beta|^2\ge|\alpha|^2/2-|\beta|^2$. This rules out a covariance-only
+version of the lemma.
+\end{remark}
+
+\subsection{Completion of the two limits}
+\begin{proof}[Proof of Theorems~\ref{thm:joint} and~\ref{thm:fixed}]
+First consider the classical measured gap. Theorem~\ref{thm:class}
+and exact energy give the constructive direction. For the converse
+choose a factor-two approximant to the free classical divergence and
+let $e^{-H}$ be twice the infimum, so $H\to\infty$.
+
+For unit conditional noise and reference variance $1+P$ with $P\to\infty$, apply
+the deletion leading to~\eqref{eq:cube} with $B=P$ to an output with KL at most
+$e^{-H}$. Its pruned output $f'$ has squared Hellinger distance
+$\int(\sqrt{f'}-\sqrt g)^2=O((1+H)^{k-1}e^{-H})$ by Jensen as in~\eqref{eq:entropy}
+and the removed mass. At any observation $w$ the contribution of a cube to $f'/g$
+is bounded by a constant times the maximum over surviving centers $z$ in the cube
+of
+\[
+ \exp\left[-|w-z|^2/2+
+ \frac{|w|^2-|z|^2}{2(1+P)}+O(1+\sqrt H)\right].
+\]
+Expand $w=z+(w-z)$ and use $|z|\le\sqrt{2(1+P)H}$. The exponent is at most
+$-|w-z|^2/4+O(1+H/P+\sqrt H)$ for large $P$. Summing the cube bounds gives $\sup
+f'/g\le e^{o(H)}$. Multiplying the squared Hellinger bound by $(1+\sqrt{\sup
+f'/g})^2$ bounds Pearson error. This proves the joint comparison
+by~\eqref{eq:class-joint}, as the reverse direction uses exact power and KL at most
+Pearson. If the diagonal variances all tend to infinity with bounded ratios,
+the same proof works with the reference ellipsoid in the deletion step.
+
+For the quantum problem first take $b$ in a fixed compact interval.
+We have $X\sim S/a_b$, and~\eqref{eq:kernel} with exact energy gives
+$G_m^{\q}\le H_m^{\rm exact}(X)$, where the latter infimum imposes
+exact coordinate powers. Let $e^{-H}$ be twice the free quantum
+divergence infimum. This is positive by Section~\ref{sec:gap}, and
+$H\to\infty$ by the construction. Apply Lemma~\ref{lem:joint-prune}
+to a factor-two approximant with $V=a_bI$. The resulting subensemble
+gives a free Pearson rule at $X$, so
+\[
+ (1-o(1))H\le-\log H_m(X)=(c_d+o(1))n/\sqrt X .
+\]
+The free and exact-power estimates enclose all the asserted errors.
+No comparison of $H$ with $\log B$ was used. If $b\to\infty$, then
+$X/P\to1$ and the measured lower bound and exact-power upper bound
+give the result directly, using the free measured divergence for the
+free problem. Every sequence has a further subsequence of one of
+these two kinds.
+
+Finally, along any sequence of increasing powers choose at each power
+an alphabet size so large that $n/\sqrt P$ tends to infinity and the
+scaled negative logarithm approaches the chosen fixed-power extremum
+to within $o(1)$ on the $\sqrt S$ scale. The joint limit gives the
+last assertion of Theorem~\ref{thm:fixed} for each extremum.
+\end{proof}
+
+\subsection{A refinement for coherent letters at fixed power}
+For the coherent family one can also vary the two tilts at fixed
+$S,b$. This gives a second explicit converse at $X$ to complement
+Section~\ref{sec:reverse}. Write $r=e^{t/2}$, $F=1+2b-b^2/B$, and,
+for $a>0$, set
+\[
+ C_a=\frac{2r(B+1)}F(\cosh(at)-1),\qquad
+ \gamma_a=\frac{2a-C_a}{2a+1}-\frac{b+1}{S}.
+\]
+Whenever $\gamma_a>0$ we have, for either limit,
+\begin{equation}\label{eq:refine}
+ R_k^{\rm bos}(S,b)\le\frac{R_k^{\rm class}(X)}{\gamma_a}
+ \le\frac{c_{2k}L(X)}{\sqrt2\,\gamma_a}.
+\end{equation}
+
+\begin{proof}
+Start with divergence at most $e^{-H}$ and perform the deletion of
+Lemma~\ref{lem:joint-prune}. In complex units the retained centers
+satisfy $|\beta|^2\le(B+1)H$. At $s=e^t$, $J_s=(S/B)I$ in
+\eqref{eq:tilted}, so the trace multiplier is
+$(B/S)^k e^{|\beta|^2/S}$. The Gaussian integration in that formula
+is valid here because $S>0$. Combining with~\eqref{eq:cube} in
+complex coordinates, the excess in the exponential is bounded by
+\[
+ |\beta|^2\left(\frac1S-\frac1{B+1}\right)+O(1+\sqrt H)
+ \le\frac{b+1}{S}H+O(1+\sqrt H).
+\]
+The same Gram matrix estimate gives $\tau\le M\sigma$ with $\log M$
+bounded by the right side. In particular $Z_0(\tau)\le M$, since
+$1/\sqrt{s_i s_j}\le(1/s_i+1/s_j)/2$ and
+$\|\sigma^{-1/2}\tau\|_2^2\le M$ by the row estimate above.
+
+Here a direct two-variable calculation is available. For $x,y>0$
+with $F_{xy}=(1+b)^2-b^2xy>0$ the number expansion gives
+\begin{align*}
+ K_{xy}(\beta,\gamma)
+ &=\tr(R_\beta x^N R_\gamma y^N)\\
+ &=F_{xy}^{-k}\exp\left(
+ \frac{(bxy-1-b)(|\beta|^2+|\gamma|^2)
+       +x\beta^*\gamma+y\gamma^*\beta}{F_{xy}}\right).
+\end{align*}
+Indeed for small $x,y$ integrate as in Lemma~\ref{lem:kernel}, with
+off-diagonal entries $-x,-y$. On every closed polydisc
+$b^2|xy|<(1+b)^2$ the right side has an absolutely convergent Taylor
+series. Its coefficients agree near zero with the finite sums for
+each pair of total occupations. Absolute convergence before grouping
+follows from
+\[
+ \sum_{i,j}(R_\beta)_{ij}\frac{u^iv^j}{\sqrt{i!j!}}
+ =(1+b)^{-k}\exp\left(
+ \frac{-|\beta|^2+u\cdot\beta+v\cdot\bar\beta+b\,u\cdot v}{1+b}\right),
+\]
+obtained by the coherent Gaussian integral. Replacing the components
+of $\beta,\gamma$ by their moduli gives an entrywise majorant and
+the grouped majorant converges by the same Taylor expansion. The
+trace notation here denotes this absolutely convergent entry sum.
+
+Take $x=re^{at}$ and $y=re^{-at}$. Then $F_{xy}=F$ and
+\[
+ \frac{|K_{xy}(\beta,\gamma)|}{K_{rr}(\beta,\gamma)}
+ =\exp\left(\frac{2r(\cosh(at)-1)\Re(\beta^*\gamma)}F\right)
+ \le e^{C_aH}.
+\]
+Averaging and adding both signed sums yields $Z_a(\tau)\le2Me^{C_aH}$,
+and hence $Z_a(\tau-\sigma)\le4Me^{C_aH}+2$. Interpolate with
+$Z_{-1/2}(\tau-\sigma)$ as before, with weight $2a/(2a+1)$ on the
+negative tilt. This gives
+\[
+ \log(Q(\tau)-1)\le-\gamma_aH+O(\sqrt H+\log(2+H)).
+\]
+Now use~\eqref{eq:kernel} and the equivalence of the fixed-power
+classical exponents to conclude~\eqref{eq:refine}.
+\end{proof}
+
+\section{Common squeezing and the number of active quadratures}\label{sec:sq}
+
+Squeezing can make the residual loss at a prescribed covariance decay
+faster. It can also put the continuous benchmark out of reach. To
+separate these effects, take words $D(\alpha)S(r)|0\rangle$ with the
+same squeeze $r\ge0$ and the same axes on every mode and letter.
+Set $y=e^{2r}$ and $h=\sinh^2r=(y+y^{-1}-2)/4$. The photon operator
+$(q^2+p^2-1)/2$ shows that the variances $y/2$ and $1/(2y)$ cost $h$
+photons before displacement. Hence $h\le N_s$, leaving $N_s-h$
+photons for input displacements per mode, or $S-\eta h$ after loss.
+
+The output covariance in each mode is $V=\operatorname{diag}(\nu_+,\nu_-)$,
+where
+\[
+ \nu_\pm=\eta e^{\pm2r}/2+(1-\eta)/2+b,\qquad
+ \lambda=\sqrt{\nu_+\nu_-},\qquad J=\eta(2b+1-\eta).
+\]
+Multiplying the two variances gives
+\begin{equation}\label{eq:sq-var}
+ \tfrac12\tr V=a_b+\eta h,\quad
+ \lambda^2=a_b^2+Jh,\quad
+ (\nu_+-\nu_-)^2=4\eta^2 h(1+h).
+\end{equation}
+For $A=\operatorname{diag}(u,w)>0$ put
+$M_A=\operatorname{diag}((w/u)^{1/4},(u/w)^{1/4})$. It has determinant
+one and $M_A A M_A^t=\sqrt{uw}\,I$. The corresponding canonical unitary
+is a position dilation with the square root of the Jacobian as
+normalizing factor. Thus the letters become displaced thermal states
+of occupation $\lambda-1/2$, with conditional entropy $kg(\lambda-1/2)$.
+The metric in the transformed frame is
+\[
+ |M_A(z-z')|^2=\sqrt{\det A}\,(z-z')^t A^{-1}(z-z').
+\]
+Use $A=V$ for the state, $V+I/2$ for heterodyne and $V-\delta I$
+for Lemma~\ref{lem:aniso}. The corresponding frequency ellipsoid
+$|M_A^{-t}\xi|<R$ has the same volume as the round ball (repeat the
+block over the modes). Hence at site intensity $\rho_s$ the stationary
+gap radius satisfies $R\le 2(\rho_s W_d/\omega_d)^{1/d}$.
+Returning to input coordinates multiplies both the frequency volume
+and the site intensity by $\eta^k$.
+
+Although the unitary preserves information, it distorts the power
+constraint. For example, isotropic modulation of covariance $p'I$
+after $M_V$ costs $p'(\nu_++\nu_-)/(2\lambda)$ in received displacement
+energy per mode. The largest possible $p'/\lambda$ divided by $S/a_b$
+is therefore
+\begin{equation}\label{eq:power-factor}
+ \frac{1-h/N_s}{1+\eta h/a_b}.
+\end{equation}
+This factor pertains only to the specified modulation.
+
+\begin{proposition}[Optimal continuous modulation]\label{prop:water}
+Let $C_r$ be the supremum of Holevo information over all displacement
+laws at this squeeze. Put
+\[
+ z_0=(\nu_+-T)_+,\quad T_\pm=T\pm z_0,\quad
+ T_*=\sqrt{T_+T_-},\quad M_\pm=T_\pm-\nu_\pm .
+\]
+Then independent centered Gaussian displacements of variances $M_\pm$
+in each received pair attain
+\[
+ C_r=k[g(T_*-1/2)-g(\lambda-1/2)].
+\]
+\end{proposition}
+\begin{proof}
+These variances are nonnegative and sum to $2(S-\eta h)$. If
+$T\ge\nu_+$, equivalently $y\le1+2N_s$, the final variances are both
+$T$. Otherwise all the available signal goes into the narrower
+quadrature. Let $\sigma_*$ be the resulting Gaussian output. The
+canonical dilation for $\operatorname{diag}(T_+,T_-)$ gives covariance
+$T_*I$. For $T_*>1/2$ set $t_*=\log((T_*+1/2)/(T_*-1/2))$ and
+$\gamma_\pm=T_*/T_\pm$. The calculation of~\eqref{eq:gap-id} in this
+frame gives, for any displacement law,
+\begin{equation}\label{eq:water}
+ C_r-\chi=D(\rho\Vert\sigma_*)+
+ \frac{t_*}{2}\sum_{j,\pm}\gamma_\pm(M_\pm-\E z_{j,\pm}^2),
+\end{equation}
+where on the left we temporarily use $C_r$ for the proposed value.
+Every positive $M_\pm$ has maximal $\gamma_\pm$, and the total second
+moment is bounded by the sum of the $M_\pm$ over all modes. Thus the
+correction is nonnegative, even for correlated or noncentered laws.
+The proposed modulation makes both terms zero. If no power remains
+then every center vanishes and $C_r=0$. This includes the possible
+degeneracy $T_*=1/2$.
+\end{proof}
+
+\subsection{Full modulation}
+Let $G_{m,r}=\inf(C_r-\chi)$ at this fixed squeeze. For $T>\nu_+$ put
+\[
+ p_\pm^q=\frac{T-\nu_\pm}{\nu_\pm-\delta},\qquad
+ p_\pm^h=\frac{T-\nu_\pm}{\nu_\pm+1/2}.
+\]
+The exponents of $G_{m,r}$ on scale $n$, denoted by $R_{k,r}^-$
+and $R_{k,r}^+$, obey
+\begin{equation}\label{eq:sq-bounds}
+ 2\sqrt{L(p_+^q)L(p_-^q)}
+ \le R_{k,r}^-\le R_{k,r}^+
+ \le\frac{c_d}{\sqrt2}\sqrt{L(p_+^h)L(p_-^h)} .
+\end{equation}
+For the lower bound take the tensor rule in Section~\ref{sec:rules}
+at the powers $p_\pm^q$ and use Lemma~\ref{lem:aniso}. Exact coordinate
+powers make the correction in~\eqref{eq:water} vanish. For the upper
+bound measure by heterodyne, discard the nonnegative correction, and
+apply~\eqref{eq:class-fix}. For noise $\nu_\pm+\epsilon$, where
+$\epsilon=0,1/2,-\delta$, the product of the two powers is
+\[
+ \frac{S^2-\eta(2S+\eta)h}
+ {(a_b+\epsilon)^2+\eta(2(a_b+\epsilon)-\eta)h}.
+\]
+
+\begin{corollary}\label{cor:sq}
+For fixed $r,b,\eta,k$ as $S,n/\sqrt S\to\infty$ we have
+\begin{equation}\label{eq:sq-joint}
+ -\log G_{m,r}=(c_d+o(1))n\sqrt{\lambda/S}.
+\end{equation}
+The same estimate holds for the infimal relative entropy to $\sigma$
+with or without the displacement budget. If $J>0$, optimizing over
+feasible common squeezes for the absolute gap to $C_Q$ gives the
+coherent leading coefficient.
+\end{corollary}
+\begin{proof}
+Eventually $T>\nu_+$. The two quantum powers have bounded ratio and
+geometric mean asymptotic to $S/\lambda$. Apply~\eqref{eq:class-joint}
+with exact coordinate powers for the construction. A factor-two
+approximant to the free divergence has log accuracy $H\to\infty$.
+Lemmas~\ref{lem:joint-prune} and~\ref{lem:aniso} give a free classical
+rule at $p_\pm^q$ with log accuracy at least $(1-o(1))H$. The converse
+in~\eqref{eq:class-joint} proves~\eqref{eq:sq-joint}.
+
+The absolute gap equals $C_Q-C_r+G_{m,r}$ and
+\[
+ C_Q-C_r=k\big[g(B)-g(T_*-1/2)+g(\lambda-1/2)-g(b)\big].
+\]
+Both differences are nonnegative. When $J>0$ the second forces
+$h\to0$ along any sequence approaching capacity. The fixed-$m$
+infimum is positive, since otherwise the conditional heterodyne
+Gaussians would converge to the coherent one and the finite-site
+argument in Section~\ref{sec:gap} would apply. Along factor-two
+approximants to the optimum over squeezes the absolute gap tends to
+zero by the coherent construction. Thus $\lambda\to a_b$ and the
+preceding converse is uniform by Lemma~\ref{lem:joint-prune}.
+\end{proof}
+
+The leading coefficient for the residual is multiplied by
+$\sqrt{\lambda/a_b}=(1+Jh/a_b^2)^{1/4}$ relative to the coherent case.
+For every fixed $r>0$ with $J>0$, however, the absolute loss has a
+strictly positive floor, and its fixed-power exponent is zero.
+
+\subsection{One active quadrature per mode}\label{sec:active}
+Suppose $T\le\nu_+$ and $h<N_s$. In the canonical frame reducing
+$\sigma_*$ to covariance $T_* I$, the conditional covariance is
+$\operatorname{diag}(T_*,w_*)$, where $w_*=T_*\nu_-/T_-<T_*$.
+Write
+\[
+ C_*'=\sqrt{T_*^2-1/4},\quad \delta_*=T_*-C_*',\qquad
+ p_*=\frac{T_*-w_*}{w_*-\delta_*}>0 .
+\]
+Set the displacement of the first coordinate in each pair to zero.
+In Lemma~\ref{lem:aniso} with $T_*$ in place of $T$, the first
+Gaussian factor cancels its reference. There remain just $k$ real
+coordinates. The tensor rule at $p_*$ with repaired powers, transformed
+back to physical means, therefore gives
+\begin{align}
+ 2L(p_*)&\le\liminf_m\frac{-\log G_{m,r}}{m^{1/k}}
+ \le\limsup_m\frac{-\log G_{m,r}}{m^{1/k}}\notag\\
+ &\le 2(k!\,W_k)^{1/k}L\big((T_*-w_*)/w_*\big).\label{eq:active}
+\end{align}
+For the last inequality homodyne the active quadratures. Their noise
+variance is $w_*$ and the target variance is $T_*$. Apply
+\eqref{eq:water} and~\eqref{eq:class-fix}. This works even if the
+original ensemble moves on the inactive axes.
+
+For three active quadratures the marked bound $W_3<0.75899727375$
+from~\cite{SchwartzB} gives the homodyne coefficient
+\begin{equation}\label{eq:three}
+ 2(3!\,W_3)^{1/3}<2(6\cdot0.75899727375)^{1/3}<3.315078507318 .
+\end{equation}
+Here the alphabet scale is $m^{1/3}$. Three fully modulated modes
+use $W_6$ and $m^{1/6}$.
+
+\subsection{Critical squeezing}
+On the noiseless identity channel $\eta=1$, $b=0$, take
+$e^{2r_c}=1+2S$. Then
+\[
+ h_c=\frac{S^2}{1+2S}<S,\qquad
+ \nu_+=T=S+1/2,\qquad \nu_-=\frac1{4T},\qquad C_{r_c}=C_Q .
+\]
+Since $T-1/(4T)=C^2/T$, we have
+$1+1/p_*=T/C=\cosh(t/2)$ and hence $2L(p_*)=t$. The lower
+exponent on scale $m^{1/k}$ is already at least $t$ for this single
+choice of squeeze. We prove optimality for $k=1$ in
+Section~\ref{sec:fock}. In the joint limit $p_*=C/(T-C)\sim8S^2$,
+so~\eqref{eq:class-joint} gives a constructive coefficient
+$(k!\,W_k)^{1/k}$ on the scale $m^{1/k}/S\to\infty$.
+
+\section{Letter-dependent Gaussian inputs}\label{sec:gaussian}
+
+Suppose now that each letter can have its own covariance. For arbitrary
+outputs $R_i$ of finite mean energy and $\rho=\sum_i p_i R_i$, the
+calculation of~\eqref{eq:gap-id} reads
+\begin{equation}\label{eq:absolute}
+ C_Q-\chi=D(\rho\Vert\sigma)+t(kB-\tr N\rho)
+               +\sum_i p_i H_{\rm vN}(R_i)-kg(b).
+\end{equation}
+The last term, including the entropy sum, controls how much the
+individual Gaussian letters can differ from coherent states.
+
+\begin{theorem}[Q2, Gaussian alphabets]\label{thm:gaussian}
+Fix $k\ge1$, $S>0$, $0<\eta\le1$, and $b\ge0$. Let $G_m^{\rm G}$ be
+the optimum gap to $C_Q$ for at most $m$ Gaussian inputs of average
+total photon number at most $kN_s$. Allow mixed letters, passive mode
+mixing, and entanglement within a letter. If $J=\eta(2b+1-\eta)>0$,
+the lower and upper exponents of $G_m^{\rm G}$ on scale $m^{1/(2k)}$
+equal the respective coherent exponents. In fact a Gaussian ensemble
+of gap at most $e^{-H}$, $H\ge1$, can be replaced by a feasible coherent
+ensemble on at most as many sites of gap at most $O((1+H)e^{-H})$.
+
+For a fixed common pure covariance with nonzero squeezing spectrum
+$(r_j)$, $r_j\ge0$, the continuous optimum is strictly below $C_Q$
+when $J>0$. At the identity it equals $C_Q$ precisely when
+$\max_j e^{2r_j}\le1+2S$.
+\end{theorem}
+
+\begin{proof}
+\emph{The cost of one letter.}
+A physical Gaussian covariance $V_{\rm in}$ is $M\,\operatorname{diag}(\lambda_j
+I_2)M^t$ for symplectic $M$ and $\lambda_j\ge1/2$. In fact, putting the real skew
+matrix $V_{\rm in}^{1/2}\mathcal J V_{\rm in}^{1/2}$ in orthogonal two-by-two
+normal form with blocks $\lambda_j\mathcal J_2$ gives $M=V_{\rm
+in}^{1/2}O\operatorname{diag}(\lambda_j^{-1/2}I_2)$. Here $\mathcal J$ is the block
+symplectic matrix, $O$ is the orthogonal change of basis, and the lower bound
+follows by congruence from $V_{\rm in}+i\mathcal J/2\ge0$. Thus
+\[
+ V_{\rm in}=W+Z,\qquad W=MM^t/2,\qquad Z\ge0.
+\]
+The positive symplectic matrix $2W$ is orthogonally symplectically diagonalizable
+into reciprocal pairs. Indeed $\mathcal J$ takes each eigenspace to the reciprocal
+eigenspace, and the unit eigenspace admits orthonormal conjugate pairs. This proves
+the pure squeeze form of $W$ using passive rotations and the dilations of
+Section~\ref{sec:sq}. A passive change is unitary on the complex one-particle space
+and acts by its symmetric tensor powers in Fock space. It preserves $N$ and
+commutes with isotropic loss and added noise by the characteristic functions.
+Adding a centered real Gaussian displacement of covariance $Z$ realizes the
+original covariance, also when $Z$ is singular.
+
+Write $a_b=b+1/2$, $h_j=\sinh^2r_j$, $h=\sum_j h_j$, $z_0=\tr Z/2$. The input
+photon cost beyond its means is $w=h+z_0$. Define
+\begin{align*}
+ f(x)&=g(\sqrt{a_b^2+Jx}-1/2)-g(b),\\
+ K_b&=a_b+1/2+\eta(1+\sqrt2)^2/2,\\
+ \gamma&=\min\{f(1),\tfrac12\log(1+2\eta/K_b)\}.
+\end{align*}
+For $J>0$, $\gamma>0$. If $R$ is the output of the letter, then
+\begin{equation}
+ H_{\rm vN}(R)-kg(b)\ \ge\ \gamma\min(w,1). \label{eq:cost}
+\end{equation}
+Indeed the pure part alone pays $\sum_j f(h_j)\ge f(1)\min(h,1)$
+by~\eqref{eq:sq-var}, monotonicity and concavity. The extra random displacement
+cannot lower entropy. If $h\le1$, the heterodyne covariance $H_W$ of each displaced
+pure-part output satisfies $H_W\le K_b I$, since $e^{r_j}\le1+\sqrt2$. The
+additional entropy is the Holevo information of this Gaussian displacement
+modulation. Its heterodyne information is
+\[
+ \tfrac12\log\det(I+\eta H_W^{-1/2}ZH_W^{-1/2})
+ \ge\tfrac12\log(1+2\eta z_0/K_b).
+\]
+Here $\det(I+A)\ge1+\tr A$ for positive $A$. The measurement bound follows by
+integrating the relative entropy to the average state. Restrict to its support,
+which contains the conditional supports almost everywhere by positivity, and use
+finite average cross entropy. This proves~\eqref{eq:cost} by concavity on $0\le
+z_0\le1$ and monotonicity thereafter.
+
+For any common pure covariance, the conditional price is exactly $\sum_j f(h_j)$.
+At $J=0$ all these prices vanish. If the largest wide variance is at most
+$T=S+1/2$, independent centered Gaussian shifts of covariance $TI-W$ are feasible
+and reach the benchmark. If a wide variance $u$ exceeds $T$, homodyning this
+quadrature gives second moment at least $u$. Its divergence to the target is at
+least $(u/T-1-\log(u/T))/2>0$ by Gaussian entropy maximization. This bound applies
+even to noncentered modulations. These facts prove the stated fixed-squeeze
+boundary. In particular the common critical choice of Section~\ref{sec:active} is a
+genuine gain on the noiseless identity. The entropy price depends on $J$ even when
+the received energy is held fixed.
+
+\smallskip\noindent
+\emph{Replacing the covariances.}
+Assume henceforth that $J>0$.
+Suppose the absolute gap is at most $\eps=e^{-H}$. Write $\rho$ for the average
+output. The identity \eqref{eq:absolute} and~\eqref{eq:cost} imply
+\[
+ D(\rho\Vert\sigma)\le\eps,\qquad
+ 0\le kB-\tr N\rho\le\eps/t,\qquad
+ \sum_i p_i\min(w_i,1)\le\eps/\gamma .
+\]
+Call letters with $w_i>1$ exceptional. Their total mass is at most $\eps/\gamma$.
+Their total weighted \emph{output energy} is at most $(L_0/\gamma+T_0)\eps$ by
+splitting at the cutoff $L_0$ in Lemma~\ref{lem:tail}. This step prevents a small
+probability from concealing a large photon cost.
+
+Replace each ordinary letter by the coherent state of the same means. Replace every
+exceptional letter by the input vacuum. Denote the new average output by $\rho_c$.
+The energy cannot increase and its slack is at most
+\begin{equation}
+ \left[t^{-1}+(\eta+L_0)/\gamma+T_0\right]\eps . \label{eq:slack-gauss}
+\end{equation}
+For an ordinary letter remove its mean. Its vacuum probability is at least $1-w_i$
+since $I-|0\rangle\langle0|\le N$ with the multimode vacuum. Purify it and choose a
+vacuum purification with overlap equal to the square root of that probability by
+projecting onto the vacuum sector. After restoring the mean the squared vector
+distance is at most $2w_i$. For exceptional letters choose phases to give squared
+distance at most two. Implement the common channel by an isometry and include a
+label with amplitudes $\sqrt{p_i}$. Such an isometry is obtained by retaining the
+loss port and representing the added displacement by the vector-valued function of
+the random shift in its probability $L^2$ space. The two purifications have squared
+distance at most $2\eps/\gamma$. Consequently, by Lemma~\ref{lem:tail},
+\[
+ h(\rho_c,\sigma)^2\le (1+2/\sqrt\gamma)^2\eps .
+\]
+For the photon laws $p_n,q_n$ of $\rho_c,\rho$, the reverse triangle inequality gives
+$(\sqrt{p_n}-\sqrt{q_n})^2\le\|P_n(\sqrt{\rho_c}-\sqrt\rho)\|_{\rm HS}^2$
+for $P_n=\mathbf{1}_{\{N=n\}}$. This alone controls probabilities. To control the
+energy tail we use the Gaussian form once more.
+
+For an ordinary letter the received coherent mean photon number from its center is
+$u_i=|\beta_i|^2$, and its original total output energy is at least $u_i$. The
+indices with $u_i>2L_0$ therefore have
+\[
+ \sum_{u_i>2L_0,\ {\rm ordinary}} p_i u_i\le2T_0\eps ,
+\]
+since the contribution below the cutoff is at most $L_0$ per letter. The
+corresponding replacement outputs have total weighted energy at most
+$(2+kb)T_0\eps$ since $L_0\ge1$. All other replacement outputs have $u_i\le2L_0$,
+including the new vacuum letters. Put $s=t/2$, $D_s=1-b(e^s-1)>0$,
+$A_s=(e^s-1)/D_s$. By the coherent Gaussian representation in
+Section~\ref{sec:gap},
+\[
+ \E _{R_{\beta_i}} e^{sN}=D_s^{-k}e^{A_s u_i}.
+\]
+This follows by averaging the Poisson exponential moment over the complex displacement. Take
+\[
+ L_1=\max\{L_0,\,2(H+2A_s L_0)/s\},\qquad
+ T_1=(2+kb)T_0+(2/s)D_s^{-k}.
+\]
+For $n>L_1$ use $n\le(2/s)e^{sn/2}$ to obtain $\tr \rho_c
+N\mathbf{1}_{\{N>L_1\}}\le T_1\eps$. Equation~\eqref{eq:ent-tail} holds with the
+larger cutoff $L_1$ throughout its right-hand side, since the reference tail only
+decreases. Combining it with~\eqref{eq:slack-gauss} gives the promised coherent gap
+bound, with multiplier
+\[
+ \begin{aligned}
+ &(2+c_\sigma+tL_1)(1+2/\sqrt\gamma)^2+(c_\sigma+t)T_1+T_0\\
+ &\hspace{20mm}+1+t\big[(\eta+L_0)/\gamma+T_0\big] .
+ \end{aligned}
+\]
+This is bounded by an affine function of $H$ at fixed parameters.
+It also rules out zero infimum at any fixed $m$, by positivity of the
+coherent gap. Apply the estimate to factor-two approximants and use
+the inclusion of coherent inputs among Gaussian inputs for the reverse
+inequality. The logarithmic cost is $o(H)$, as required.
+\end{proof}
+
+For $\eta=1$ a fixed nonzero squeeze in the identity equality range
+therefore has a strict penalty for every $b>0$. For $0<\eta<1$ it
+already pays a penalty at $b=0$. This describes the continuous optimum
+and the resulting floor. It leaves room for a gain at a particular
+small alphabet size. The constants for varying covariances need not
+stay bounded as $J\downarrow0$, and Theorem~\ref{thm:gaussian} makes
+no joint-limit claim for that family.
+
+\section{Pure outputs and number states}\label{sec:fock}
+
+\begin{theorem}[Identity channel]\label{thm:fock}
+For fixed $S>0$, $k\ge1$, $\eta=1$, and $b=0$, the optimal gap
+$G_m^{\rm pure}$ over at most $m$ pure letters is attained by a
+probability law on the $m$ lowest number states, counted with
+multiplicities. Moreover,
+\[
+ \lim_{m\to\infty}\frac{-\log G_m^{\rm pure}}{m^{1/k}}
+       =(k!)^{1/k}\log(1+1/S).
+\]
+\end{theorem}
+\begin{proof}
+Let $e_1\le e_2\le\cdots$ be total occupations listed with multiplicities
+$\binom{j+k-1}{k-1}$ at energy $j$. Among spectra of rank at most $m$, moving the
+largest eigenvalues to the lowest levels minimizes energy. For a direct proof, each
+spectral projection onto the first $l$ levels has mass at most the sum of the
+largest $l$ eigenvalues, and summing the complementary masses at the energy
+thresholds gives the mean energy. For an alphabet of at most $m$ pure outputs the
+\emph{average output state} $\bar\rho=\sum_i p_i|\psi_i\rangle\langle\psi_i|$ has
+rank at most $m$ because its range lies in the span of the output vectors. Every
+such passive spectrum is realized by the corresponding number-state ensemble.
+Maximize its Shannon entropy by taking
+\[
+ p_i=e^{-t' e_i}/\sum_{j\le m}e^{-t'e_j},\qquad i\le m.
+\]
+Use $t'=0$ if the uniform law is feasible. Otherwise choose the positive $t'$
+giving mean $kS$. The derivative of the mean is minus the energy variance, and
+optimality follows by KL to this truncated law. This includes a partially filled
+last shell.
+
+For a converse on the scale in the theorem let $\Pi$ project onto the
+support of the average output. The measurement $\{\Pi,I-\Pi\}$ gives
+$D(\rho\Vert\sigma)\ge-\log\tr\Pi\sigma$. Since $\Pi$ has rank at most
+$m$, the trace is at most the sum of the largest $m$ thermal eigenvalues.
+This follows by summing them with weights in $[0,1]$ of total at most $m$.
+
+One can see the exponent without solving for $t'$. Put $r=S/(1+S)$ and use all
+$m_J=\binom{J-1+k}{k}$ words with total occupation $<J$, $J\ge1$. Condition the
+thermal law on this set. With $p_j=\binom{j+k-1}{k-1}(1-r)^k r^j$ now denoting
+\emph{shell} mass, the omitted probability and resulting absolute gap are exactly
+\begin{equation}
+ \begin{gathered}q_J=r^J\sum_{\ell=0}^{k-1}\binom{J+\ell-1}{\ell}(1-r)^\ell,\\
+ -\log(1-q_J)+t\,\frac{S(J+k-1)p_{J-1}}{1-q_J}.\end{gathered} \label{eq:focktail}
+\end{equation}
+For the first identity count failures before the $k$-th success in independent
+trials of success probability $1-r$, stopping instead at the $J$-th failure. For
+the second, use~\eqref{eq:absolute} with actual power and sum the recurrence $j
+p_j=r(j+k-1)p_{j-1}$ to compute the conditional mean. The slack is positive. The
+rank lower bound at $m_J$ is $-\log(1-q_J)$. These two bounds differ by at most a
+polynomial factor at fixed $S,k$, and $J\sim(k!m_J)^{1/k}$. Monotonicity between
+successive shells proves the limit on the full sequence. For instance
+$k=2,S=1,J=10$ uses 55 words and the gap in~\eqref{eq:focktail} lies in
+$[0.043325621190,0.043325621193]$ nats. The formula retains the energy slack even
+in this example.
+\end{proof}
+
+Thus the best common squeeze on the identity has lower exponent at
+least $t$ by Section~\ref{sec:active}, and upper exponent at most
+$(k!)^{1/k}t$, on scale $m^{1/k}$. In one mode these coincide. In
+particular the critical squeeze changes the scale from $\sqrt m$ to
+$m$. For the joint limit let $J_m$ be the least integer with
+$\binom{J_m+k}{k}>m$. The omitted mass includes all states with first
+occupation at least $J_m+1$, of mass $e^{-t(J_m+1)}$. Thus the rank
+bound gives an upper coefficient $(k!)^{1/k}$ on scale $m^{1/k}/S$
+when $S,m^{1/k}/S\to\infty$. For $k=1$, $W_1=1$ by the unit lattice
+and the autocorrelation tests of smooth functions supported in
+$(-1/2,1/2)$ tending in $L^2$ to its indicator.
+
+\subsection{Number states under noise or attenuation}
+Assume $J=\eta(2b+1-\eta)>0$. The average of $m$ noisy outputs can
+have rank much larger than $m$. We use the conditional entropy instead.
+
+For a noisy channel the one-mode photon generating function of a number-$j$ input is
+\begin{equation}
+ \frac{1}{1+b(1-z)}
+ \left(1-\frac{\eta(1-z)}{1+b(1-z)}\right)^j . \label{eq:number}
+\end{equation}
+To see this for $0\le z<1$, phase-average a coherent state of intensity $x$. Its
+input number law is Poisson. The output generating function is
+$[1+b(1-z)]^{-1}\exp[-\eta x(1-z)/(1+b(1-z))]$. Multiply by $e^x$ and compare
+coefficients.
+
+The output of each number state is diagonal by phase covariance. Equivalently it
+has the law of $G+\sum_{i=1}^j Y_i$ with independent summands, $G$ geometric of
+mean $b$ on the nonnegative integers, and $Y_i$ zero with probability $1-p$ and
+distributed as $1+G$ otherwise, $p=\eta/(1+b)$. This representation also proves~\eqref{eq:number} up to the positive moment singularity.
+
+Convolution with independent integer noise cannot decrease Shannon entropy by
+conditioning. The first increment gives
+\[
+ H(G+Y_1)-H(G)=I(Y_1;G+Y_1)\ge\gamma_F=2p(1-p)/(1+b)^2 .
+\]
+Indeed test the event of zero and use Pinsker on the conditional laws. The variance
+of its conditional probability is $p(1-p)/(1+b)^2$. Hence every nonvacuum product
+number letter pays at least $\gamma_F$. For total nonvacuum probability $w$ let
+$d_F=(1+b)^{-k}-(1+B)^{-k}>0$. The aggregate output vacuum probability exceeds the
+reference value by at least $d_F-w$. The exact gap identity yields
+\begin{equation}
+ C_Q-\chi\ \ge\ \max\{\gamma_F w,2(d_F-w)_+^2\}
+ \ \ge\ \min\{\gamma_F d_F/2,d_F^2/2\}>0\qquad(J>0). \label{eq:number-floor}
+\end{equation}
+The same floor holds for number-diagonal mixed letters by refining the labels. 
+
+\subsection{A common photon cutoff}
+Suppose every input is supported on $N\le L$, even with arbitrary coherent
+superpositions within these levels. For $1+1/B<z<1+1/b$ (infinite upper endpoint at
+zero noise), put
+\[
+ M_L(z)=(1-b(z-1))^{-k}\left(1+\frac{\eta(z-1)}{1-b(z-1)}\right)^L .
+\]
+Phase averaging in each mode leaves the output number measurement unchanged. Thus
+\eqref{eq:number} and Markov's inequality give output probability at most $M_L(z)z^{-l}$ on
+$N\ge l$. The reference probability is at least $e^{-tl}$ by its first mode. For
+any integer
+$l\ge \log(2M_L(z))/(\log z-t)$ the gap is at least $e^{-2tl}/2$ by Pinsker and the
+nonnegative conditional entropy excess. For arbitrary non-Gaussian inputs on a
+noisy channel the latter step uses the external minimum-output-entropy theorem
+of~\cite{GHGP}. This gives a positive floor for every fixed cutoff and excludes a
+positive exponent on scale $n$ for $L=o(n)$, by taking the least such $l$. A
+per-mode cutoff $L$ implies a total cutoff $kL$. The argument leaves growing
+general superposition spaces with $L$ of order $n$ or larger open on noisy
+channels.
+
+\section{Geometric bounds for one through twenty-seven modes}\label{sec:mode}
+
+We now put numbers into the bounds. Write $D$ for the real dimension
+in the tables and put
+\[
+ c(D,u)=2\sqrt2(D!\,u)^{1/D},\qquad
+ c_D^{\LP}=c(D,\Delta_{\LP,D}).
+\]
+In full modulation $D=2k$. Two comparisons will be useful. An upper
+bound for $W_D$ controls the exponent itself, whereas a lower bound for
+$\Delta_{\LP,D}$ measures the improvement over ordinary linear programming.
+
+\subsection{The plane without sharpness}
+For a planar test write
+\[
+ A(t)=\sum_j d_jL_j^0(t),\qquad
+ B_0(t)=\sum_j(-1)^jd_jL_j^0(t),
+\]
+using Laguerre polynomials. Fourier transformation of the Gaussian
+generating function gives eigenvalue $(-1)^j$ for
+$e^{-\pi|x|^2}L_j^0(2\pi|x|^2)$. Thus if $A(0),B_0(0)>0$,
+$-A\ge0$ on $[t_0,\infty)$ and $B_0\ge0$ on $[0,\infty)$, then
+using $r_0^2=t_0/(2\pi)$ gives $W_2\le t_0 A(0)/(8B_0(0))$.
+For a test of degree $j$ denote the resulting upper coefficient by
+$C_j=\sqrt{2t_0 A(0)/B_0(0)}$.
+
+The degree-$239$ array in
+\texttt{replay.py} uses the cutoff $t_0=7255197456927240/10^{15}$. The two signs
+can be checked without root approximations. Multiply the polynomials
+by $239!$ and check the Taylor coefficients at $1280$ for the infinite
+tails. On a finite interval $[a,b]$ check the coefficients of
+\[
+ (1+u)^{239}P\left(\frac{a+bu}{1+u}\right),\qquad u\ge0 ,
+\]
+where $P$ is the polynomial whose nonnegativity is required. Subdivide
+at the midpoint if necessary. The initial interval $[t_0,8]$ is
+checked separately. From $8$ for $-A$ and $0$ for $B_0$ the two
+subdivisions require $519$ and $510$ leaves, respectively. Integer
+comparison of the squared coefficient with the squared upper endpoint
+then gives
+\begin{equation}\label{eq:degree}
+ \sqrt P R_1^{\rm bos,+}\le C_{239}\frac{\sqrt P L(P)}{\sqrt2},
+ \qquad C_{239}<3.8092512274558294561503 .
+\end{equation}
+The factor multiplying $C_{239}$ is less than one since
+$L(P)=2\operatorname{arsinh}(1/\sqrt{2P})$. The same bound holds
+for the heterodyne exponent. The excess over
+$c_*=\sqrt{8\pi/\sqrt3}$ is below $7.282\cdot10^{-17}$.
+
+\begin{remark}[Companion planar certificate]
+Paper F's bundled \texttt{replay.py} checks the degree-$239$ planar
+converse and the earlier fixed-SNR construction floors internally.
+The companion Paper D v7.1, \emph{Fixed-SNR Converse Bounds for Finite
+Gaussian Constellations}~\cite{SchwartzD}, upgrades the planar converse
+to degree $599$, with
+\[
+ C_{599}<3.809251227455829383335241705026227603292289264520 .
+\]
+That certificate uses directed dyadic intervals implemented entirely
+in the Python standard library. It can replace $C_{239}$
+in~\eqref{eq:degree}. The tables here retain the degree-$239$
+calculation so that their digits can be reproduced by Paper F alone
+with the inputs in Section~\ref{sec:verification}.
+\end{remark}
+
+\subsection{Strict and sharp rows}
+For each strict row of Table~\ref{tab:modes}, Paper B~\cite{SchwartzB}
+supplies a marked upper bound and an independent ordinary LP lower
+bound. In our normalization these give
+\begin{equation}\label{eq:ratio-density}
+ W_D<U_D<L_D\le\Delta_{\LP,D},\qquad
+ \frac{c_D}{c_D^{\LP}}<\left(\frac{U_D}{L_D}\right)^{1/D}.
+\end{equation}
+The second assertion follows by taking the $D$th root. On the lower
+side, write $V_D=\omega_D/2^D$. If a positive measure $\mu$ has unit
+mass at the origin, remaining support at radii at least one, and
+$\widehat\mu\ge(L_D/V_D)\delta_0$, pairing with any admissible
+unit-radius test gives
+\[
+ \frac{L_D}{V_D}\widehat f(0)\le
+ \int\widehat f\dd\widehat\mu=\int f\dd\mu\le f(0).
+\]
+This proves the last inequality for densities in~\eqref{eq:ratio-density}.
+The upper side uses extra information about triples of sites and the
+distribution of their marks. We give the reduction in
+Appendix~\ref{app:marks}.
+
+\begin{table}[tbp]
+\centering
+\caption{Full modulation. The first two density columns coincide at the three sharp rows. Elsewhere $L_D-U_D$ is a strict lower bound for the density gap. The last two columns round up.}\label{tab:modes}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$k$ & $D$ & $U_D$ or $W_D$ & $L_D$ & $L_D-U_D$ & $c_D$ & $c_D/c_D^{\LP}$ \\
+\midrule
+1 & 2 & $\pi/(2\sqrt3)$ & same & 0 & 3.8092512275 & 1 \\
+2 & 4 & 0.63901409178 & 0.64770484400 & 0.00869075222 & 5.5972591221 & 0.996628546672 \\
+3 & 6 & 0.41337513143 & 0.41767333300 & 0.00429820157 & 7.3084363204 & 0.998277462316 \\
+4 & 8 & $\pi^4/384$ & same & 0 & 8.9695073943 & 1 \\
+\addlinespace[3pt]
+5 & 10 & 0.14725136974 & 0.14794431376 & 0.00069294402 & 10.5761409749 & 0.999530628194 \\
+6 & 12 & 0.08329278083 & 0.08377103700 & 0.00047825617 & 12.1606564845 & 0.999522993262 \\
+7 & 14 & 0.04627000342 & 0.04636068613 & 0.00009068271 & 13.7298877042 & 0.999860156810 \\
+8 & 16 & 0.02518764276 & 0.02519272434 & 0.00000508158 & 15.2812168410 & 0.999987392044 \\
+9 & 18 & 0.01346465640 & 0.01348472181 & 0.00002006541 & 16.8167262405 & 0.999917274597 \\
+10 & 20 & 0.00711778577 & 0.00712682179 & 0.00000903602 & 18.3429199162 & 0.999936567333 \\
+\addlinespace[3pt]
+11 & 22 & 0.00372496203 & 0.00372582405 & 0.00000086202 & 19.8606961957 & 0.999989482313 \\
+12 & 24 & $\pi^{12}/12!$ & same & 0 & 21.3698738897 & 1 \\
+13 & 26 & 0.00099095338 & 0.00099100366 & 0.00000005028 & 22.8718670826 & 0.999998048551 \\
+14 & 28 & 0.00050519976 & 0.00050523933 & 0.00000003957 & 24.3678135733 & 0.999997202776 \\
+\addlinespace[3pt]
+15 & 30 & 0.0002558818808 & 0.0002558945305 & 0.0000000126497 & 25.8583998764 & 0.999998352186 \\
+16 & 32 & 0.0001288390875 & 0.0001288394145 & 0.0000000003270 & 27.3441450630 & 0.999999920687 \\
+17 & 34 & 0.0000645217203 & 0.0000645217486 & 0.0000000000283 & 28.8254754973 & 0.999999987100 \\
+18 & 36 & 0.0000321525402 & 0.0000321525832 & 0.0000000000430 & 30.3027822926 & 0.999999962851 \\
+19 & 38 & 0.0000159504100 & 0.0000159504133 & 0.0000000000033 & 31.7764456565 & 0.999999994556 \\
+20 & 40 & 0.0000078800510 & 0.0000078800520 & 0.0000000000010 & 33.2467613437 & 0.999999996828 \\
+21 & 42 & 0.0000038780846 & 0.0000038780847 & 0.0000000000001 & 34.7139800887 & 0.999999999387 \\
+\addlinespace[3pt]
+22 & 44 & 0.000001901767865 & 0.000001901769978 & 0.000000000002113 & 36.1783335372 & 0.999999974749 \\
+23 & 46 & 0.000000929513887 & 0.000000929515006 & 0.000000000001119 & 37.6400244887 & 0.999999973830 \\
+24 & 48 & 0.000000452906358 & 0.000000452906672 & 0.000000000000314 & 39.0992357531 & 0.999999985557 \\
+25 & 50 & 0.000000220039198 & 0.000000220039266 & 0.000000000000068 & 40.5561286484 & 0.999999993820 \\
+26 & 52 & 0.000000106612314 & 0.000000106612336 & 0.000000000000022 & 42.0108482401 & 0.999999996032 \\
+27 & 54 & 0.000000051522850 & 0.000000051522851 & 0.000000000000001 & 43.4635258834 & 0.999999999641 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For equality in the plane, the reciprocal triangular lattice has
+density $\pi/(2\sqrt3)$, and the sharp planar test~\cite{OAI26} has
+$r_0=1$, $\widehat f(0)=1$ and $f(0)=2/\sqrt3$. In dimensions eight
+and twenty-four the corresponding lower bounds are attained by
+$E_8$ and the Leech lattice. The sharp tests are due to
+Viazovska~\cite{V8} and Cohn, Kumar, Miller, Radchenko, and
+Viazovska~\cite{CKMRV}. These three Fourier theorems are external.
+The plane estimate~\eqref{eq:degree} and the strict comparisons are
+independent of the sharp planar theorem.
+
+In particular Table~\ref{tab:modes} covers $k=1,\ldots,27$ with
+$24$ strict rows through $D=54$ and three sharp rows at $k=1,4,12$.
+For $D=46,48,50,52,54$ the respective lower margins for the density
+gap are
+\[
+ (1119,\ 314,\ 68,\ 22,\ 1)\times10^{-15}.
+\]
+The inequalities are strict even in the last place. For example in
+dimension $54$ the floors of the marked upper estimate and the LP
+lower estimate on the $10^{21}$ scale are $51522849965109$ and
+$51522851405291$. Drop six digits and add one on the upper side.
+This leaves $51522850$ and $51522851$ on the $10^{15}$ scale.
+
+\begin{table}[tbp]
+\centering
+\caption{Odd-dimensional bounds for real modulation. The first row gives~\eqref{eq:three}.}\label{tab:odd}
+\small
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$D$ & $U_D$ & $L_D$ & $L_D-U_D$ \\
+\midrule
+3 & 0.75899727375 & 0.77974663800 & 0.02074936425 \\
+5 & 0.51555751044 & 0.52497990000 & 0.00942238956 \\
+7 & 0.32410599272 & 0.32745541500 & 0.00334942228 \\
+\addlinespace[3pt]
+43 & 0.000002716903404 & 0.000002716905694 & 0.000000000002290 \\
+45 & 0.000001330088916 & 0.000001330089378 & 0.000000000000462 \\
+47 & 0.000000649074934 & 0.000000649075685 & 0.000000000000751 \\
+49 & 0.000000315796275 & 0.000000315796376 & 0.000000000000101 \\
+51 & 0.000000153213575 & 0.000000153213618 & 0.000000000000043 \\
+53 & 0.000000074137664 & 0.000000074137670 & 0.000000000000006 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The nine odd rows of Table~\ref{tab:odd} concern real coordinates such
+as those in~\eqref{eq:active}. Paper B v3.9 gives $17$ direct
+comparisons, in dimensions $3$ through $7$ and $43$ through $54$.
+Eight are even. The other $16$ strict even rows come from the earlier
+comparisons in~\cite{SchwartzB}. Together with its earlier odd-dimensional
+results and $W_1=1$, this gives equality exactly in dimensions
+$1,2,8,24$ through dimension $54$. The tables imply no classification
+above that range.
+
+\subsection{An ellipsoid at finite energy}
+For $N_s=8$, $\eta=b=1/2$, and $e^{2r}=4$, we obtain
+\[
+ S=4,\quad h=9/16,\quad(\nu_+,\nu_-)=(7/4,13/16),\quad
+ \lambda=\sqrt{91}/8,\quad T=5 .
+\]
+The diagonal entries of $M_V$ are $(13/28)^{1/4}$ and $(28/13)^{1/4}$,
+and~\eqref{eq:power-factor} is $119/164$. The continuous penalty per
+mode lies in $[0.1902227881,0.1902227884]$ nats and the residual
+coefficient factor in $[1.0919816855,1.0919816858]$. Using the
+determinant-one map for the radius,~\eqref{eq:sq-bounds} for the
+finite-power ceiling, and~\eqref{eq:sq-joint} for the limiting
+coefficient gives Table~\ref{tab:ellipsoid}. The second row uses the
+marked estimate for $W_4$.
+
+\begin{table}[tbp]
+\centering
+\caption{Upper endpoints for the stationary radius at unit site intensity, the finite-power exponent in~\eqref{eq:sq-bounds}, and the coefficient in~\eqref{eq:sq-joint}.}\label{tab:ellipsoid}
+\small
+\setlength{\tabcolsep}{9pt}
+\renewcommand{\arraystretch}{1}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$k$ & $D$ & Radius & $R_{k,r}^+$ & $c_D\sqrt\lambda$ \\
+\midrule
+1 & 2 & 1.074569932 & 2.502610025 & 4.159632577 \\
+2 & 4 & 1.199748366 & 3.677299279 & 6.112104452 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Effective comparison in high dimensions}\label{sec:high}
+For large mode counts the useful comparison is multiplicative.
+We use the effective theorem of Paper A v8~\cite{SchwartzA}.
+Its input is the geometric inequality $W_D\le e^{-aD}\Delta_{\LP,D}$
+for all integers $D\ge D_0$ in each row of Table~\ref{tab:bands}.
+
+\begin{corollary}\label{cor:effective}
+For every row $(a,D_0)$ of Table~\ref{tab:bands} and
+$k\ge k_0=\lceil D_0/2\rceil$,
+\[
+ W_{2k}\le e^{-2ak}\Delta_{\LP,2k},\qquad
+ c_{2k}\le e^{-a}c_{2k}^{\LP},\qquad
+ R_k^{\rm bos,+}\le e^{-a}c_{2k}^{\LP}L(P)/\sqrt2 .
+\]
+\end{corollary}
+\begin{proof}
+Apply the geometric inequality with $D=2k$, take the $2k$th root,
+and use Theorem~\ref{thm:fixed}.
+\end{proof}
+
+\begin{table}[tbp]
+\centering
+\caption{Effective separation in Paper A v8. The first mode $k_0$ is rounded up, as is the upper bound for the coefficient ratio.}\label{tab:bands}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$a$ & $D_0$ & $k_0$ & Last band & $e^{-a}$ \\
+\midrule
+$1.09024\cdot10^{-11}$ & 116,547,866,105,175 & 58,273,933,052,588 & 11 & 0.999999999989098 \\
+$1.090126\cdot10^{-11}$ & 99,054,085,741,227 & 49,527,042,870,614 & 14 & 0.999999999989099 \\
+$1.088106\cdot10^{-11}$ & 79,649,796,401,632 & 39,824,898,200,816 & 17 & 0.999999999989119 \\
+$1.08\cdot10^{-11}$ & 50,081,526,977,054 & 25,040,763,488,527 & 20 & 0.999999999989201 \\
+$1.05\cdot10^{-11}$ & 22,610,669,664,440 & 11,305,334,832,220 & 23 & 0.999999999989501 \\
+$1\cdot10^{-11}$ & 12,231,838,805,122 & 6,115,919,402,561 & 26 & 0.999999999990001 \\
+$9.2268\cdot10^{-12}$ & 7,352,081,646,405 & 3,676,040,823,203 & 29 & 0.999999999990774 \\
+$8.8560847\cdot10^{-12}$ & 6,116,157,312,582 & 3,058,078,656,291 & 39 & 0.999999999991144 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In particular $a=1.09024\cdot10^{-11}$ applies from
+$58{,}273{,}933{,}052{,}588$ modes and $a=8.8560847\cdot10^{-12}$
+from $3{,}058{,}078{,}656{,}291$ modes. These are sufficient cutoffs.
+Each application takes the alphabet limit at a fixed mode count.
+
+Here are the normalizations behind the transfer. In the notation of
+Paper A only, $m=D/2$ is half the real dimension. Its Mellin and Airy
+estimate, for $D\ge4{,}950{,}000{,}000{,}000$, is
+\[
+ \log(I_D/r_0^D)\ge 2.70\,m^{1/3},\qquad
+ I_D=2^D\Delta_{\LP,D}/\omega_D,\qquad r_0=\sqrt D/\pi .
+\]
+This starting dimension applies to the LP estimate alone. The proof
+uses the gain to bound the contribution of the atom at zero on finite
+bands. The $39$ closed bands consist of $[N_1,\infty)$ with
+$N_1=1{,}234{,}500{,}690{,}934{,}142{,}505$ and
+$[N_i,N_{i-1}]$ for $2\le i\le39$. There are $38$ shared junctions
+and $77$ endpoint checks for the atom. The unbounded band satisfies
+the required atom rate inequality strictly. The rates are nonincreasing
+in band index, so the last band at each rate suffices for the cutoff.
+The conversion to modes is exact because $2k_0-2<D_0\le2k_0$.
+
+The separate ceilings $1.09631\cdot10^{-11}$ and, for $\gamma\ge1/2$,
+$1.09594\cdot10^{-11}$ in~\cite{SchwartzA} concern only the specified
+finite-degree contour test. They retain its cubic price, coefficient
+and displacement constraints, $5.25\le s_1\le5.34$, $0<\tau\le\nu_c$,
+$V/\sqrt\tau>2$, and its short contour, last wing and unbounded
+band tests. They give no ceiling on the attainable channel improvement.
+
+The same paper gives a separate conditional support estimate in its
+four-site transport inequality for $2.4\le d\le2.586$ in its local
+parameter. The sufficient bound is $K^{D/2}$ with
+$K=6.31749292896$ for the support of each law of $Y$ given a
+positive-probability pair $(X,Z)$, with $V$ unrestricted. For
+$D=2,\ldots,10$ the alternative sufficient counts from its radial
+polynomials are respectively
+\[
+ 9,\quad26,\quad76,\quad208,\quad570,\quad
+ 1{,}531,\quad4{,}086,\quad10{,}820,\quad28{,}439 .
+\]
+These auxiliary variables belong to the four-site inequality. Neither
+the channel alphabet size nor the separation theorem carries this
+support restriction.
+
+\section{Construction bounds at finite power}\label{sec:construct}
+Theorem~\ref{thm:joint} determines a leading coefficient, but it gives
+no numerical alphabet guarantee at a specified power. For this purpose
+we use the positive classical constructions of~\cite{SchwartzD6}.
+Their error estimates supply Table~\ref{tab:class}. We explain here
+how the nodes are normalized and why the same table is useful for
+every noise level.
+
+\begin{proposition}\label{prop:floor}
+Let $A_k(p)$ be a finite construction entry in Table~\ref{tab:class}.
+At any $S>0$ and $b\ge0$ we have
+\begin{equation}\label{eq:floor}
+ R_k^{\rm bos}(S,b)\ge
+ \frac{A_k(p)}{\sqrt p}\min\{1,L(X)/L(p)\}.
+\end{equation}
+In particular, when $p=P$,
+\[
+ \sqrt P R_k^{\rm bos}(S,b)\ge A_k(P)\frac{L(X)}{L(P)},\qquad
+ \sqrt X R_k^{\rm bos}(S,b)\ge A_k(P).
+\]
+\end{proposition}
+
+\begin{table}[tbp]
+\centering
+\caption{Construction floors $A_k(P)$ for $\sqrt P R_k^{\rm class}(P)$, by mode count $k$. The last column is the degree-$239$ upper bound for the scaled one-mode exponent. The limit row gives construction limits and the limiting upper bound.}\label{tab:class}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$P$ & $1$ & $2$ & $4$ & $6$ & $8$ & $12$ & Plane upper \\
+\midrule
+0.1 & 2.171629 & 2.574209 & 3.250959 & 3.792602 & 4.500645 & 6.344070 & 2.631105699827617924928 \\
+0.5 & 2.886948 & 3.560475 & 4.927423 & 6.157993 & 7.641805 & 10.771822 & 3.357373418201341584683 \\
+1 & 3.118543 & 3.901918 & 5.625981 & 7.031008 & 8.725180 & 12.298937 & 3.547288485163763410100 \\
+10 & 3.523034 & 4.506673 & 6.579278 & 8.222380 & 10.203622 & 14.382936 & 3.778201142539054483545 \\
+100 & 3.637898 & 4.640014 & 6.701030 & 8.705781 & 11.125666 & 16.284885 & 3.806083972594086281380 \\
+1000 & 3.704452 & 4.660308 & 7.719637 & 10.192034 & 13.075695 & 19.162674 & 3.808933861255752233480 \\
+$10^6$ & 3.802597 & 5.390096 & 8.762950 & 11.414135 & 14.517104 & 21.054943 & 3.809250910018298591604 \\
+\addlinespace[3pt]
+limit & 3.809251 & 5.548080 & 8.969507 & 11.643672 & 14.775974 & 21.369873 & 3.809251227455829456151 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+The input from~\cite{SchwartzD6} is a raw Pearson exponent at least
+$A_k(p)/\sqrt p$. We check the additional trace
+condition~\eqref{eq:trace}. In a radial rule write
+$\alpha_0=\ell/T_p=\tanh L(p)$ and let $u$ be a Gauss--Laguerre
+abscissa for the probability law
+$u^{D/2-1}e^{-u}\dd u/\Gamma(D/2)$, $D=2k$. For weight $\varpi$
+the physical radius and raw mass are
+\[
+ \sqrt{2p\alpha_0u},\qquad
+ \alpha_0^{D/2}\varpi e^{(1-\alpha_0)u}.
+\]
+The directional rule has positive weights of sum one. In the variables
+of~\eqref{eq:change}, $|y_i|^2=2u$ and $\sum_{\rm ring}v_i=\varpi$.
+For radial order $j$, the Jacobi matrix has diagonal $2l+D/2$ and
+links $\sqrt{(l+1)(l+D/2)}$, by the Laguerre recurrence. The row
+sums bound the abscissas by $4j+O_D(1)$. Double-node interpolation
+of $\exp((1-1/j)u)$ bounds its quadrature sum by its integral $j^{D/2}$.
+Hence $\varpi e^u=O_D(j^{D/2})$, sufficient for~\eqref{eq:trace}.
+
+In the direct lattice rules the left side of~\eqref{eq:trace} is
+$\ell^{D/2}\sum_i w_i e^{|x_i|^2/(2p)}$. The exponential cancels the
+Gaussian in the sampling weights. At fixed $p$ the remaining factors
+are bounded window densities, inverse Jacobians and cell volumes on
+the finitely many retained compact regions. There are polynomially
+many sites in the target log accuracy. This again gives~\eqref{eq:trace}.
+Apply Lemma~\ref{lem:transport} at $X$, then~\eqref{eq:kernel} and
+exact energy. Finally $\sqrt x L(x)$ is increasing because
+$\operatorname{arsinh}(z)/z$ decreases for $z>0$, as is seen by
+averaging its decreasing derivative kernel. This proves both specializations.
+\end{proof}
+
+For direct use at $X=p$, put $J_p=(1+1/p)^2-1$. Solving
+$C=(1+1/p)S$ gives
+\[
+ S=\frac{2b+1+\sqrt{(2b+1)^2+4J_p b(b+1)}}{2J_p},
+ \qquad S=\frac{p^2}{2p+1}\quad\text{if }b=0.
+\]
+In contrast, the tabulation of quantum floors in
+Table~\ref{tab:quantum} uses $S=(1+b)P$. For instance the classical
+one-mode floor $3.802597$ at $P=10^6$ gives $2.688841$ for $b=0$
+and $3.293145$ for $b=1$.
+
+\subsection{How the construction counts enter}
+For radial order $j$ the angular rules of~\cite{SchwartzD6} have raw
+norm error at most $\exp(-2L(p)j+o(j))$. The planar rules vary the
+polygon orders between rings and allow overlapping transitions.
+In higher dimensions one can use Gauss--Jacobi angles recursively,
+ending with a polygon. If the count is at most $A j^D+o(j^D)$, take
+$j=\lfloor(m/(A+\eps))^{1/D}\rfloor$ and let $\eps\downarrow0$.
+Squaring the norm gives the exponent $4L(p)/A^{1/D}$.
+
+For comparison, in the lattice construction set
+$s=x/\sqrt{pE}$ in~\eqref{eq:change}, with target squared error
+$e^{-E+o(E)}$. A reciprocal lattice of minimum one and density
+$\Delta$ has covolume $\omega_D/(2^D\Delta)$. In the mapped
+coordinates scale that lattice by $E\ell/(2\pi)$. If the sum of image
+volumes counting overlaps is $\omega_D\mathfrak V$, tiling by cells
+of diameter $O(1/E)$ and using the piecewise smooth boundaries gives
+\[
+ m_{\rm used}\le E^D\frac{\omega_D^2}{2^D\Delta}
+                  \left(\frac{\ell}{2\pi}\right)^D\mathfrak V+o(E^D).
+\]
+Inverting this count gives the scaled coefficient
+\[
+ \frac{B_D}{\sqrt{1+1/(2p)}}\left(\frac{J_D}{\mathfrak V}\right)^{1/D},
+ \qquad B_D=c(D,\Delta),\qquad J_D=\frac{\Gamma(1+D/2)^2}{D!}.
+\]
+The volume and error estimates for the individual regions are the
+construction inputs. Table~\ref{tab:class} takes the better available
+rule in each dimension. At $10^6$ all five higher-dimensional floors
+come from direct rules. Their reciprocal lattices
+$D_4,E_8,K_{12},BW_{16},\Lambda_{24}$ have densities, respectively,
+\[
+ \frac{\pi^2}{16},\qquad\frac{\pi^4}{384},\qquad
+ \frac{\pi^6}{720\cdot27},\qquad\frac{\pi^8}{40320\cdot16},\qquad
+ \frac{\pi^{12}}{12!}.
+\]
+
+\subsection{Loss relative to the lattice limit}
+The regional estimate (HD11) of~\cite{SchwartzD6} gives for $D=2k\ge4$
+\begin{equation}\label{eq:hd}
+ \limsup_{p\to\infty}p^{1/3}
+  \left(1-\frac{\sqrt p R_k^{\rm class}(p)}{B_D}\right)\le H_D .
+\end{equation}
+The estimate comes from allowing the cube width to vary between regions
+in the lattice construction. A local excess proportional to
+$A\theta^2+B/\theta$ with positive $A,B$ is minimized at
+$\theta=(B/(2A))^{1/3}$. The following entries bound the resulting
+relative loss coefficient from above.
+\[
+ \begin{array}{c|rrrrr}
+ k&2&4&6&8&12\\
+ D&4&8&12&16&24\\ \hline
+ H_D\text{ upper}&1.964000&2.377704&2.655975&2.878898&3.237319
+ \end{array}
+\]
+Apply~\eqref{eq:fixed} at $X$ to obtain the same estimate for
+$\sqrt X R_k^{\rm bos}$. With $b$ fixed write
+\[
+ \xi=\sqrt{\frac{b+1/2}{b+1}},\qquad
+ \sqrt{P/X}=\xi+O(P^{-1}).
+\]
+Replacing $\sqrt p R_k^{\rm class}(p)/B_D$ in~\eqref{eq:hd} by
+$\sqrt P R_k^{\rm bos}/(\xi B_D)$ and using $P^{1/3}$ gives upper
+bound $\xi^{2/3}H_D$. The reference is the lattice coefficient, which
+agrees with the optimum whenever that lattice is sharp.
+
+In the plane the estimate from the overlapping changes of order
+in~\cite{SchwartzD6} gives
+\[
+ \sqrt X R_1^{\rm bos}\ge
+ c_*-a_*\frac{\log X}{\sqrt X}-O(X^{-1/2}),\qquad
+ a_*=\frac{c_*}{2\sqrt2\,\pi}.
+\]
+Indeed the classical construction gives this bound at $X$, and
+\eqref{eq:fixed} transfers it. Thus
+\[
+ \liminf_{P\to\infty}\frac{\sqrt P}{\log P}
+ \big(\sqrt P R_1^{\rm bos}-\xi c_*\big)\ge-\xi^2 a_* .
+\]
+This controls the construction's loss. The second term of the optimum
+is open.
+
+\section{Comparing the two receivers}\label{sec:efficiency}
+
+There are three different ratios one might ask for. The capacity ratio
+$C_h/C_Q$ uses continuous modulation. The ratio of exponents compares
+how rapidly finite alphabets approach those two capacities. At a
+prescribed alphabet size one can instead ask what fraction of capacity
+is lost. We consider the last two questions in turn.
+
+\subsection{Relative exponents}
+For a mode count $j$ in Table~\ref{tab:class} define
+\[
+ r_j(X)=\max\left\{2L(X),\
+ \max_{p\in\mathcal P}\frac{A_j(p)}{\sqrt p}
+      \min\left(1,\frac{L(X)}{L(p)}\right)\right\},
+\]
+where $\mathcal P$ consists of the seven finite powers in the table.
+For other $j$ take $r_j(X)=2L(X)$ initially.
+
+\begin{theorem}[Q3, relative exponent]\label{thm:ratio}
+For $k\ge1$, $S>0$, $b\ge0$, put $\lambda_0=L(X)/L(P)$ and let
+$\bar c_{2k}\ge c_{2k}$. With matching liminfs or matching limsups,
+\begin{equation}\label{eq:ratios}
+ \max\left\{\frac{\sqrt2\, r_k(X)}{\bar c_{2k} L(P)},\
+              \lambda_0-\frac{1-\lambda_0}{2P}\right\}
+ \le \frac{R_k^{\rm bos}(S,b)}{R_k^{\rm class}(P)}
+ \le 1 .
+\end{equation}
+For fixed $b$ the ratio tends to $\xi=\sqrt{(b+1/2)/(b+1)}$ as
+$P\to\infty$.
+\end{theorem}
+\begin{proof}
+The upper bound follows from~\eqref{eq:het}. The first lower bound
+uses~\eqref{eq:fixed} and Proposition~\ref{prop:floor}. In particular
+the matching row $p=P$ alone gives
+$\sqrt2\,A_k(P)\lambda_0/(\bar c_{2k}\sqrt P L(P))$ when available.
+
+To prove the other bound we start with an arbitrary factor-two
+approximant to the classical free KL infimum at $p=P$. Write $e^{-H}$
+for twice that infimum, so $H\gtrsim n$. Use the retained raw
+weights from~\eqref{eq:ball}. Keep their original values $a_i$,
+including any mass deficit in the discrepancy. We have yet to justify
+interpolation because the unknown rule need not satisfy~\eqref{eq:trace}.
+
+In the unit-noise coordinates of~\eqref{eq:change} write $w=|u_i|$.
+The retention test $|\xi|/(1-a/2)\le R$ is
+$w\le\ell^2R/(2\sqrt{T_p})$. At radius $s\le R$ in standardized
+observation space, along the ray of the center, the individual
+likelihood ratio satisfies
+\[
+ a_i T_p^k \exp\{s^2/2-(\sqrt{T_p}s-w)^2/2\}\le K .
+\]
+Here $a_i$ is the original probability on a surviving site, before any rescaling.
+Choose $s=\min(R,\sqrt{T_p}w/p)$. Completing the square yields
+\[
+ a_i e^{w^2/(2p)}
+ \le K T_p^{-k}
+ \exp\left\{\frac{T_p}{2p}(w-pR/\sqrt{T_p})_+^2\right\}
+ \le K T_p^{-k} e^{H/(4p)}.
+\]
+The last inequality uses $\ell^2-2p=1$. Thus $v_i e^{|y_i|^2/2}=(T_p/\ell)^k a_i
+e^{w^2/(2p)}$ in~\eqref{eq:change}. The weighted trace~\eqref{eq:trace-mehler} at
+any fixed $\theta\in(e^{-L(X)},1)$ is at most a constant times $m K e^{H/(4p)}$.
+Consequently
+\begin{align*}
+ \log F(\theta)&\le H/(2p)+O_\theta(\log(2+H)),\\
+ \log F(e^{-L(p)})&\le-H+O(\log(2+H)).
+\end{align*}
+Here $m=O(H^{2k})$, and the second line is~\eqref{eq:ball}. Interpolate
+as in Lemma~\ref{lem:transport} and let $\theta\uparrow1$ after
+the alphabet limit. The fraction of log accuracy retained is at least
+$\lambda_0-(1-\lambda_0)/(2p)$. When this is positive, normalize and
+repair at $X$ and apply~\eqref{eq:kernel}. Otherwise the inequality
+is automatic. Taking the two limits separately proves~\eqref{eq:ratios}.
+The large-power limit follows from Theorem~\ref{thm:joint} by the
+diagonal choice of alphabet sizes used in Section~\ref{sec:tilts}.
+\end{proof}
+
+Using all seven powers strengthens $11$ six-place ratio floors, all
+at $b=0$. At $P=0.1$ and $k=12$ the lower endpoint goes from
+$0.259991$ to $0.326364$. Here $X<0.5$ and contracting the rule at
+$0.5$ gives a better guarantee than interpolating the rule at $0.1$.
+Table~\ref{tab:ratio} shows the full comparison. Its last column is
+the multiplier for a particular construction, which need not be a
+bound for the optimum ratio.
+
+\subsection{Products of independent blocks}
+More generally, partition $k=\sum_i j_i$ into available mode counts, with repeated
+blocks allowed. Write
+\[
+ r=\left(\prod_i r_{j_i}(X)^{j_i}\right)^{1/k},\qquad
+ m_i=\left\lfloor m^{j_i/k}\left(r/r_{j_i}(X)\right)^{2j_i}\right\rfloor.
+\]
+Then $\prod_i m_i\le m$ and every $m_i$ tends to infinity. Use independent letters
+in each block with its own exact budget. Entropies of product states add, so the
+total gap is the sum of the block gaps. For each block,
+$r_{j_i}(X)m_i^{1/(2j_i)}=(r+o(1))m^{1/(2k)}$. Taking the sum of finitely many
+errors at those rates proves $R_k^{\rm bos}\ge r$. The same lower bound holds for
+the limsup. Using~\eqref{eq:fixed}, either matching ratio in~\eqref{eq:ratios} is
+at least $\sqrt2\,r/(\bar c_{2k}L(P))$.
+
+\begin{table}[tbp]
+\centering
+\caption{Independent blocks at $P=S=0.1$ and $b=0$. The product column bounds $R_k^{\rm bos}$ from below without a $\sqrt P$ factor. The final column gives a strict lower bound for the gain in the ratio guarantee.}\label{tab:blocks}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$ & $D$ & Block sizes & Product & Ratio & Gain over LP \\
+\midrule
+25 & 50 & $12 + 12 + 1$ & 14.4620905706 & 0.163258539030 & 0.0000000010090 \\
+26 & 52 & $12 + 12 + 2$ & 13.9901056675 & 0.152461737575 & 0.0000000006050 \\
+27 & 54 & $12 + 12 + 2 + 1$ & 13.3748750489 & 0.140885435755 & 0.0000000000506 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:blocks} gives three further product floors for
+$k=25,26,27$. We use $\bar c_D=c(D,U_D)$, with the unrounded root
+of the rational endpoint. The gain over the guarantee obtained with
+$c_D^{\LP}$ is at least
+\[
+ \frac{\sqrt2\,r}{L(P)}
+ \left(\frac{1}{c(D,U_D)}-\frac{1}{c(D,L_D)}\right)>0 .
+\]
+The LP lower endpoint serves to measure this improvement. By itself
+it would give no upper bound on the exponent.
+
+\subsection{Normalized gaps at fixed alphabet size}
+Write $(C_0,G_m)$ for either $(C_Q,G_m^{\q})$ or $(C_h,G_m^{\het})$.
+Dividing by $C_0$ preserves the fixed-power exponent. At a given $m$
+the choice of denominator matters. Put $r_m=\min(2k,m-1)$ and
+\[
+ B_m=C_h-\frac{r_m}{2}\log(1+2kP/r_m),
+\]
+taking the second term to be zero for $m=1$. For $m\ge2$ we have
+\begin{equation}\label{eq:binary-bounds}
+ \frac{\max\{B_m,C_0-\log m\}}{C_0}
+ \le\frac{G_m}{C_0}\le 1-\frac{I_2}{C_0},
+\end{equation}
+with
+\[
+ I_2=\begin{cases}
+ \log2-\log(1+e^{-kP})&\text{for heterodyne},\\
+ \log2-\log(1+e^{-kS/a_b})&\text{for quantum reception}.
+ \end{cases}
+\]
+For $m=1$ the normalized gap equals one.
+
+To see the lower bound, all centers lie in an affine subspace of
+dimension at most $r_m$. After whitening the heterodyne noise the
+centered covariance has trace at most $2kP$. Maximize the output
+entropy by a Gaussian and apply the arithmetic-geometric mean
+inequality to the active eigenvalues. This gives heterodyne information
+at most $C_h-B_m$. Now use~\eqref{eq:het} and the entropy bound
+$\log m$ on the label.
+
+For the other direction use two equiprobable antipodes of received
+amplitude $\sqrt{kS}$ in one real direction. The homodyne means are
+$\pm\sqrt{2kS}$ with variance $a_b$, and the corresponding heterodyne
+variance is $b+1$. For two such densities of common variance $u$,
+completion of the square gives affinity
+$\int\sqrt{f_+f_-}=e^{-kS/u}$. The entropy
+$h_2(x)=-x\log x-(1-x)\log(1-x)$ at posterior probability $x$ is
+at most $2\log(\sqrt x+\sqrt{1-x})$ by Jensen's inequality.
+Average and apply Jensen again to bound the conditional entropy by
+the log of one plus the affinity. This proves the claim, using that
+homodyne information is bounded above by Holevo information.
+
+\begin{theorem}[Q3, binary coherent optimum]\label{thm:binary}
+For every $k\ge1$, $S>0$, $b=0$, and $0<\eta\le1$, equiprobable
+antipodes maximize binary coherent Holevo information. In particular
+\begin{equation}\label{eq:binary}
+ \frac{G_2^{\q}}{C_Q}=1-\frac{h_2((1+e^{-2kS})/2)}{k g(S)} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+For probabilities $p,1-p$ put $x=p(1-p)$. Subtracting the mean gives
+$x\|\beta_1-\beta_2\|^2\le kS$. The two columns of the operator
+$T_2$ are $\sqrt p\,|\beta_1\rangle$ and
+$\sqrt{1-p}\,|\beta_2\rangle$. The nonzero spectra of $T_2T_2^*$
+and $T_2^*T_2$ coincide. Pad the spectrum by zero if necessary.
+For $x>0$ the determinant of the Gram matrix satisfies
+\[
+ x(1-e^{-\|\beta_1-\beta_2\|^2})
+ \le x(1-e^{-kS/x})\le (1-e^{-4kS})/4 .
+\]
+Indeed $x(1-e^{-c/x})$ increases for $c>0$ since $e^u>1+u$ for
+$u>0$, and $x\le1/4$. Entropy increases with the determinant at
+trace one. Equal antipodes attain both bounds, and $x=0$ gives no
+information. At the optimum the squared overlap is $e^{-4kS}$.
+The overlap amplitude is its square root, exactly $e^{-2kS}$, so the
+two eigenvalues are $(1\pm e^{-2kS})/2$. This proves the factor of
+two in~\eqref{eq:binary}, including under pure attenuation.
+\end{proof}
+
+At six decimal places~\eqref{eq:binary} tightens $14$ binary intervals
+in Tables~\ref{tab:gap1} and~\ref{tab:gap2}. All intervals are rounded
+outward, with the lower endpoint rounded down and the upper endpoint
+rounded up after enclosing the analytic expression. The count compares
+printed lower endpoints with the outward lower bounds from
+\eqref{eq:binary-bounds}, including exact decimal boundaries. For
+$k=1$ and $S=0.1$ the normalized gap lies in $[0.092796,0.092797]$.
+
+\subsection{Two letters sharing a squeeze}
+In one identity mode allow two displacements of one common squeezed
+vacuum. Subtracting the displacement mean gives
+$x|\alpha_1-\alpha_2|^2\le S-h$. Undo the squeeze and align the
+difference with the narrow quadrature to minimize the squared overlap.
+It is then $\exp[-y(S-h)/x]$ at full power, where $y=e^{2r}$.
+The same determinant argument gives equal antipodes, and
+\[
+ 4y(S-h)=4S(S+1)-(y-1-2S)^2.
+\]
+The critical squeeze $r_c$ maximizes this exponent. Within this
+family the optimal information is therefore
+$h_2((1+e^{-2S(S+1)})/2)$. It exceeds the coherent value for every
+$S>0$. The common-squeeze restriction matters. At $S=1/2$ this value
+is in $[0.668042856796,0.668042856799]$ nats, while equiprobable
+number states $|0\rangle,|1\rangle$ give $\log2$.
+
+\section{Verification Scope}\label{sec:verification}
+
+The accompanying mathematical record for Paper F v5 (T195) separates
+three kinds of verification. We describe them explicitly because they
+answer different questions.
+
+\subsection{Analytic arguments}
+The entropy comparisons, energy repairs, passage to stationary sampling,
+two-tilt estimate, and the Gaussian and number-state reductions are
+arguments in this paper. The Gaussian optimizer theorem~\cite{GHGP}
+is used for the unrestricted capacity interpretation and the bound for
+arbitrary letters in a common photon cutoff. The coherent benchmark
+itself follows from~\eqref{eq:gap-id}. The sharp values in dimensions
+$2,8,24$ use the external Fourier theorems cited in
+Section~\ref{sec:mode}. The effective high-dimensional inequality,
+the marked spatial bounds, and the raw error estimates for the
+specified classical constructions are inputs from Papers A, B, and D,
+respectively. The proofs of the channel transfers specify exactly
+which inequalities are needed.
+
+\subsection{Lean}
+The separate \texttt{PaperFLean/} collection consists of four curated
+Lean~4.24.0 modules, including \texttt{BosonicStealthCore.lean} and
+\texttt{BosonicPruningV5.lean}. The scope is selected algebraic,
+scaling, and pruning calculations. Examples in the core include the
+comparison of the two energy multipliers, the expression for $v$,
+the identity $v(2S+v)=B(1+2b-b^2/B)$, the Mehler parameter relation
+and the pure-loss rate ratio. The analytic operator estimates, limiting
+arguments and external geometric theorems are outside this
+formalization. The Python calculation does not run Lean.
+
+\subsection{Numerical replay}
+The supplied \texttt{replay.py} is a stand-alone Python standard-library
+calculation. Run \texttt{python3 -B replay.py} with assertions enabled
+and compare its output with \texttt{receipt.txt}. The recorded run
+used Python~3.14.4, exited successfully, and had empty standard error.
+The program checks its own syntax tree, guards true division and
+powers, and uses integers, exact rationals, and outward dyadic
+intervals. The quantum and construction calculations use grid
+$2^{-256}$, the occupation sums $2^{-160}$ after integer recursion,
+and the effective comparison $2^{-192}$. Its final record reports
+$160/160$ mutations rejected. These tests include changes to the raw
+variance product, Gaussian precision, mixed trace, band endpoints and
+spatial bounds. A mutation counts only if the prescribed check fails.
+
+For example, the two-tilt test reconstructs the number entries of five
+four-letter mixtures at cutoffs $96$ and $144$. In one mode, with
+$H_i=V_{ii}+1/2$, $r=1/H_1$, $s=1/H_2$ and
+$D_z=(rz_1+\mathrm i sz_2)/\sqrt2$, the coherent generating function is
+\[
+ \sum_{i,j\ge0}\frac{(R_z)_{ij}u^iv^j}{\sqrt{i!j!}}
+ =(R_z)_{00}\exp\left(
+ \frac{s-r}{4}(u^2+v^2)+
+ \left(1-\frac{r+s}{2}\right)uv+D_z u+\overline{D_z}v\right).
+\]
+It follows by substituting $u=\bar\alpha$, $v=\alpha$ in the Husimi
+density and comparing coefficients. Differentiating gives a recurrence
+over Gaussian integers after clearing denominators. Positivity gives
+$|\tau_{ij}|^2\le\tau_{ii}\tau_{jj}$, so the omitted part at cutoff $l$
+is at most
+\[
+ d_x(\tau)d_y(\tau)
+ -\left(\sum_{i<l}x^i\tau_{ii}\right)
+  \left(\sum_{j<l}y^j\tau_{jj}\right),
+ \qquad d_s(\tau)=\sum_z p'_z d_s(z).
+\]
+The replay bounds this error by $10^{-11}$ and separates the mixed
+trace, the required sum, and the upper estimate~\eqref{eq:cs}. For the
+single coherent example at $B=100$ the enclosures are
+\begin{align*}
+ S_{xy}&\in[7.340174734152469,7.340174734152472],\\
+ \tr(A_x(\tau)A_y(\tau))&\in[2.711528294972329,2.711528294972332].
+\end{align*}
+
+The construction calculation checks both Laguerre signs at seven
+degrees through $239$, together with $7$ planar, $42$ direct lattice,
+and $28$ spherical floors. All $77$ improve the earlier comparison
+values. The mode table of constructions uses $42$ finite classical
+entries and the six noise levels give $252$ transported quantum entries.
+The degree-$599$ certificate belongs to Paper D v7.1 as explained in
+the remark in Section~\ref{sec:mode}. The effective calculation checks
+the Mellin and contour inequalities, all $39$ bands and the eight
+conversions to modes.
+
+For the $24$ strict even rows and nine odd rows, the replay checks the
+origin and radial tails, endpoint rounding, and the independent LP
+lower calculations, including compact intervals and both infinite
+tails. For the $17$ comparisons of Paper B v3.9 it also checks $182$
+level counts covering $46{,}295{,}348$ reported nodes and selected
+spatial inequalities. The compact radial, all-mark, and triangle
+covers are inputs from Paper B. The native searches are outside this
+replay. Digests and counts check the transcription of those results.
+They cannot establish coverage. The same dependency applies to
+\eqref{eq:three}, the second row of Table~\ref{tab:ellipsoid} and all
+efficiency entries using marked endpoints.
+
+\subsection{Remaining questions}
+Even in one mode, the two classical powers $P$ and $X$ leave a gap in
+the fixed-power problem. It would be useful to know whether the
+limiting exponent exists and how much of this interval can be removed
+without taking a high-power limit. On the identity channel, for
+$k>1$ the best common squeeze still has a possible factor $(k!)^{1/k}$
+between its two bounds on scale $m^{1/k}$. On a noisy channel the
+number-state obstruction leaves open the role of general
+superpositions in growing photon subspaces.
+
+\appendix
+\section{From a marked inequality to a density bound}\label{app:marks}
+
+We record the reduction used for the $17$ comparisons in Paper B
+v3.9~\cite{SchwartzB}. It explains why marks and triangle tests enter
+the channel bounds, although the ordinary LP lower proof in
+Section~\ref{sec:mode} uses only a measure on distances. Notation in
+this appendix is local, with $d$ the real dimension.
+
+\subsection{Rooting at a site}
+Use the Fourier phase $-2\pi i x\cdot\xi$. Write $\omega_d$ for unit ball volume
+and $V=\omega_d/2^d$. Consider a stationary positive marked point process on $\R
+^d$, aggregating coincident sites before counting. Assume locally finite support
+with intensity $0<\rho<\infty$, mass intensity $0<I<\infty$, and finite second
+moments of mass on compact sets. Assume zero centered diffraction throughout the
+open ball of radius $R_{\rm gap}>0$, including frequency zero. Thus the uncentered
+spectrum in that ball is $I^2\delta_0$. Spectral mass on the boundary is allowed.
+
+Scale positions by $R_{\rm gap}$ and marks by $V R_{\rm gap}^d/I$. Denote the new
+marks by $w_x$. The new gap is one, site intensity is $\lambda=\rho/R_{\rm gap}^d$,
+and mass intensity is $V$. The score and the site and mass Palm expectations
+satisfy
+\[
+ W=V/\lambda=\omega_d(R_{\rm gap}/2)^d/\rho=\E ^0 w_0,\qquad
+ \E ^*X=\E ^0(w_0X)/W
+\]
+by Campbell's formula. The proof needs no isotropy, common mark, separation,
+ergodicity or attainment.
+
+In coordinates based at the root set
+\[
+ \Gamma=\E ^*\sum_x w_x\delta_x,\qquad a_*=\Gamma\{0\}=\E ^*w_0 .
+\]
+Campbell's formula identifies the autocorrelation per volume as $V\Gamma$.
+Covariance positivity and the gap give $\widehat\Gamma=V\delta_0+\Sigma$ with
+$\Sigma\ge0$ supported on $|\xi|\ge1$.
+
+Write $\mathcal D,\mathcal T$ for integration of translation-invariant tests on
+ordered pairs and triples of distinct sites. Weight by the product of the marks,
+per volume, divided by $V$. Equivalently, take the mass Palm expectation with one
+factor of the mark per other site. Permutations preserve each integral. For
+nonnegative tests restrict the original root to a half-open unit cube, partition
+the new root by integer translates of this cube, translate back by stationarity and
+sum. Extend by absolute integrability to signed tests.
+
+For a real radial Schwartz function $F$ satisfying $F(\xi)\le0$ for $|\xi|\ge1$,
+set $H=\widehat F$. Evenness and the spectral identity give
+\begin{equation}
+ a_* H(0)+\mathcal D[H]=VF(0)+\Sigma[F]\le VF(0). \label{eq:palm}
+\end{equation}
+
+\subsection{Sampling at arbitrary centers}
+Let $\nu$ be uniform probability on the ball of radius $1/2$, let
+$K(t)=\widehat\nu(t)$ in radial notation, and put
+\[
+ J(y)=K(\sqrt y)^2={}_0F_1(1+d/2;-\pi^2y/4)^2 .
+\]
+The series follows by integrating the powers of one coordinate. Almost surely, for
+every $f\in L^2(\nu)$ and every center $z$ simultaneously,
+\begin{equation}
+ \sum_x w_x|\widehat{f\nu}(x-z)|^2=\int |f|^2\,d\nu,\quad
+ \sum_x w_xJ(\beta^2|x-z|^2)=\beta^{-d}\quad(0<\beta\le1). \label{eq:ballsamp}
+\end{equation}
+For smooth data compactly supported in the interior, the Fourier support of the
+squared transform lies strictly inside the gap, so the corresponding mass statistic
+has zero variance. Its expectation is the right side by Plancherel and the
+intensity $V$. Take one full event on a countable dense rational complex linear
+family at $z=0$. The weighted evaluation map extends isometrically to the completed
+space. Each coordinate agrees with Fourier evaluation by Cauchy--Schwarz and
+positivity of its mark. Modulation now gives every center on this event.
+Smaller-ball indicators divided by their volume fraction give the second identity,
+including $\beta=1$. The simultaneous property is translation invariant and passes
+to both Palm laws by Campbell's formula.
+
+Taking $z$ at a site and $\beta=1$ gives $0<w_x\le1$. Since $J\ge1/2$ near zero,
+the mass of all translates of a fixed small ball is bounded by two. Finite
+coverings imply polynomial growth. This controls compact products of local mass and
+Schwartz pair sums.
+
+\subsection{Accounting for the marks}
+Use a nonnegative Borel radial kernel $\mathcal B$ with $\sum_x w_x\mathcal
+B(|x-z|)\le1$ and require $\kappa=\mathcal B(0)<1$. Convex sums of $\beta^d
+J(\beta^2 t^2)$ with total coefficient at most one give the sum bound, as do sums
+of squared transforms in~\eqref{eq:ballsamp} with total squared norm at most one,
+allowing rotational averaging by Tonelli. These examples still need the strict
+origin test. A constant unit function on the full ball gives $\kappa=1$ and fails
+it.
+
+For example use the norm-one multiple of $1_{|\xi|\le\alpha/2}+\tau$ on the half
+ball. With $\omega=\alpha^d$, $0<\alpha<1$ and $\tau\ge0$,
+\[
+ \mathcal B(t)=\frac{[\omega K(\alpha t)+\tau K(t)]^2}{N_\alpha},
+ \qquad N_\alpha=\omega(1+2\tau)+\tau^2 .
+\]
+Indeed $N_\alpha-(\omega+\tau)^2=\omega(1-\omega)>0$. With $w$ the second mark and
+$t$ the distance, reversal gives for nonnegative Borel $\phi$
+\[
+ \mathcal D\left[\mathcal B(t)\frac{\phi(w)}{1-\kappa w}\right]\le\E ^*\phi(w_0).
+\]
+Removing the root from the sum leaves at most $1-\kappa w_0$, with equality for
+this taper. In particular, for $0<u\le1$,
+\[
+ Q_u=\E ^*[(w_0-u)^2/w_0]=a_*-2u+u^2/W
+\]
+is finite since $\E ^*(1/w_0)=1/W$.
+
+\subsection{A test oriented by a pair}
+For a pair at distance $t>0$ choose transverse and axial frequency scales
+$\beta_\perp,\beta_\parallel\in(0,1]$ measurably from a finite menu depending on
+$t$. Let $A$ be the symmetric map with these eigenvalues perpendicular and parallel
+to the pair axis. Its image of the half ball is contained in the half ball. The
+normalized indicator of this image in~\eqref{eq:ballsamp} has squared transform
+$\det(A)J(|Ax|^2)$. Simultaneous sampling permits the pair-dependent orientation.
+
+For a third site at distances $r,s$ from the endpoints define
+\[
+ \begin{gathered}z_t=\frac{r^2+s^2-t^2}{2rs},\\
+ Y_t=\beta_\perp^2\left(\frac{r^2+s^2}{2}-\frac{t^2}{4}\right)
+      +(\beta_\parallel^2-\beta_\perp^2)\frac{(r^2-s^2)^2}{4t^2}.\end{gathered}
+\]
+Here $z_t$ is the cosine at the third vertex. The two squared distances in $Y_t$
+are the squared distance to the midpoint and its squared axial projection.
+Consequently summing $w_xJ(Y_t)$ over all sites, including both endpoints, gives
+\[
+ A_t=(\beta_\perp^{d-1}\beta_\parallel)^{-1},\qquad
+ J_t=J(\beta_\parallel^2 t^2/4)
+\]
+where $J_t$ is the value at either endpoint before weighting. Only $Y_t$ is used at
+the endpoints. These expressions include aligned triples.
+
+\subsection{Sufficient inequalities}
+Fix $0<u\le1$.
+For each degree $0\le\ell\le m_0$ let $f_\ell$ be a bounded compactly supported
+Borel radial vector profile in a finite-dimensional real inner product space. Use
+the normalized zonal polynomials $P_{\ell,d}$ with $P_{\ell,d}(1)=1$. Define
+\[
+ \mathcal K_t=\sum_{\ell=0}^{m_0}\langle f_\ell(r),f_\ell(s)\rangle P_{\ell,d}(z_t),
+ \qquad D_f(t)=\sum_{\ell=0}^{m_0}\|f_\ell(t)\|^2 .
+\]
+Let $L(w)$ be a bounded Borel center in the degree-zero space. Put
+\[
+ R_0=\|L(u)\|^2,\quad M=H(0)-2D_1,\quad
+ s_0=u(H(0)-R_0)-VF(0).
+\]
+Require $M>0$ and $uM+s_0>0$. Choose $D_1$ and a bounded Borel $E(w)\ge0$
+satisfying, for every $0<w\le1$,
+\begin{equation}
+ u(\|L(w)\|^2-R_0)-2D_1(w-u)
+ \le (M-E(w))(w-u)^2/w. \label{eq:mark-center}
+\end{equation}
+This requirement applies to nonlinear choices as well. Let $\mu(t)$ be a bounded,
+compactly supported, nonnegative Borel multiplier. Require the cyclic inequality
+\begin{equation}
+ \sum_{\rm cyc}\left[\mu(t)J(Y_t)-\mathcal K_t\right]\ge0 \label{eq:triangle}
+\end{equation}
+on every positive triple of lengths satisfying the weak triangle inequalities, with
+scales chosen anew for each opposite side. For all $t>0$ and $0<w\le1$ require
+\begin{equation}
+ \begin{aligned} &H(t)+2\langle L(w),f_0(t)\rangle-\frac{w}{u}D_f(t)
+ -\mu(t)\left(\frac{A_t}{u}-2\frac wu J_t\right)
+ \\ &\qquad + E(w)\mathcal B(t)\frac{(w-u)^2}{w(1-\kappa w)}\ge0.
+\end{aligned}\label{eq:mark-all}
+\end{equation}
+
+\begin{proposition}\label{prop:marks}
+Under these hypotheses,
+\[
+ W_d\le\frac{u^2M}{uM+s_0}.
+\]
+\end{proposition}
+\begin{proof}
+Sum the kernel over ordered neighbors at a root, initially allowing
+a repeated neighbor. By the spherical addition formula, $P_{\ell,d}$ is the inner
+product of the degree-$\ell$ harmonic evaluation vectors normalized to unit norm.
+Tensoring with the profiles expresses the double sum as a sum of squared norms.
+Degree zero contributes $\|\sum_y w_y f_0(|y|)\|^2$ over nonroot neighbors. Use the
+nonnegative square
+\[
+ \left\|\sum_y w_y f_0(|y|)-u L(w_0)\right\|^2\ge 0 .
+\]
+Expanding gives a lower bound for the degree-zero term with linear coefficient
+$+2u$ and constant $-u^2\|L(w_0)\|^2$. Discard the remaining nonnegative squares. A
+repeated neighbor has cosine one and contributes its mark twice. Removing it and
+reversing the linear pair term yields
+\[
+ \mathcal T[\mathcal K_t]\ge
+ \mathcal D[2u\langle L(w),f_0(t)\rangle-wD_f(t)]-u^2\E ^*\|L(w_0)\|^2 .
+\]
+By permutation symmetry all three cyclic integrals agree.
+Equation~\eqref{eq:triangle} and sampling at the midpoint therefore give
+\[
+ \mathcal T[\mathcal K_t]\le \mathcal D[\mu(t)(A_t-2wJ_t)] .
+\]
+The two endpoint contributions combine by reversal. Tonelli and the pair identity
+handle arbitrarily distant third sites in this nonnegative midpoint sum. Compact
+support and the mass bound control the other profile sums.
+
+Integrating~\eqref{eq:mark-all}, using the two comparisons, charging mark
+deviations by reversal and applying~\eqref{eq:mark-center} gives
+\[
+ \begin{aligned}\mathcal D[H]&\ge -u\E ^*\|L(w_0)\|^2-
+ \E ^*[E(w_0)(w_0-u)^2/w_0]
+ \\ &\ge -uR_0-2D_1(a_*-u)-M Q_u .\end{aligned}
+\]
+In~\eqref{eq:palm} the coefficient of $a_*$ cancels. What remains is
+\[
+ VF(0)\ge u(H(0)-R_0)+M(u-u^2/W),
+ \qquad uM+s_0\le u^2M/W.
+\]
+The positivity hypotheses justify division. The constants apply to
+every law, so we may take the supremum.
+\end{proof}
+
+For the tabulated arrays, inner products of polynomial profile
+vectors are specified by positive semidefinite Gram matrices. The
+compact inequalities~\eqref{eq:triangle} and~\eqref{eq:mark-all}
+are where the spatial covers in Section~\ref{sec:verification} enter.
+The origin calculation uses a lower enclosure for $s_0$ in the
+denominator. Rounding the resulting upper bound strictly upward gives
+$U_D$. In particular one obtains
+\[
+ W_3<0.75899727375,\qquad
+ W_4<0.63901409178,\qquad W_6<0.41337513143 .
+\]
+
+\section{Numerical comparisons at fixed power}\label{app:tables}
+
+The columns indexed by $k$ in Tables~\ref{tab:quantum}--\ref{tab:gap2}
+count full complex modes. Read the power column as $P=S/(1+b)$.
+In particular a change of $b$ at fixed $P$ also changes the
+received signal energy. Table~\ref{tab:quantum} uses the matching
+classical construction. Table~\ref{tab:ratio} permits transport
+from any of the seven powers. It uses $C_{239}$ in the plane, the
+sharp constants at $D=8,24$, and $c(D,U_D)$ elsewhere.
+Tables~\ref{tab:gap1} and~\ref{tab:gap2} concern $m=2$, with no
+alphabet limit. Table~\ref{tab:bench} gives the continuous capacity
+comparison independently of $k$.
+
+\begin{table}[p]
+\centering
+\caption{Lower bounds for $\sqrt P R_k^{\rm bos}$ at $S=(1+b)P$ from the matching row of Table~\ref{tab:class}. Each entry uses only the six printed places of the classical floor and rounds down.}\label{tab:quantum}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.01}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$P$ & $b$ & $1$ & $2$ & $4$ & $6$ & $8$ & $12$ \\
+\midrule
+0.1 & 0 & 1.313641 & 1.557166 & 1.966540 & 2.294185 & 2.722488 & 3.837596 \\
+0.1 & 0.5 & 1.841914 & 2.183371 & 2.757371 & 3.216777 & 3.817319 & 5.380860 \\
+0.1 & 1 & 1.957342 & 2.320198 & 2.930169 & 3.418365 & 4.056542 & 5.718067 \\
+0.1 & 2 & 2.044091 & 2.423028 & 3.060033 & 3.569866 & 4.236327 & 5.971489 \\
+0.1 & 5 & 2.113613 & 2.505438 & 3.164108 & 3.691281 & 4.380408 & 6.174585 \\
+0.1 & 10 & 2.141175 & 2.538110 & 3.205369 & 3.739417 & 4.437531 & 6.255105 \\
+\addlinespace[3pt]
+0.5 & 0 & 1.877220 & 2.315177 & 3.204027 & 4.004198 & 4.969038 & 7.004312 \\
+0.5 & 0.5 & 2.364321 & 2.915919 & 4.035407 & 5.043206 & 6.258402 & 8.821789 \\
+0.5 & 1 & 2.529487 & 3.119619 & 4.317312 & 5.395514 & 6.695601 & 9.438061 \\
+0.5 & 2 & 2.666767 & 3.288926 & 4.551621 & 5.688338 & 7.058984 & 9.950282 \\
+0.5 & 5 & 2.784252 & 3.433820 & 4.752143 & 5.938939 & 7.369968 & 10.388643 \\
+0.5 & 10 & 2.832537 & 3.493370 & 4.834554 & 6.041932 & 7.497778 & 10.568803 \\
+\addlinespace[3pt]
+1 & 0 & 2.087083 & 2.611357 & 3.765185 & 4.705499 & 5.839323 & 8.231059 \\
+1 & 0.5 & 2.540730 & 3.178959 & 4.583583 & 5.728283 & 7.108554 & 10.020156 \\
+1 & 1 & 2.714227 & 3.396038 & 4.896579 & 6.119445 & 7.593970 & 10.704394 \\
+1 & 2 & 2.865114 & 3.584828 & 5.168784 & 6.459632 & 8.016126 & 11.299462 \\
+1 & 5 & 2.998682 & 3.751949 & 5.409748 & 6.760773 & 8.389830 & 11.826231 \\
+1 & 10 & 3.054690 & 3.822025 & 5.510788 & 6.887046 & 8.546530 & 12.047114 \\
+\addlinespace[3pt]
+10 & 0 & 2.471552 & 3.161615 & 4.615632 & 5.768335 & 7.158257 & 10.090217 \\
+10 & 0.5 & 2.873140 & 3.675327 & 5.365599 & 6.705598 & 8.321360 & 11.729717 \\
+10 & 1 & 3.051343 & 3.903285 & 5.698394 & 7.121504 & 8.837483 & 12.457238 \\
+10 & 2 & 3.217955 & 4.116415 & 6.009542 & 7.510359 & 9.320035 & 13.137439 \\
+10 & 5 & 3.374735 & 4.316968 & 6.302329 & 7.876266 & 9.774110 & 13.777500 \\
+10 & 10 & 3.443125 & 4.404453 & 6.430048 & 8.035882 & 9.972186 & 14.056706 \\
+\addlinespace[3pt]
+100 & 0 & 2.570251 & 3.278267 & 4.734418 & 6.150816 & 7.860516 & 11.505613 \\
+100 & 0.5 & 2.969925 & 3.788037 & 5.470620 & 7.107268 & 9.082826 & 13.294735 \\
+100 & 1 & 3.150515 & 4.018374 & 5.803268 & 7.539435 & 9.635119 & 14.103139 \\
+100 & 2 & 3.321116 & 4.235970 & 6.117517 & 7.947698 & 10.156864 & 14.866828 \\
+100 & 5 & 3.483197 & 4.442699 & 6.416071 & 8.335571 & 10.652551 & 15.592377 \\
+100 & 10 & 3.554372 & 4.533479 & 6.547174 & 8.505896 & 10.870221 & 15.910985 \\
+\addlinespace[3pt]
+1000 & 0 & 2.619224 & 3.295060 & 5.458153 & 7.206256 & 9.245142 & 13.548928 \\
+1000 & 0.5 & 3.024630 & 3.805072 & 6.302969 & 8.321645 & 10.676112 & 15.646040 \\
+1000 & 1 & 3.208149 & 4.035945 & 6.685401 & 8.826560 & 11.323884 & 16.595362 \\
+1000 & 2 & 3.381705 & 4.254283 & 7.047071 & 9.304063 & 11.936488 & 17.493145 \\
+1000 & 5 & 3.546760 & 4.461927 & 7.391027 & 9.758178 & 12.519088 & 18.346956 \\
+1000 & 10 & 3.619292 & 4.553174 & 7.542174 & 9.957735 & 12.775105 & 18.722154 \\
+\addlinespace[3pt]
+$10^6$ & 0 & 2.688841 & 3.811373 & 6.196340 & 8.071011 & 10.265141 & 14.888091 \\
+$10^6$ & 0.5 & 3.104807 & 4.400994 & 7.154918 & 9.319602 & 11.853165 & 17.191288 \\
+$10^6$ & 1 & 3.293145 & 4.667960 & 7.588937 & 9.884930 & 12.572180 & 18.234115 \\
+$10^6$ & 2 & 3.471280 & 4.920461 & 7.999442 & 10.419632 & 13.252242 & 19.220445 \\
+$10^6$ & 5 & 3.640709 & 5.160624 & 8.389885 & 10.928202 & 13.899068 & 20.158573 \\
+$10^6$ & 10 & 3.715169 & 5.266169 & 8.561475 & 11.151706 & 14.183332 & 20.570856 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering
+\caption{Lower endpoints in~\eqref{eq:ratios} after using all seven powers. The common upper endpoint is $1$. Bold entries give the $11$ improvements. The last column shows $L(X)/L(P)$ rounded down for comparison.}\label{tab:ratio}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.01}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$P$ & $b$ & $1$ & $2$ & $4$ & $6$ & $8$ & $12$ & $\lambda_0$ \\
+\midrule
+0.1 & 0 & 0.499273 & \textbf{0.411859} & \textbf{0.355686} & \textbf{0.327867} & \textbf{0.323783} & \textbf{0.326364} & 0.604910 \\
+0.1 & 0.5 & 0.700053 & 0.564746 & 0.445069 & 0.382970 & 0.361661 & 0.364544 & 0.848171 \\
+0.1 & 1 & 0.743924 & 0.600137 & 0.472961 & 0.407948 & 0.407948 & 0.407948 & 0.901324 \\
+0.1 & 2 & 0.776894 & 0.647626 & 0.647626 & 0.647626 & 0.647626 & 0.647626 & 0.941271 \\
+0.1 & 5 & 0.839707 & 0.839707 & 0.839707 & 0.839707 & 0.839707 & 0.839707 & 0.973284 \\
+0.1 & 10 & 0.915860 & 0.915860 & 0.915860 & 0.915860 & 0.915860 & 0.915860 & 0.985976 \\
+\addlinespace[3pt]
+0.5 & 0 & \textbf{0.571651} & \textbf{0.486768} & \textbf{0.437974} & \textbf{0.403719} & \textbf{0.398690} & \textbf{0.401869} & 0.650244 \\
+0.5 & 0.5 & 0.704217 & 0.637938 & 0.637938 & 0.637938 & 0.637938 & 0.637938 & 0.818969 \\
+0.5 & 1 & 0.753412 & 0.752361 & 0.752361 & 0.752361 & 0.752361 & 0.752361 & 0.876180 \\
+0.5 & 2 & 0.847465 & 0.847465 & 0.847465 & 0.847465 & 0.847465 & 0.847465 & 0.923732 \\
+0.5 & 5 & 0.928855 & 0.928855 & 0.928855 & 0.928855 & 0.928855 & 0.928855 & 0.964427 \\
+0.5 & 10 & 0.962305 & 0.962305 & 0.962305 & 0.962305 & 0.962305 & 0.962305 & 0.981152 \\
+\addlinespace[3pt]
+1 & 0 & 0.588360 & 0.503874 & 0.503874 & 0.503874 & 0.503874 & 0.503874 & 0.669249 \\
+1 & 0.5 & 0.722075 & 0.722075 & 0.722075 & 0.722075 & 0.722075 & 0.722075 & 0.814717 \\
+1 & 1 & 0.805526 & 0.805526 & 0.805526 & 0.805526 & 0.805526 & 0.805526 & 0.870351 \\
+1 & 2 & 0.878102 & 0.878102 & 0.878102 & 0.878102 & 0.878102 & 0.878102 & 0.918734 \\
+1 & 5 & 0.942347 & 0.942347 & 0.942347 & 0.942347 & 0.942347 & 0.942347 & 0.961565 \\
+1 & 10 & 0.969287 & 0.969287 & 0.969287 & 0.969287 & 0.969287 & 0.969287 & 0.979524 \\
+\addlinespace[3pt]
+10 & 0 & 0.686617 & 0.686617 & 0.686617 & 0.686617 & 0.686617 & 0.686617 & 0.701540 \\
+10 & 0.5 & 0.806306 & 0.806306 & 0.806306 & 0.806306 & 0.806306 & 0.806306 & 0.815530 \\
+10 & 1 & 0.859417 & 0.859417 & 0.859417 & 0.859417 & 0.859417 & 0.859417 & 0.866112 \\
+10 & 2 & 0.909074 & 0.909074 & 0.909074 & 0.909074 & 0.909074 & 0.909074 & 0.913404 \\
+10 & 5 & 0.955801 & 0.955801 & 0.955801 & 0.955801 & 0.955801 & 0.955801 & 0.957905 \\
+10 & 10 & 0.976184 & 0.976184 & 0.976184 & 0.976184 & 0.976184 & 0.976184 & 0.977318 \\
+\addlinespace[3pt]
+100 & 0 & 0.705053 & 0.705053 & 0.705053 & 0.705053 & 0.705053 & 0.705053 & 0.706520 \\
+100 & 0.5 & 0.815466 & 0.815466 & 0.815466 & 0.815466 & 0.815466 & 0.815466 & 0.816384 \\
+100 & 1 & 0.865356 & 0.865356 & 0.865356 & 0.865356 & 0.865356 & 0.865356 & 0.866026 \\
+100 & 2 & 0.912486 & 0.912486 & 0.912486 & 0.912486 & 0.912486 & 0.912486 & 0.912921 \\
+100 & 5 & 0.957262 & 0.957262 & 0.957262 & 0.957262 & 0.957262 & 0.957262 & 0.957475 \\
+100 & 10 & 0.976925 & 0.976925 & 0.976925 & 0.976925 & 0.976925 & 0.976925 & 0.977040 \\
+\addlinespace[3pt]
+1000 & 0 & 0.706901 & 0.706901 & 0.706901 & 0.706901 & 0.706901 & 0.706901 & 0.707047 \\
+1000 & 0.5 & 0.816393 & 0.816393 & 0.816393 & 0.816393 & 0.816393 & 0.816393 & 0.816485 \\
+1000 & 1 & 0.865958 & 0.865958 & 0.865958 & 0.865958 & 0.865958 & 0.865958 & 0.866025 \\
+1000 & 2 & 0.912832 & 0.912832 & 0.912832 & 0.912832 & 0.912832 & 0.912832 & 0.912876 \\
+1000 & 5 & 0.957410 & 0.957410 & 0.957410 & 0.957410 & 0.957410 & 0.957410 & 0.957431 \\
+1000 & 10 & 0.977000 & 0.977000 & 0.977000 & 0.977000 & 0.977000 & 0.977000 & 0.977011 \\
+\addlinespace[3pt]
+$10^6$ & 0 & 0.707106 & 0.707106 & 0.707106 & 0.707106 & 0.707106 & 0.707106 & 0.707106 \\
+$10^6$ & 0.5 & 0.816496 & 0.816496 & 0.816496 & 0.816496 & 0.816496 & 0.816496 & 0.816496 \\
+$10^6$ & 1 & 0.866025 & 0.866025 & 0.866025 & 0.866025 & 0.866025 & 0.866025 & 0.866025 \\
+$10^6$ & 2 & 0.912870 & 0.912870 & 0.912870 & 0.912870 & 0.912870 & 0.912870 & 0.912870 \\
+$10^6$ & 5 & 0.957427 & 0.957427 & 0.957427 & 0.957427 & 0.957427 & 0.957427 & 0.957427 \\
+$10^6$ & 10 & 0.977008 & 0.977008 & 0.977008 & 0.977008 & 0.977008 & 0.977008 & 0.977008 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering
+\caption{Outward intervals for the normalized binary loss. Rows labeled het use $G_2^{\het}/C_h$. The others use $G_2^{\q}/C_Q$ at the indicated $b$. Bold intervals are tightened by~\eqref{eq:binary}.}\label{tab:gap1}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{.98}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$P$ & $b$ & $k=1$ & $k=2$ & $k=4$ \\
+\midrule
+0.1 & het & [0.043535,0.488507] & [0.117428,0.501584] & [0.229113,0.527512] \\
+0.1 & 0 & \textbf{[0.092796,0.092797]} & \textbf{[0.332125,0.332126]} & \textbf{[0.560956,0.560957]} \\
+0.1 & 0.5 & [0.027385,0.523551] & [0.073867,0.541992] & [0.144121,0.578168] \\
+0.1 & 1 & [0.032035,0.502447] & [0.086408,0.519515] & [0.168590,0.553131] \\
+0.1 & 2 & [0.036172,0.492628] & [0.097568,0.508254] & [0.190364,0.539119] \\
+0.1 & 5 & [0.039975,0.488836] & [0.107824,0.503118] & [0.210375,0.531389] \\
+0.1 & 10 & [0.041619,0.488359] & [0.112260,0.502076] & [0.219029,0.529249] \\
+\addlinespace[3pt]
+0.5 & het & [0.145244,0.459707] & [0.322622,0.531544] & [0.572622,0.650883] \\
+0.5 & 0 & \textbf{[0.346582,0.346583]} & \textbf{[0.641819,0.641820]} & \textbf{[0.818548,0.818549]} \\
+0.5 & 0.5 & [0.099665,0.481672] & [0.413474,0.583906] & [0.706737,0.727294] \\
+0.5 & 1 & [0.112549,0.467219] & [0.337649,0.561218] & [0.668824,0.700921] \\
+0.5 & 2 & [0.124208,0.460789] & [0.275895,0.546686] & [0.634520,0.680308] \\
+0.5 & 5 & [0.135034,0.458892] & [0.299943,0.537361] & [0.602664,0.663950] \\
+0.5 & 10 & [0.139742,0.459001] & [0.310401,0.534357] & [0.588811,0.657649] \\
+\addlinespace[3pt]
+1 & het & [0.207518,0.451942] & [0.499999,0.591560] & [0.749999,0.756547] \\
+1 & 0 & \textbf{[0.506626,0.506627]} & \textbf{[0.750060,0.750061]} & \textbf{[0.875000,0.875001]} \\
+1 & 0.5 & [0.274017,0.484973] & [0.637008,0.662454] & [0.818504,0.819153] \\
+1 & 1 & [0.196859,0.467949] & [0.598429,0.637348] & [0.799214,0.800611] \\
+1 & 2 & [0.181199,0.458490] & [0.563412,0.618108] & [0.781706,0.784288] \\
+1 & 5 & [0.194731,0.453699] & [0.530810,0.603179] & [0.765405,0.769688] \\
+1 & 10 & [0.200624,0.452595] & [0.516610,0.597536] & [0.758305,0.763545] \\
+\addlinespace[3pt]
+10 & het & [0.710935,0.710955] & [0.855467,0.855468] & [0.927733,0.927734] \\
+10 & 0 & [0.793151,0.793152] & [0.896575,0.896576] & [0.948287,0.948288] \\
+10 & 0.5 & [0.753998,0.753999] & [0.876999,0.877000] & [0.938499,0.938500] \\
+10 & 1 & [0.741523,0.741525] & [0.870761,0.870762] & [0.935380,0.935381] \\
+10 & 2 & [0.730466,0.730470] & [0.865233,0.865234] & [0.932616,0.932617] \\
+10 & 5 & [0.720355,0.720363] & [0.860177,0.860178] & [0.930088,0.930089] \\
+10 & 10 & [0.715998,0.716011] & [0.857999,0.858000] & [0.928999,0.929000] \\
+\addlinespace[3pt]
+100 & het & [0.849809,0.849810] & [0.924904,0.924905] & [0.962452,0.962453] \\
+100 & 0 & [0.876447,0.876448] & [0.938223,0.938224] & [0.969111,0.969112] \\
+100 & 0.5 & [0.863082,0.863083] & [0.931541,0.931542] & [0.965770,0.965771] \\
+100 & 1 & [0.859101,0.859102] & [0.929550,0.929551] & [0.964775,0.964776] \\
+100 & 2 & [0.855670,0.855671] & [0.927835,0.927836] & [0.963917,0.963918] \\
+100 & 5 & [0.852606,0.852607] & [0.926303,0.926304] & [0.963151,0.963152] \\
+100 & 10 & [0.851306,0.851307] & [0.925653,0.925654] & [0.962826,0.962827] \\
+\addlinespace[3pt]
+1000 & het & [0.899671,0.899672] & [0.949835,0.949836] & [0.974917,0.974918] \\
+1000 & 0 & [0.912351,0.912352] & [0.956175,0.956176] & [0.978087,0.978088] \\
+1000 & 0.5 & [0.905811,0.905812] & [0.952905,0.952906] & [0.976452,0.976453] \\
+1000 & 1 & [0.903934,0.903935] & [0.951967,0.951968] & [0.975983,0.975984] \\
+1000 & 2 & [0.902341,0.902342] & [0.951170,0.951171] & [0.975585,0.975586] \\
+1000 & 5 & [0.900937,0.900938] & [0.950468,0.950469] & [0.975234,0.975235] \\
+1000 & 10 & [0.900346,0.900347] & [0.950173,0.950174] & [0.975086,0.975087] \\
+\addlinespace[3pt]
+$10^6$ & het & [0.949828,0.949829] & [0.974914,0.974915] & [0.987457,0.987458] \\
+$10^6$ & 0 & [0.953214,0.953215] & [0.976607,0.976608] & [0.988303,0.988304] \\
+$10^6$ & 0.5 & [0.951413,0.951414] & [0.975706,0.975707] & [0.987853,0.987854] \\
+$10^6$ & 1 & [0.950918,0.950919] & [0.975459,0.975460] & [0.987729,0.987730] \\
+$10^6$ & 2 & [0.950505,0.950506] & [0.975252,0.975253] & [0.987626,0.987627] \\
+$10^6$ & 5 & [0.950147,0.950148] & [0.975073,0.975074] & [0.987536,0.987537] \\
+$10^6$ & 10 & [0.949998,0.949999] & [0.974999,0.975000] & [0.987499,0.987500] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering
+\caption{Outward intervals for the normalized binary loss. Rows labeled het use $G_2^{\het}/C_h$. The others use $G_2^{\q}/C_Q$ at the indicated $b$. Bold intervals are tightened by~\eqref{eq:binary}.}\label{tab:gap2}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{.98}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$P$ & $b$ & $k=6$ & $k=8$ & $k=12$ \\
+\midrule
+0.1 & het & [0.310621,0.552935] & [0.373419,0.577634] & [0.465003,0.624153] \\
+0.1 & 0 & \textbf{[0.678167,0.678168]} & \textbf{[0.749095,0.749096]} & \textbf{[0.828651,0.828652]} \\
+0.1 & 0.5 & [0.237546,0.612812] & [0.428160,0.645366] & [0.618773,0.702911] \\
+0.1 & 1 & [0.228567,0.585609] & [0.331073,0.616504] & [0.554048,0.672366] \\
+0.1 & 2 & [0.258087,0.569129] & [0.310265,0.597935] & [0.496452,0.650922] \\
+0.1 & 5 & [0.285217,0.559008] & [0.342879,0.585700] & [0.443520,0.635452] \\
+0.1 & 10 & [0.296950,0.555843] & [0.356984,0.581610] & [0.444536,0.629880] \\
+\addlinespace[3pt]
+0.5 & het & [0.715081,0.735054] & [0.786311,0.791907] & [0.857540,0.858050] \\
+0.5 & 0 & \textbf{[0.879003,0.879004]} & [0.909252,0.909253] & [0.939501,0.939502] \\
+0.5 & 0.5 & [0.804491,0.807608] & [0.853368,0.853893] & [0.902245,0.902264] \\
+0.5 & 1 & [0.779216,0.784998] & [0.834412,0.835563] & [0.889608,0.889662] \\
+0.5 & 2 & [0.756346,0.765823] & [0.817260,0.819422] & [0.878173,0.878305] \\
+0.5 & 5 & [0.735109,0.749327] & [0.801332,0.804959] & [0.867554,0.867829] \\
+0.5 & 10 & [0.725874,0.742585] & [0.794405,0.798863] & [0.862937,0.863306] \\
+\addlinespace[3pt]
+1 & het & [0.833333,0.833929] & [0.874999,0.875061] & [0.916666,0.916668] \\
+1 & 0 & [0.916666,0.916667] & \textbf{[0.937500,0.937501]} & [0.958333,0.958334] \\
+1 & 0.5 & [0.879002,0.879025] & [0.909252,0.909253] & [0.939501,0.939502] \\
+1 & 1 & [0.866143,0.866209] & [0.899607,0.899611] & [0.933071,0.933072] \\
+1 & 2 & [0.854470,0.854628] & [0.890853,0.890864] & [0.927235,0.927236] \\
+1 & 5 & [0.843603,0.843928] & [0.882702,0.882731] & [0.921801,0.921802] \\
+1 & 10 & [0.838870,0.839303] & [0.879152,0.879193] & [0.919435,0.919436] \\
+\addlinespace[3pt]
+10 & het & [0.951822,0.951823] & [0.963866,0.963867] & [0.975911,0.975912] \\
+10 & 0 & [0.965525,0.965526] & [0.974143,0.974144] & [0.982762,0.982763] \\
+10 & 0.5 & [0.958999,0.959000] & [0.969249,0.969250] & [0.979499,0.979500] \\
+10 & 1 & [0.956920,0.956921] & [0.967690,0.967691] & [0.978460,0.978461] \\
+10 & 2 & [0.955077,0.955078] & [0.966308,0.966309] & [0.977538,0.977539] \\
+10 & 5 & [0.953392,0.953393] & [0.965044,0.965045] & [0.976696,0.976697] \\
+10 & 10 & [0.952666,0.952667] & [0.964499,0.964500] & [0.976333,0.976334] \\
+\addlinespace[3pt]
+100 & het & [0.974968,0.974969] & [0.981226,0.981227] & [0.987484,0.987485] \\
+100 & 0 & [0.979407,0.979408] & [0.984555,0.984556] & [0.989703,0.989704] \\
+100 & 0.5 & [0.977180,0.977181] & [0.982885,0.982886] & [0.988590,0.988591] \\
+100 & 1 & [0.976516,0.976517] & [0.982387,0.982388] & [0.988258,0.988259] \\
+100 & 2 & [0.975945,0.975946] & [0.981958,0.981959] & [0.987972,0.987973] \\
+100 & 5 & [0.975434,0.975435] & [0.981575,0.981576] & [0.987717,0.987718] \\
+100 & 10 & [0.975217,0.975218] & [0.981413,0.981414] & [0.987608,0.987609] \\
+\addlinespace[3pt]
+1000 & het & [0.983278,0.983279] & [0.987458,0.987459] & [0.991639,0.991640] \\
+1000 & 0 & [0.985391,0.985392] & [0.989043,0.989044] & [0.992695,0.992696] \\
+1000 & 0.5 & [0.984301,0.984302] & [0.988226,0.988227] & [0.992150,0.992151] \\
+1000 & 1 & [0.983989,0.983990] & [0.987991,0.987992] & [0.991994,0.991995] \\
+1000 & 2 & [0.983723,0.983724] & [0.987792,0.987793] & [0.991861,0.991862] \\
+1000 & 5 & [0.983489,0.983490] & [0.987617,0.987618] & [0.991744,0.991745] \\
+1000 & 10 & [0.983391,0.983392] & [0.987543,0.987544] & [0.991695,0.991696] \\
+\addlinespace[3pt]
+$10^6$ & het & [0.991638,0.991639] & [0.993728,0.993729] & [0.995819,0.995820] \\
+$10^6$ & 0 & [0.992202,0.992203] & [0.994151,0.994152] & [0.996101,0.996102] \\
+$10^6$ & 0.5 & [0.991902,0.991903] & [0.993926,0.993927] & [0.995951,0.995952] \\
+$10^6$ & 1 & [0.991819,0.991820] & [0.993864,0.993865] & [0.995909,0.995910] \\
+$10^6$ & 2 & [0.991750,0.991751] & [0.993813,0.993814] & [0.995875,0.995876] \\
+$10^6$ & 5 & [0.991691,0.991692] & [0.993768,0.993769] & [0.995845,0.995846] \\
+$10^6$ & 10 & [0.991666,0.991667] & [0.993749,0.993750] & [0.995833,0.995834] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering
+\caption{Continuous benchmarks per mode in nats and two dimensionless ratios. Here $\xi$ is the large-power limit of the ratio of exponents at the given $b$. All endpoints are rounded outward.}\label{tab:bench}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.01}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$P$ & $b$ & $C_Q/k$ & $C_h/C_Q$ & $\xi$ \\
+\midrule
+0.1 & 0 & [0.3350996,0.3350999] & [0.2844232,0.2844235] & [0.7071066,0.7071069] \\
+0.1 & 0.5 & [0.1515167,0.1515170] & [0.6290399,0.6290402] & [0.8164964,0.8164967] \\
+0.1 & 1 & [0.1295258,0.1295261] & [0.7358383,0.7358386] & [0.8660253,0.8660256] \\
+0.1 & 2 & [0.1147105,0.1147108] & [0.8308745,0.8308748] & [0.9128708,0.9128711] \\
+0.1 & 5 & [0.1037993,0.1037996] & [0.9182142,0.9182145] & [0.9574270,0.9574273] \\
+0.1 & 10 & [0.0996981,0.0996984] & [0.9559868,0.9559871] & [0.9770083,0.9770086] \\
+\addlinespace[3pt]
+0.5 & 0 & [0.9547711,0.9547714] & [0.4246724,0.4246727] & [0.7071066,0.7071069] \\
+0.5 & 0.5 & [0.5908921,0.5908924] & [0.6861911,0.6861914] & [0.8164964,0.8164967] \\
+0.5 & 1 & [0.5232480,0.5232483] & [0.7749001,0.7749004] & [0.8660253,0.8660256] \\
+0.5 & 2 & [0.4741352,0.4741355] & [0.8551672,0.8551675] & [0.9128708,0.9128711] \\
+0.5 & 5 & [0.4361215,0.4361218] & [0.9297064,0.9297067] & [0.9574270,0.9574273] \\
+0.5 & 10 & [0.4214287,0.4214290] & [0.9621198,0.9621201] & [0.9770083,0.9770086] \\
+\addlinespace[3pt]
+1 & 0 & [1.3862942,1.3862945] & [0.4999998,0.5000002] & [0.7071066,0.7071069] \\
+1 & 0.5 & [0.9547711,0.9547714] & [0.7259823,0.7259826] & [0.8164964,0.8164967] \\
+1 & 1 & [0.8630461,0.8630464] & [0.8031401,0.8031404] & [0.8660253,0.8660256] \\
+1 & 2 & [0.7938246,0.7938249] & [0.8731739,0.8731742] & [0.9128708,0.9128711] \\
+1 & 5 & [0.7386644,0.7386647] & [0.9383787,0.9383790] & [0.9574270,0.9574273] \\
+1 & 10 & [0.7169656,0.7169659] & [0.9667786,0.9667789] & [0.9770083,0.9770086] \\
+\addlinespace[3pt]
+10 & 0 & [3.3509969,3.3509972] & [0.7155765,0.7155768] & [0.7071066,0.7071069] \\
+10 & 0.5 & [2.8176545,2.8176548] & [0.8510251,0.8510254] & [0.8164964,0.8164967] \\
+10 & 1 & [2.6816683,2.6816686] & [0.8941802,0.8941805] & [0.8660253,0.8660256] \\
+10 & 2 & [2.5716580,2.5716583] & [0.9324314,0.9324317] & [0.9128708,0.9128711] \\
+10 & 5 & [2.4786730,2.4786733] & [0.9674107,0.9674110] & [0.9574270,0.9574273] \\
+10 & 10 & [2.4406497,2.4406500] & [0.9824822,0.9824825] & [0.9770083,0.9770086] \\
+\addlinespace[3pt]
+100 & 0 & [5.6101535,5.6101538] & [0.8226370,0.8226373] & [0.7071066,0.7071069] \\
+100 & 0.5 & [5.0625066,5.0625069] & [0.9116274,0.9116277] & [0.8164964,0.8164967] \\
+100 & 1 & [4.9194938,4.9194941] & [0.9381290,0.9381293] & [0.8660253,0.8660256] \\
+100 & 2 & [4.8025382,4.8025385] & [0.9609751,0.9609754] & [0.9128708,0.9128711] \\
+100 & 5 & [4.7026870,4.7026873] & [0.9813793,0.9813796] & [0.9574270,0.9574273] \\
+100 & 10 & [4.6615684,4.6615687] & [0.9900358,0.9900361] & [0.9770083,0.9770086] \\
+\addlinespace[3pt]
+1000 & 0 & [7.9082550,7.9082553] & [0.8736129,0.8736132] & [0.7071066,0.7071069] \\
+1000 & 0.5 & [7.3591154,7.3591157] & [0.9388022,0.9388025] & [0.8164964,0.8164967] \\
+1000 & 1 & [7.2153577,7.2153580] & [0.9575067,0.9575070] & [0.8660253,0.8660256] \\
+1000 & 2 & [7.0976579,7.0976582] & [0.9733850,0.9733853] & [0.9128708,0.9128711] \\
+1000 & 5 & [6.9970636,6.9970639] & [0.9873790,0.9873793] & [0.9574270,0.9574273] \\
+1000 & 10 & [6.9556074,6.9556077] & [0.9932639,0.9932642] & [0.9770083,0.9770086] \\
+\addlinespace[3pt]
+$10^6$ & 0 & [14.8155109,14.8155112] & [0.9325031,0.9325034] & [0.7071066,0.7071069] \\
+$10^6$ & 0.5 & [14.2662049,14.2662052] & [0.9684082,0.9684085] & [0.8164964,0.8164967] \\
+$10^6$ & 1 & [14.1223640,14.1223643] & [0.9782717,0.9782720] & [0.8660253,0.8660256] \\
+$10^6$ & 2 & [14.0045810,14.0045813] & [0.9864993,0.9864996] & [0.9128708,0.9128711] \\
+$10^6$ & 5 & [13.9039035,13.9039038] & [0.9936425,0.9936428] & [0.9574270,0.9574273] \\
+$10^6$ & 10 & [13.8624096,13.8624099] & [0.9966167,0.9966170] & [0.9770083,0.9770086] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\section*{Acknowledgments}
+The author thanks Henry Cohn for suggesting the connection between
+finite Gaussian constellations and weighted stealthiness in the
+setting of Cohen, Cohn, and Viazovska~\cite{CCV}. The author also
+thanks Ian and Zator for their note on the pruning lemma for Open
+Problem~2~\cite{IZ}, used in the bosonic transfer.
+
+\paragraph{Use of computational assistance.}
+OpenAI Codex, Google Gemini, and Anthropic Claude assisted with
+mathematical arguments, proof drafting, numerical certificates,
+Lean formalization, consistency checks, and exposition. This
+assistance does not constitute independent human peer review.
+The author takes responsibility for the mathematical statements,
+computations, and conclusions.
+
+\begin{thebibliography}{99}
+\bibitem{CCV}
+A.~Cohen, H.~Cohn, and M.~Viazovska,
+\emph{The stealthiest particle configurations in 8 and 24 dimensions},
+\href{https://arxiv.org/abs/2609.03121v1}{arXiv:2609.03121v1}, 2 September 2026.
+
+\bibitem{CE}
+H.~Cohn and N.~Elkies,
+\emph{New upper bounds on sphere packings I},
+\href{https://doi.org/10.4007/annals.2003.157.689}{Ann.\ of Math.\ (2)
+\textbf{157} (2003), 689--714}.
+
+\bibitem{CKMRV}
+H.~Cohn, A.~Kumar, S.~D.~Miller, D.~Radchenko, and M.~Viazovska,
+\emph{The sphere packing problem in dimension 24},
+Ann.\ of Math.\ (2) \textbf{185} (2017), 1017--1033,
+\href{https://arxiv.org/abs/1603.06518}{arXiv:1603.06518}.
+
+\bibitem{GHGP}
+V.~Giovannetti, A.~S.~Holevo, and R.~Garc\'ia-Patr\'on,
+\emph{A solution of Gaussian optimizer conjecture for quantum channels},
+Commun.\ Math.\ Phys.\ \textbf{334} (2015), 1553--1571,
+\href{https://arxiv.org/abs/1312.2251}{arXiv:1312.2251}.
+
+\bibitem{Hu26}
+X.~Huang,
+\emph{A linear programming characterization of the density--stability trade-off for exponential frames},
+\href{https://arxiv.org/abs/2612.22017v1}{arXiv:2612.22017v1}, 14 December 2026.
+
+\bibitem{IZ}
+Ian and Zator, note on the pruning lemma for Open Problem~2.
+
+\bibitem{OAI26}
+OpenAI,
+\emph{A sharp Fourier certificate for planar circle packing},
+\href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026}{preprint and Lean~4 formalization}
+(\texttt{openai/math}, commit \texttt{25d68c07}), 23 September 2026.
+
+\bibitem{SchwartzA}
+M.~Schwartz,
+\emph{Exponential separation between weighted stealthiness and the Cohn--Elkies bound},
+Paper A, version~8 (T185), 2026.
+Zenodo preprint, \href{https://doi.org/10.5281/zenodo.25613013}{doi:10.5281/zenodo.25613013}.
+
+\bibitem{SchwartzB}
+M.~Schwartz,
+\emph{Weighted stealthiness and high-SNR multidimensional Gaussian constellation capacity},
+Paper B, including the version~3.9 comparisons (T187), 2026.
+Zenodo preprint, \href{https://doi.org/10.5281/zenodo.25613051}{doi:10.5281/zenodo.25613051}.
+
+\bibitem{SchwartzD6}
+M.~Schwartz,
+\emph{Changing angular order at fixed power in planar Gaussian constellations},
+manuscript (2026). The construction and sign estimates used here are
+from the companion Paper D, version~6 (T171).
+
+\bibitem{SchwartzD}
+M.~Schwartz,
+\emph{Fixed-SNR Converse Bounds for Finite Gaussian Constellations},
+companion Paper D, version~7.1 (2026).
+
+\bibitem{V8}
+M.~Viazovska,
+\emph{The sphere packing problem in dimension 8},
+Ann.\ of Math.\ (2) \textbf{185} (2017), 991--1015,
+\href{https://arxiv.org/abs/1603.04246}{arXiv:1603.04246}.
+\end{thebibliography}
+\end{document}
