@@ -1,0 +1,63 @@
+lattice determinant 38, minimum 6, contacts 14, score 18/19
+Fourier sample 118111 852643 1322859 millionths, G below 0.00000000014733470961
+Hermite score in 0.94792323855371467357836478752155 0.94792323855371467357836478752156
+v9 interval 0.947923177489906474940448642643 0.947923177489906474940448642644
+fixed v8, all filtered subtractions plus cube, score above 0.947923165595313189
+fixed v8, arbitrary centered plain Gaussian subtractions, score above 0.947916199589162866
+Hermite score in 0.94784996000000902491149806416420 0.94784996000000902491149806416421
+Laguerre spatial comparison, finite pieces 5 tail pieces 1
+filter scales 1001/1000 201/200 101/100 203/200 51/50 height above 848.325578276707
+smoothed cube width 203/20 outer shells 180
+compact amplitude divided by epsilon 199/80
+Hermite score in 0.94789969999999982094633318132306 0.94789969999999982094633318132307
+v10 interval 0.947899682833233931495066096466989 0.947899682833233931495066096466990
+v10 Fourier sample 461454 749278 1232448 millionths, G below 0.00000000022465630551
+fixed v10, filtered through 108 with old cube, score above 0.947899516093176648
+fixed v10, arbitrary centered plain Gaussian subtractions, score above 0.947888967237112531
+v11 interval 0.947849951725290062242564350911324 0.947849951725290062242564350911325
+gain from v10 lower decimal above 0.000049731107943869252501745555664
+difference to displayed upper 0.000049731107942931495066096466989
+excess below 0.0004815306726584832951960
+fraction closed above 0.9811492142286990621386811
+certified upper 0.947849951725291
+gain from full v10 lower rational above 0.0000497311079438692525017455556642549023
+Hermite mutations rejected 7
+torus data mutations rejected 66
+filter, kernel, tail and enclosure mutations rejected 28
+cube mutations rejected 8 including infinity
+trigonometric input mutations rejected 16 total rejected 125
+Hermite degree 234 radius 163/20 rows 48590
+block 0 shape 118 118 40 shift 2333 leaves 10325 depth 38
+middle shift 2418 leaves 21157 depth 33
+right shift 2418 leaves 9028 depth 28
+block 1 shape 118 118 40 shift 2333 leaves 17253 depth 37
+middle shift 2418 leaves 30778 depth 32
+right shift 2418 leaves 11253 depth 27
+block 0 shape 118 235 79 shift 4589 leaves 801 depth 31
+middle shift 4680 leaves 3251 depth 29
+right shift 4544 leaves 9283 depth 26
+block 1 shape 118 235 79 shift 4461 leaves 758 depth 32
+middle shift 4552 leaves 1881 depth 30
+right shift 4417 leaves 4661 depth 28
+period 2 cells by dimension 3,2,1,0 30 216 252 67 maximal 126 orbits 21
+Taylor 14, terms 15 shapes 7 simplices 24 anchored 7 leaves 26 depth 1
+continuous 2L period, unique L, optimum 18/19
+period 3 cells by dimension 3,2,1,0 1113 3104 2418 428 maximal 1113 orbits 187
+Taylor 16, terms 234 shapes 6 simplices 373 anchored 64 leaves 403 depth 3
+continuous 3L period, unique L, optimum 18/19
+period 4 cells by dimension 3,2,1,0 3222 8728 6636 1131 maximal 3222 orbits 539
+Taylor 18, terms 738 shapes 6 simplices 1076 anchored 188 leaves 1265 depth 4
+continuous 4L period, unique L, optimum 18/19
+period 5 cells by dimension 3,2,1,0 6699 18000 13590 2290 maximal 6699 orbits 1120
+Taylor 20, terms 2841 shapes 6 simplices 2239 anchored 392 leaves 5289 depth 12
+continuous 5L period, unique L, optimum 18/19
+period 6 cells by dimension 3,2,1,0 11886 31832 23964 4019 maximal 11886 orbits 1985
+Taylor 20, terms 5631 shapes 6 simplices 3968 anchored 696 leaves 8639 depth 14
+continuous 6L period, unique L, optimum 18/19
+period 7 cells by dimension 3,2,1,0 19125 51136 38442 6432 maximal 19125 orbits 3193
+Taylor 22, terms 11019 shapes 6 simplices 6385 anchored 1120 leaves 21325 depth 16
+continuous 7L period, unique L, optimum 18/19
+period 8 cells by dimension 3,2,1,0 28758 76824 57708 9643 maximal 28758 orbits 4799
+Taylor 24, terms 16482 shapes 6 simplices 9596 anchored 1684 leaves 34570 depth 21
+continuous 8L period, unique L, optimum 18/19
+T193_DONE

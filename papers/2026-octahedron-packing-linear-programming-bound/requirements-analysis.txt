@@ -1,0 +1,1 @@
+# Python 3.10+ stdlib for check_claims.py; GNU C++20 with UBSan and GMP (libgmpxx) for full analysis/replay.py.
