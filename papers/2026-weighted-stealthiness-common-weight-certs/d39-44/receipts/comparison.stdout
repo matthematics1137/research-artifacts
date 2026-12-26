@@ -1,0 +1,27 @@
+identical proof output bessel24
+identical proof output primal39
+identical proof output dual39
+identical proof output bessel39
+identical proof output primal40
+identical proof output dual40
+identical proof output bessel40
+identical proof output primal41
+identical proof output dual41
+identical proof output bessel41
+identical proof output primal42
+identical proof output dual42
+identical proof output bessel42
+identical proof output primal43
+identical proof output dual43
+identical proof output bessel43
+identical proof output primal44
+identical proof output dual44
+identical proof output bessel44
+receipts boxes 1418654 wall s excluding control 323.10 max KiB 334768
+replayed boxes 1418654 wall s excluding control 227.19 max KiB 259924
+receipts secondary 586026
+receipts points 228
+receipts primal leaves, radial leaves, spatial and frequency entries, G and S leaves, S nodes, boxes 2309 2440 1263 1278 304 349 151 1092 25122 1418654
+replayed secondary 586026
+replayed points 228
+replayed primal leaves, radial leaves, spatial and frequency entries, G and S leaves, S nodes, boxes 2309 2440 1263 1278 304 349 151 1092 25122 1418654

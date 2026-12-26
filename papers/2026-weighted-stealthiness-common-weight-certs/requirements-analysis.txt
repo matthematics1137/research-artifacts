@@ -1,0 +1,4 @@
+# Python 3.10+ standard library for check_claims.py.
+# Full certificate replay (verify_all.sh): Linux LP64, Python 3.10+, NumPy, GNU time,
+# plus a C compiler and GMP development library (-lgmp) for d33-38/series.c and d39-44/series.c.
+# Fresh LP discovery (optional; not invoked by --replay): SciPy.

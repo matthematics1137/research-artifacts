@@ -1,0 +1,21 @@
+Bernstein inverse maximum absolute row sum 1467011728308926746171926055123/1449333816539852368125
+energy 33 784 padded ratio upper x1e9 995105650
+energy 34 3073/4 padded ratio upper x1e9 998338204
+energy 35 752 padded ratio upper x1e9 999732666
+energy 36 2941/4 padded ratio upper x1e9 996158565
+energy 37 718 padded ratio upper x1e9 993904794
+energy 38 2801/4 padded ratio upper x1e9 999360493
+energy 39 682 padded ratio upper x1e9 999423432
+energy 40 2653/4 padded ratio upper x1e9 997101569
+d 33 dual sum below 10^ 43 angular degree 17 P3 P4 ceilings 7004796 101236852 left floor 162554
+range 33 x ceiling x1e6 75792650 v/u 261/245 cosine 51929/120050 76217/136242
+d 34 dual sum below 10^ 45 angular degree 17 P3 P4 ceilings 9056636 118485564 left floor -10523
+range 34 x ceiling x1e6 77953778 v/u 533/501 cosine 217913/502002 317177/568178
+d 35 dual sum below 10^ 45 angular degree 17 P3 P4 ceilings 9905722 129193108 left floor -33176
+range 35 x ceiling x1e6 81970250 v/u 17/16 cosine 223/512 161/289
+d 36 dual sum below 10^ 47 angular degree 17 P3 P4 ceilings 11711265 148290809 left floor -225911
+range 36 x ceiling x1e6 84217178 v/u 555/523 cosine 239033/547058 342521/616050
+d 37 dual sum below 10^ 48 angular degree 17 P3 P4 ceilings 11628646 152010738 left floor -254484
+range 37 x ceiling x1e6 87885853 v/u 71/67 cosine 3937/8978 5593/10082
+d 38 dual sum below 10^ 49 angular degree 17 P3 P4 ceilings 11799338 158061641 left floor -284357
+range 38 x ceiling x1e6 91058955 v/u 145/137 cosine 16513/37538 23281/42050
