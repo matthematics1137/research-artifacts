@@ -1,0 +1,8 @@
+trial 27 1412.04 1412.1411612844847 0.0026551122974464328
+slack 7.966837883580807e-05
+origin 27 71446 leaves 160 159
+radial pass 15072 cells, 2 refined x64
+int64 checked, shifted window minimum 6257131
+zero side lower on support 31183 collapsed positive
+triangle boxes 221268 secondary 153247 curvature 2523 trace [48, 115, 349, 1201, 4518, 7056, 9705, 5251, 0]
+BESSEL PASS 27 35301/25

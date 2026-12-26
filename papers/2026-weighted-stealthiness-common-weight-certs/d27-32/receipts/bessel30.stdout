@@ -1,0 +1,11 @@
+permanent cuts [(4655, 4763, 4763), (4713, 4713, 5619)]
+trial 30 3907.88 3907.942397504838 0.0009959535276604255
+slack 2.932307139801648e-05
+origin 30 15950 leaves 166 170
+radial pass 16192 cells, 3 refined x64
+cut lower x1e12 (4655, 4763, 4763) 85232619
+cut lower x1e12 (4713, 4713, 5619) 31873782
+int64 checked, shifted window minimum 6257131
+zero side lower on support 77491 collapsed positive
+triangle boxes 393314 secondary 303648 curvature 2189 trace [40, 103, 320, 1137, 4317, 7294, 12691, 20521, 3570, 0]
+BESSEL PASS 30 97697/25

@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Cite Paper B v2 for the theorems and this tagged supplement release for the Table 16 and common-weight certificate inputs and verification programs."
+title: "Common-Weight Stealth Radius Certificates for Weighted Stealthiness and the Capacity of Finite Gaussian Constellations (v2 Supplement)"
+type: software
+authors:
+  - family-names: Schwartz
+    given-names: Matthew
+    orcid: "https://orcid.org/0009-0009-4171-7247"
+version: "1.0.0"
+date-released: 2026-12-25
+repository-code: "https://github.com/matthematics1137/research-artifacts/tree/weighted-stealthiness-common-weight-certs-v1.0.0/papers/2026-weighted-stealthiness-common-weight-certs"
+url: "https://github.com/matthematics1137/research-artifacts/releases/tag/weighted-stealthiness-common-weight-certs-v1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - stealthy point processes
+  - common-weight bounds
+  - linear programming bounds
+  - sphere packing
+  - certified interval arithmetic
+preferred-citation:
+  type: report
+  status: preprint
+  title: "Weighted Stealthiness and the Capacity of Finite Gaussian Constellations"
+  authors:
+    - family-names: Schwartz
+      given-names: Matthew
+      orcid: "https://orcid.org/0009-0009-4171-7247"
+  year: 2026
+  doi: "10.5281/zenodo.25639993"
+  url: "https://doi.org/10.5281/zenodo.25639993"
